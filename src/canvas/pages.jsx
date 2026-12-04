@@ -1,0 +1,86 @@
+// The site's canvas pages: home (Main + PhoneHome boards), information pages (Info board) and the chat (Chat +
+// PhoneChat boards). Each adds only what the canvas left open: the menu, real links, real contact details and the
+// live chat. The boards themselves are in design/canvas/ and compile to ./generated/.
+import { h } from 'preact';
+import { Board, DCLogic, Responsive } from './runtime.jsx';
+import * as Main from './generated/Main.js';
+import * as PhoneHome from './generated/PhoneHome.js';
+import * as Info from './generated/Info.js';
+import * as Chat from './generated/Chat.js';
+import * as PhoneChat from './generated/PhoneChat.js';
+import { makeChatLogic } from './chat-logic.js';
+
+// Menu, contact details and real links, added to a canvas board's own logic.
+function withSite(Base) {
+  return class extends Base {
+    constructor(p) { super(p); this.state = { ...this.state, menu: false, pillText: this.state.pillText || '' }; }
+    componentDidMount() {
+      if (super.componentDidMount) super.componentDidMount();
+      this.esc = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
+      document.addEventListener('keydown', this.esc);
+    }
+    componentWillUnmount() {
+      if (super.componentWillUnmount) super.componentWillUnmount();
+      document.removeEventListener('keydown', this.esc);
+    }
+    renderVals() {
+      const v = super.renderVals();
+      const P = this.props;
+      const posts = P.posts || {};
+      return {
+        ...v,
+        email: P.email, phone: P.phone, navLinks: P.nav, infoLinks: P.info,
+        menuOpen: this.state.menu,
+        openMenu: () => this.setState({ menu: true }),
+        closeMenu: () => this.setState({ menu: false }),
+        // Guide cards: the written ones link to their post with its date; the rest are still being written.
+        cards: (v.cards || []).map((c) => (posts[c.t] ? { ...c, href: posts[c.t].href, meta: posts[c.t].date || c.meta } : c)),
+      };
+    }
+  };
+}
+
+const MainLogic = withSite(Main.makeLogic(DCLogic));
+const PhoneHomeLogic = withSite(PhoneHome.makeLogic(DCLogic));
+
+export function HomePage(props) {
+  return h(Responsive, {
+    desk: (active) => h(Board, { tree: Main.tree, Logic: MainLogic, props, active }),
+    phone: (active) => h(Board, { tree: PhoneHome.tree, Logic: PhoneHomeLogic, props, active }),
+  });
+}
+
+// Information pages: one board, filled with the page's words from the content store.
+const InfoBase = withSite(Info.makeLogic(DCLogic));
+class InfoLogic extends InfoBase {
+  renderVals() {
+    const v = super.renderVals();
+    const p = this.props.page;
+    const c = p.cards || [];
+    const S = this.state;
+    return {
+      ...v,
+      headline: p.headline, intro: p.intro, section: p.section, closing: p.closing, ask: p.ask,
+      workflow: p.path === '/how-we-work',
+      c1b: c[0]?.[0] || '', c1t: c[0]?.[1] || '', c2b: c[1]?.[0] || '', c2t: c[1]?.[1] || '',
+      c3b: c[2]?.[0] || '', c3t: c[2]?.[1] || '', c4b: c[3]?.[0] || '', c4t: c[3]?.[1] || '',
+      examples: [{ t: 'Proposal for a new client' }, { t: 'Invoice run' }, { t: 'Client update email' }],
+      pillText: S.pillText,
+      pillType: (e) => this.setState({ pillText: e.target.value }),
+      pillGo: (e) => { e.preventDefault(); const q = (S.pillText || '').trim() || p.ask; window.location.href = '/chat?q=' + encodeURIComponent(q.slice(0, 1000)); },
+    };
+  }
+}
+export function InfoPage(props) {
+  return h('div', { class: 'cv-info' }, h(Board, { tree: Info.tree, Logic: InfoLogic, props }));
+}
+
+const ChatLogic = makeChatLogic(DCLogic);
+export function ChatPage(props) {
+  return h(Responsive, {
+    desk: (active) => h(Board, { tree: Chat.tree, Logic: ChatLogic, props, active }),
+    phone: (active) => h(Board, { tree: PhoneChat.tree, Logic: ChatLogic, props, active }),
+  });
+}
+
+export const css = { home: Main.css + '\n' + PhoneHome.css, info: Info.css, chat: Chat.css + '\n' + PhoneChat.css };

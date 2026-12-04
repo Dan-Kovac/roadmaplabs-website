@@ -1,57 +1,42 @@
 ---
-// Information pages (how we work, pricing, who it's for, security, why Claude, tools), from the "Info" boards on
-// the design canvas. The words come from Supabase public.site_content (kind "page") at build time, or the seed in
+// Information pages (how we work, pricing, who it's for, security, why Claude, tools), from the "Info" board on the
+// design canvas. The words come from Supabase public.site_content (kind "page") at build time, or the seed in
 // src/data/site-content.ts. Editing a page in the admin triggers a rebuild.
-import { marked } from 'marked';
-import Site from '../layouts/Site.astro';
-import { loadPages, type InfoPage } from '../lib/site-content';
+// The canvas has no phone version of this board, so the phone sizes below scale the desktop board down.
+import Canvas from '../layouts/Canvas.astro';
+import { InfoPage, css } from '../canvas/pages.jsx';
+import { loadPages, type InfoPage as Page } from '../lib/site-content';
+import { siteProps } from '../canvas/site-props';
 
 export async function getStaticPaths() {
   const pages = await loadPages();
   return pages.map((p) => ({ params: { page: p.path.replace(/^\//, '') }, props: { p, all: pages } }));
 }
-const { p, all } = Astro.props as { p: InfoPage; all: InfoPage[] };
-const ask = (q: string) => `/chat?q=${encodeURIComponent(q)}`;
-const extra = p.extra_md ? marked.parse(p.extra_md, { async: false }) : '';
+const { p, all } = Astro.props as { p: Page; all: Page[] };
+const props = { ...(await siteProps(all)), page: p };
 ---
-<Site title={`${p.title} | Roadmap Labs`} description={p.intro.slice(0, 155)} path={p.path}>
-  <section class="ip-hero cs-wrap">
-    <span class="ip-kicker">{p.title}</span>
-    <h1 class="cs-h1">{p.headline}</h1>
-    <p class="cs-lede">{p.intro}</p>
-    <form action="/chat" method="get" style="max-width: 640px; width: 100%">
-      <div class="cs-ask">
-        <label for="ip-ask" class="cs-sr">Ask a question</label>
-        <input id="ip-ask" name="q" maxlength="1000" autocomplete="off" placeholder={p.ask}>
-        <button type="submit" aria-label="Ask">↑</button>
-      </div>
-    </form>
-  </section>
-
-  <section class="ip-section cs-wrap">
-    <h2 class="cs-h2">{p.section}</h2>
-    <div class="ip-cards">
-      {p.cards.map(([b, t], i) => (
-        <div class="ip-card"><span class="n">{i + 1}</span><br><b>{b}</b> {t}</div>
-      ))}
-    </div>
-    {extra && <div class="ip-extra" style="margin-top: 40px" set:html={extra} />}
-  </section>
-
-  <nav class="cs-wrap ip-more" aria-label="More about how we work">
-    {all.map((o) => <a href={o.path} aria-current={o.path === p.path ? 'page' : undefined}>{o.nav}</a>)}
-  </nav>
-
-  <section class="ip-close cs-wrap">
-    <h2 class="cs-h2">{p.closing}</h2>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
-      <a class="cs-btn cs-btn--lg" href="/chat?book=1">Book a 30-minute chat</a>
-      <a class="cs-btn cs-btn--lg cs-btn--ghost" href={ask(p.ask)}>{p.ask}</a>
-    </div>
-  </section>
-  <script is:inline>
-    document.querySelectorAll('form[action="/chat"]').forEach(function (f) {
-      f.addEventListener('submit', function () { var i = f.querySelector('input'); if (i && !i.value.trim()) i.value = i.placeholder; });
-    });
-  </script>
-</Site>
+<Canvas title={`${p.title} | Roadmap Labs`} description={p.intro.slice(0, 155)} path={p.path} css={css.info}>
+  <style is:inline slot="head">
+    @media (max-width: 760px) {
+      .cv-info header { padding: 16px !important; }
+      .cv-info [style*="height: 36px"] { height: 28px !important; }
+      .cv-info [style*="padding: 140px 24px 120px"] { padding: 56px 16px 48px !important; }
+      .cv-info [style*="font-size: 104px"] { font-size: 44px !important; margin-bottom: 28px !important; }
+      .cv-info [style*="font-size: 28px; line-height: 1.35"] { font-size: 19px !important; max-width: none !important; }
+      .cv-info [style*="padding: 40px 24px 120px"], .cv-info [style*="padding: 80px 24px 120px"] { padding: 24px 16px 56px !important; }
+      .cv-info [style*="font-size: 72px"] { font-size: 34px !important; margin-bottom: 32px !important; }
+      .cv-info [style*="grid-template-columns: repeat(2"] { grid-template-columns: minmax(0, 1fr) !important; gap: 40px !important; }
+      .cv-info [style*="height: 440px"] { height: 300px !important; border-radius: 28px !important; padding: 16px; box-sizing: border-box; }
+      .cv-info [style*="width: 380px"], .cv-info [style*="width: 400px"], .cv-info [style*="width: 560px"] { width: 100% !important; max-width: 400px; box-sizing: border-box; }
+      .cv-info [style*="margin: 28px 32px 0"] { margin: 20px 8px 0 !important; font-size: 17px !important; }
+      .cv-info [style*="height: 640px"] { height: auto !important; padding: 72px 16px 24px; border-radius: 28px !important; }
+      .cv-info [style*="padding: 32px 52px 0"] { padding: 24px 8px 0 !important; }
+      .cv-info [style*="font-size: 26px; font-weight: 600"] { font-size: 20px !important; }
+      .cv-info [style*="font-size: 24px; color: #60646c"] { font-size: 18px !important; }
+      .cv-info [style*="padding: 80px 24px 200px"] { padding: 48px 16px 120px !important; }
+      .cv-info [style*="font-size: 96px"] { font-size: 44px !important; }
+      .cv-info [style*="width: 210px; height: 210px"] { width: 150px !important; height: 150px !important; }
+    }
+  </style>
+  <InfoPage client:load {...props} />
+</Canvas>

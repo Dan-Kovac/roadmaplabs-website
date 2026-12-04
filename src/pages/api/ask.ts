@@ -91,7 +91,7 @@ export const POST: APIRoute = async ({ request }) => {
           send({ t: 'replace', v: raw });
         }
         const parsed = parseReply(raw);
-        send({ t: 'end', card: parsed.card, follow: parsed.follow, gap: parsed.gap });
+        send({ t: 'end', card: parsed.card, follow: parsed.follow, gap: parsed.gap, topic: parsed.topic });
         await record(sb, { session, visitor, question, answer: parsed.text, topic: parsed.topic, gap: parsed.gap, usage: final.usage, model: final.model, spendBefore: spend });
       } catch (err) {
         console.error('ask failed', err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err);

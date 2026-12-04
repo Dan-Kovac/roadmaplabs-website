@@ -7,7 +7,7 @@ import { db, emailDan } from '../../lib/chat/store';
 export const prerender = false;
 
 // Small events from the chat page:
-//   send      "Send this question to Dan": stores the follow-up request with the consent wording, emails Dan
+//   send      "Send this question to Dan", or a booking request while Cal.com isn't connected (kind: 'booking'): stores the follow-up request with the consent wording, emails Dan
 //   feedback  thumbs down (with a reason) on an answer: logged as a knowledge gap
 //   booked    the Cal.com booking went through
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
@@ -30,7 +30,8 @@ export const POST: APIRoute = async ({ request }) => {
     const email = clean(b.email, 254);
     const question = clean(b.question, 2000);
     if (!EMAIL.test(email) || !question || b.consent !== true) return jsonResponse(400, { error: 'Please add your email and tick the box.' });
-    const { error } = await sb.from('chat_leads').insert({ session_id: session, kind: 'question', email, name: clean(b.name, 120) || null, business: clean(b.business, 160) || null, question, consent_text: LINES.consent });
+    const kind = b.kind === 'booking' ? 'booking' : 'question';
+    const { error } = await sb.from('chat_leads').insert({ session_id: session, kind, email, name: clean(b.name, 120) || null, business: clean(b.business, 160) || null, question, consent_text: LINES.consent });
     if (error) return jsonResponse(500, { error: `That didn't send. Email us at ${CONTACT.email} instead.` });
     if (session) await sb.from('chat_sessions').update({ sent_to_dan: true }).eq('id', session);
     let convo = '';
@@ -38,7 +39,7 @@ export const POST: APIRoute = async ({ request }) => {
       const { data } = await sb.from('chat_messages').select('role, content').eq('session_id', session).order('id').limit(40);
       convo = (data ?? []).map((m: any) => `${m.role === 'user' ? 'Visitor' : 'Chat'}: ${m.content}`).join('\n\n');
     }
-    await emailDan(`Chat question for Dan: ${question.slice(0, 80)}`, `Question: ${question}\n\nReply to: ${email}\n\nPromised reply: ${CONTACT.replyTime}.\n\nConversation so far:\n\n${convo || '(none)'}`, email);
+    await emailDan(kind === 'booking' ? `Chat booking request from ${clean(b.name, 120) || email}` : `Chat question for Dan: ${question.slice(0, 80)}`, `Question: ${question}\n\nReply to: ${email}\n\nPromised reply: ${CONTACT.replyTime}.\n\nConversation so far:\n\n${convo || '(none)'}`, email);
     return jsonResponse(200, { ok: true });
   }
 

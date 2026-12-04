@@ -1,0 +1,73 @@
+---
+// Layout for the pages built straight from the design canvas boards (home, chat, information pages). The boards
+// carry their own header, footer and styles, so this is only the page head and the board's own CSS.
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/instrument-sans/700.css';
+import { SITE, abs } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  /** The board's own styles (from its <helmet>). */
+  css: string;
+  schema?: object[];
+}
+const { title, description, path, noindex = false, css, schema = [] } = Astro.props;
+const canonical = abs(path);
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['ProfessionalService', 'Organization'],
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png`, width: 1200, height: 362 },
+    description: 'We install a Claude operating system in established Australian businesses: workflows, skills and your tools connected, in two to three weeks.',
+    email: SITE.email,
+    taxID: `ABN ${SITE.abn}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Melbourne', addressRegion: 'VIC', addressCountry: 'AU' },
+    areaServed: { '@type': 'Country', name: 'Australia' },
+    founder: { '@type': 'Person', name: 'Dan Kovac' },
+  },
+  ...schema,
+];
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+{!noindex && <link rel="canonical" href={canonical}>}
+{noindex && <meta name="robots" content="noindex, follow">}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:site_name" content="Roadmap Labs">
+<meta property="og:locale" content="en_AU">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={abs('/og/roadmap-labs.png')}>
+<meta name="twitter:card" content="summary_large_image">
+{ld.map((s) => <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />)}
+<style is:inline set:html={css} />
+<style is:inline>
+html{font-family:'Instrument Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:#ffffff;color:#000710}
+.cv-phone{display:none}
+@media (max-width:760px){.cv-desk{display:none}.cv-phone{display:block}}
+</style>
+<slot name="head" />
+</head>
+<body>
+<slot />
+</body>
+</html>
