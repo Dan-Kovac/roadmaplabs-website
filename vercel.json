@@ -95,6 +95,15 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -112,6 +121,42 @@
       "source": "/articles",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/how-we-work",
+      "destination": "/what-you-get",
+      "permanent": false
+    },
+    {
+      "source": "/who-its-for",
+      "destination": "/what-you-get",
+      "permanent": false
+    },
+    {
+      "source": "/tools",
+      "destination": "/what-you-get",
+      "permanent": false
+    },
+    {
+      "source": "/why-claude",
+      "destination": "/what-we-build",
+      "permanent": false
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing-and-security",
+      "permanent": false
+    },
+    {
+      "source": "/security",
+      "destination": "/pricing-and-security",
+      "permanent": false
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/cleanup",
+      "schedule": "0 17 * * *"
     }
   ]
 }

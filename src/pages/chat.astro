@@ -1,0 +1,51 @@
+---
+// The chat, from the "Chat" (desktop) and "Phone chat" boards on the design canvas. Answers stream from /api/ask
+// (Claude), which holds every guardrail and cap on the server. ?q=... asks a question straight away; ?book=1 opens
+// booking. The live logic is src/canvas/chat-logic.js.
+import Canvas from '../layouts/Canvas.astro';
+import { ChatPage, css } from '../canvas/pages.jsx';
+import { SITE_CONTENT, CONTACT } from '../data/site-content';
+import { LINES, CHAT } from '../lib/chat/config';
+import { loadPages } from '../lib/site-content';
+import { siteProps } from '../canvas/site-props';
+
+const pages = await loadPages();
+const site = await siteProps(pages);
+const page = (path: string) => pages.find((p) => p.path === path);
+const src = (...paths: string[]) => paths.map(page).filter(Boolean).map((p) => ({ t: p!.title, path: p!.path, href: p!.path }));
+const bgs = ['#000710', 'linear-gradient(160deg, #0a4cff 0%, #00a3ff 100%)', '#dfe3ef'];
+const guides = Object.fromEntries(
+  SITE_CONTENT.filter((r) => r.kind === 'guide').map((r, i) => [r.slug, { t: r.title, d: r.body_md, href: (r.data as any).href, kind: (r.data as any).kind, bg: bgs[i % bgs.length] }]),
+);
+const props = {
+  nav: site.nav,
+  email: CONTACT.email,
+  phone: CONTACT.phone,
+  replyTime: CONTACT.replyTime,
+  consent: LINES.consent,
+  maxChars: CHAT.maxQuestionChars,
+  cal: (import.meta.env.PUBLIC_CAL_LINK as string | undefined) || 'dan-kovac/30min',
+  guides,
+  starters: ['What does working with Roadmap Labs look like?', 'How much does it cost?', 'Is this a fit for a business our size?'],
+  fitYes: ['An established Australian business', 'At least five employees, ideally 10 to 15', 'Systems and processes we can build on', "Some wins with AI, but core tasks aren't automated properly"],
+  fitNo: ['New startups still finding product market fit. Our guides are a better place to start.'],
+  offers: [
+    { t: 'Claude install', d: 'We interview your team, build the workflows and skills, connect your tools and check security.', price: 'From about $8,000' },
+    { t: 'Quarterly review', d: 'We check your skills, talk to the team and see what can be improved.', price: 'From about $2,500' },
+  ],
+  // Which pages an answer drew on, by its topic. Shown under "Sources".
+  sources: {
+    'free-chat': src('/what-you-get'), process: src('/what-we-build'), time: src('/what-you-get'), report: src('/what-you-get', '/pricing-and-security'),
+    booking: src('/what-you-get'), price: src('/pricing-and-security'), fit: src('/what-you-get'), security: src('/pricing-and-security'),
+    claude: src('/what-we-build'), tools: src('/what-you-get'), after: src('/what-you-get'), custom: src('/what-we-build'),
+  },
+};
+---
+<Canvas
+  title="Ask Roadmap Labs | AI in your business"
+  description="Ask anything about setting up AI in an established Australian business. Answers from Roadmap Labs, and a free 30-minute chat with Dan when you want one."
+  path="/chat"
+  css={css.chat}
+>
+  <ChatPage client:load {...props} />
+</Canvas>

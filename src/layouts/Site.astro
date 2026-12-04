@@ -1,0 +1,124 @@
+---
+// Layout for the chat site pages (home, chat, information pages): Instrument Sans, the canvas look, a slim
+// header and footer. Older pages (work, about, blog, contact) still use Base.astro.
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '../styles/cs.css';
+import { SITE, abs } from '../data/site';
+import { CONTACT } from '../data/site-content';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  /** The chat page has its own full-height header and no footer. */
+  bare?: boolean;
+  schema?: object[];
+}
+const { title, description, path, noindex = false, bare = false, schema = [] } = Astro.props;
+const canonical = abs(path);
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['ProfessionalService', 'Organization'],
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png`, width: 1200, height: 362 },
+    description: 'We install a Claude operating system in established Australian businesses: workflows, skills and your tools connected, in two to three weeks.',
+    email: SITE.email,
+    taxID: `ABN ${SITE.abn}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Melbourne', addressRegion: 'VIC', addressCountry: 'AU' },
+    areaServed: { '@type': 'Country', name: 'Australia' },
+    founder: { '@type': 'Person', name: 'Dan Kovac' },
+  },
+  ...schema,
+];
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+{!noindex && <link rel="canonical" href={canonical}>}
+{noindex && <meta name="robots" content="noindex, follow">}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:site_name" content="Roadmap Labs">
+<meta property="og:locale" content="en_AU">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={abs('/og/roadmap-labs.png')}>
+<meta name="twitter:card" content="summary_large_image">
+{ld.map((s) => <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />)}
+<slot name="head" />
+</head>
+<body class="cs">
+{bare ? <slot /> : (
+  <>
+    <a class="cs-skip" href="#main">Skip to content</a>
+    <header class="cs-head">
+      <a href="/" class="cs-logo" aria-label="Roadmap Labs home"><img src="/logo-mark.svg" alt="Roadmap Labs" width="120" height="28"></a>
+      <nav class="cs-nav" aria-label="Main">
+        <a href="/what-you-get">How we work</a>
+        <a href="/blog">Guides and insights</a>
+        <a href="/chat" class="cs-nav-ask">Ask</a>
+      </nav>
+      <a class="cs-btn cs-btn--sm" href="/chat?book=1">Book a 30-minute chat</a>
+      <button class="cs-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="cs-sheet">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </header>
+    <div class="cs-sheet" id="cs-sheet" hidden>
+      <a href="/">Home</a>
+      <a href="/what-you-get">How we work</a>
+      <a href="/blog">Guides and insights</a>
+      <a href="/chat">Ask a question</a>
+      <a class="cs-btn" href="/chat?book=1">Book a 30-minute chat</a>
+    </div>
+    <main id="main"><slot /></main>
+    <footer class="cs-foot">
+      <div class="cs-foot-in">
+        <img src="/logo-mark.svg" alt="Roadmap Labs" width="120" height="28" loading="lazy">
+        <nav aria-label="Footer" class="cs-foot-links">
+          <a href="/what-you-get">How we work</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/what-we-build">What we build</a>
+          <a href="/security">Data and security</a>
+          <a href="/pricing-and-security">Pricing and security</a>
+          <a href="/tools">Tools</a>
+          <a href="/blog">Guides and insights</a>
+          <a href="/work">Our work</a>
+          <a href="/about">About Dan</a>
+          <a href="/privacy">Privacy policy</a>
+        </nav>
+        <div class="cs-foot-contact">
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <span>{CONTACT.phone}</span>
+          <span>Melbourne, working across Australia</span>
+        </div>
+      </div>
+      <p class="cs-foot-small">Roadmap Labs acknowledges the Traditional Custodians of the lands on which we live and work, and pays respect to Elders past and present.</p>
+      <p class="cs-foot-small">© 2026 Roadmap Labs · ABN {SITE.abn}</p>
+    </footer>
+    <script is:inline>
+      (function () {
+        var b = document.querySelector('.cs-menu'), s = document.getElementById('cs-sheet');
+        if (!b || !s) return;
+        function set(o) { s.hidden = !o; b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); document.body.classList.toggle('cs-locked', o); }
+        b.addEventListener('click', function () { set(s.hidden); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !s.hidden) { set(false); b.focus(); } });
+      })();
+    </script>
+  </>
+)}
+</body>
+</html>

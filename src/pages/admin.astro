@@ -1,0 +1,135 @@
+---
+// Admin for Dan only: chat on/off, this month's AI spend, questions the chat couldn't answer, follow-up requests,
+// and editing the site words. Sign-in is a Supabase email link; /api/admin checks the address on the server.
+import Site from '../layouts/Site.astro';
+const url = (import.meta.env.SUPABASE_URL as string | undefined) || '';
+const key = (import.meta.env.SUPABASE_ANON_KEY as string | undefined) || '';
+---
+<Site title="Admin | Roadmap Labs" description="Admin." path="/admin" noindex>
+  <style is:global>
+    .ad { max-width: 980px; margin: 0 auto; padding: 32px 32px 80px; display: flex; flex-direction: column; gap: 28px; }
+    .ad h1 { margin: 0; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; }
+    .ad h2 { margin: 0 0 12px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .ad-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .ad-stat { background: var(--cs-soft); border-radius: 18px; padding: 16px; }
+    .ad-stat b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+    .ad-stat span { font-size: 13px; color: var(--cs-sub); }
+    .ad-list { display: flex; flex-direction: column; border: 1px solid var(--cs-line); border-radius: 18px; overflow: hidden; }
+    .ad-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-top: 1px solid var(--cs-soft); font-size: 14px; line-height: 1.45; }
+    .ad-item:first-child { border-top: 0; }
+    .ad-item .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .ad-item small { color: var(--cs-mute); }
+    .ad-item button { flex: 0 0 auto; }
+    .ad textarea, .ad input[type=text], .ad input[type=email] { width: 100%; border: 1px solid var(--cs-edge); border-radius: 12px; padding: 10px 12px; font-size: 15px; background: #fff; }
+    .ad textarea { min-height: 140px; font-family: inherit; line-height: 1.5; }
+    .ad details { border: 1px solid var(--cs-line); border-radius: 14px; padding: 12px 16px; }
+    .ad summary { cursor: pointer; font-weight: 500; min-height: 32px; display: flex; align-items: center; gap: 8px; }
+    .ad summary small { color: var(--cs-mute); font-weight: 400; }
+    .ad .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+    .ad .msg { font-size: 14px; color: var(--cs-sub); }
+    .ad-toggle { display: flex; align-items: center; gap: 12px; }
+    @media (max-width: 760px) { .ad { padding: 20px 16px 60px; } }
+  </style>
+  <div class="ad" id="ad" data-url={url} data-key={key}>
+    <h1>Admin</h1>
+    <section id="ad-signin">
+      <p class="msg">Sign in with your email. You'll get a link.</p>
+      <form id="ad-form" class="row"><input type="email" id="ad-email" required autocomplete="email" placeholder="you@roadmaplabs.com.au" style="max-width: 360px"><button class="cs-btn" type="submit">Send sign-in link</button></form>
+      <p class="msg" id="ad-signin-msg" role="status"></p>
+    </section>
+    <div id="ad-body" hidden></div>
+  </div>
+  <script>
+    import { createClient } from '@supabase/supabase-js';
+    const root = document.getElementById('ad')!;
+    const out = document.getElementById('ad-body')!;
+    const signin = document.getElementById('ad-signin')!;
+    const smsg = document.getElementById('ad-signin-msg')!;
+    const url = root.dataset.url || '';
+    const key = root.dataset.key || '';
+    if (!url || !key) smsg.textContent = 'Supabase is not connected to this build yet.';
+    const sb = url && key ? createClient(url, key) : null;
+
+    const h = (tag: string, attrs: Record<string, any> = {}, kids: (Node | string | null)[] = []) => {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) { if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); }
+      kids.forEach((c) => c && n.append(c));
+      return n;
+    };
+    const when = (s: string) => new Date(s).toLocaleString('en-AU', { timeZone: 'Australia/Melbourne', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+
+    async function token() { return (await sb!.auth.getSession()).data.session?.access_token || ''; }
+    async function api(method: string, body?: object) {
+      const r = await fetch('/api/admin', { method, headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || 'Failed');
+      return j;
+    }
+
+    async function load() {
+      let d: any;
+      try { d = await api('GET'); } catch (e: any) { signin.hidden = false; out.hidden = true; smsg.textContent = e.message; return; }
+      signin.hidden = true; out.hidden = false; out.replaceChildren();
+      const toggle = h('input', { type: 'checkbox', id: 'ad-on', ...(d.chat_enabled ? { checked: '' } : {}) }) as HTMLInputElement;
+      toggle.addEventListener('change', async () => { await api('POST', { action: 'chat', enabled: toggle.checked }); load(); });
+      out.append(
+        h('section', {}, [
+          h('h2', { text: 'Chat' }),
+          h('label', { class: 'ad-toggle' }, [toggle, h('span', { text: d.env_off ? 'Switched off in Vercel (CHAT_ENABLED=false)' : d.chat_enabled ? 'Chat is on' : 'Chat is off' })]),
+        ]),
+        h('section', { class: 'ad-stats' }, [
+          stat(`US$${Number(d.spend_month_usd).toFixed(2)}`, `AI spend this month (alert at $${d.alert_usd}, off at $${d.cap_usd})`),
+          stat(d.last30.conversations, 'Conversations, last 30 days'),
+          stat(d.last30.questions, 'Questions, last 30 days'),
+          stat(d.last30.booked, 'Booked from the chat'),
+          stat(d.last30.sent_to_dan, 'Sent to you'),
+        ]),
+        listSection('Follow-up requests', d.leads, (l: any) => [h('div', { class: 'grow' }, [h('b', { text: `${l.name || 'No name'} · ` }), h('a', { href: `mailto:${l.email}`, text: l.email }), l.business ? ` · ${l.business}` : '', h('div', { text: l.question }), h('small', { text: when(l.created_at) })])]),
+        listSection("Questions the chat couldn't answer well", d.gaps, (g: any) => [
+          h('div', { class: 'grow' }, [h('div', { text: g.question }), h('small', { text: `${g.reason} · ${when(g.created_at)}` })]),
+          h('button', { class: 'cs-btn cs-btn--ghost cs-btn--sm', type: 'button', text: 'Covered now', onclick: async () => { await api('POST', { action: 'resolve_gap', id: g.id }); load(); } }),
+        ]),
+        listSection('Latest questions', d.recent, (m: any) => [h('div', { class: 'grow' }, [h('div', { text: m.content }), h('small', { text: when(m.created_at) })])]),
+        contentSection(d.content),
+        h('button', { class: 'cs-btn cs-btn--ghost', type: 'button', text: 'Sign out', onclick: async () => { await sb!.auth.signOut(); location.reload(); } }),
+      );
+    }
+    const stat = (b: any, s: string) => h('div', { class: 'ad-stat' }, [h('b', { text: String(b) }), h('span', { text: s })]);
+    function listSection(title: string, rows: any[], item: (r: any) => (Node | string)[]) {
+      return h('section', {}, [h('h2', { text: `${title} (${rows.length})` }), rows.length ? h('div', { class: 'ad-list' }, rows.map((r) => h('div', { class: 'ad-item' }, item(r)))) : h('p', { class: 'msg', text: 'Nothing yet.' })]);
+    }
+    function contentSection(rows: any[]) {
+      const kinds: Record<string, string> = { page: 'Information pages', fact: 'Facts', agent_knowledge: 'Agent knowledge and set lines', guide: 'Guides' };
+      const sec = h('section', {}, [h('h2', { text: 'Site words' }), h('p', { class: 'msg', text: 'The chat picks up changes within five minutes. Information pages rebuild after you save.' })]);
+      for (const kind of Object.keys(kinds)) {
+        sec.append(h('h3', { text: kinds[kind], style: 'margin:18px 0 8px;font-size:16px' }));
+        rows.filter((r) => r.kind === kind).forEach((r) => {
+          const title = h('input', { type: 'text', value: r.title }) as HTMLInputElement;
+          const body = h('textarea', {}, [kind === 'page' ? JSON.stringify(r.data, null, 2) : r.body_md]) as HTMLTextAreaElement;
+          const status = h('select', {}, ['published', 'draft'].map((s) => h('option', { value: s, ...(r.status === s ? { selected: '' } : {}), text: s }))) as HTMLSelectElement;
+          const msg = h('span', { class: 'msg', role: 'status' });
+          const save = h('button', { class: 'cs-btn cs-btn--sm', type: 'button', text: 'Save', onclick: async () => {
+            msg.textContent = 'Saving…';
+            try {
+              const patch: any = { action: 'save_content', slug: r.slug, title: title.value, status: status.value };
+              if (kind === 'page') patch.data = JSON.parse(body.value); else patch.body_md = body.value;
+              const res = await api('POST', patch);
+              msg.textContent = res.rebuilding ? 'Saved. The site is rebuilding (a minute or two).' : 'Saved.';
+            } catch (e: any) { msg.textContent = e.message; }
+          } });
+          sec.append(h('details', {}, [h('summary', {}, [r.title, h('small', { text: `${r.slug} · ${r.status}` })]), h('div', { class: 'row' }, [title]), h('div', { class: 'row' }, [body]), h('div', { class: 'row' }, [status, save, msg])]));
+        });
+      }
+      return sec;
+    }
+
+    document.getElementById('ad-form')!.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const email = (document.getElementById('ad-email') as HTMLInputElement).value.trim();
+      const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: `${location.origin}/admin` } });
+      smsg.textContent = error ? error.message : 'Check your email for the sign-in link.';
+    });
+    if (sb) { sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN') load(); }); token().then((t) => { if (t) load(); }); }
+  </script>
+</Site>

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roadmap Labs homepage</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="ds/roadmap-labs/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#000710}a:hover{color:#0a4cff}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; font-family: 'Instrument Sans', sans-serif; color: #000710; letter-spacing: -0.01em">
+
+<a id="rl-go-chat" href="Chat.dc.html" aria-hidden="true" tabindex="-1" style="display: none"></a>
+<div style="padding: 16px 24px 0">
+<section id="rl-hero" style="background: linear-gradient(180deg, #ececf1 0%, #f7f7fa 100%); border-radius: 40px; padding: 32px 40px 48px">
+  <div style="max-width: 1360px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center">
+    <a href="Main.dc.html" aria-label="Roadmap Labs home" style="display: block; line-height: 0"><img src="/_blob/2d11c8e0302c613af79078f7dcdd5d42" alt="Roadmap Labs" style="height: 36px; width: auto; display: block"></a>
+    <button type="button" style="background: #000710; color: #ffffff; border: 0; border-radius: 9999px; padding: 12px 22px; font: 500 16px 'Instrument Sans', sans-serif; cursor: pointer">Menu</button>
+  </div>
+
+  <div style="text-align: center; padding: 56px 0 48px">
+    <h1 style="margin: 0 auto; font-family: 'Instrument Sans', sans-serif; font-weight: 500; font-size: 88px; line-height: 1; letter-spacing: -0.035em; max-width: 14ch">We install a Claude operating system in your business.</h1>
+  </div>
+
+  <div style="max-width: 900px; margin: 0 auto; background: #000710; border-radius: 40px; padding: 14px; box-shadow: 0 30px 60px rgba(0,7,16,.18)">
+    <form onSubmit="{{submit}}" style="background: #ffffff; border-radius: 9999px; display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 28px; margin: 0">
+      <label for="hero-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Ask Roadmap Labs</label>
+      <input id="hero-ask" value="{{text}}" onChange="{{type}}" placeholder="{{placeholder}}" autocomplete="off" style="flex: 1; min-width: 0; border: 0; outline: none; font: 400 19px 'Instrument Sans', sans-serif; color: #000710; background: transparent">
+      <button type="button" onClick="{{mic}}" aria-label="{{micLabel}}" style="width: 52px; height: 52px; border-radius: 9999px; border: 0; background: {{micBg}}; color: {{micInk}}; cursor: pointer; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      </button>
+      <a href="Chat.dc.html" data-ask="{{heroAsk}}" aria-label="Ask" style="width: 52px; height: 52px; border-radius: 9999px; background: #0a4cff; color: #ffffff; font-size: 22px; text-decoration: none; display: flex; align-items: center; justify-content: center">↑</a>
+    </form>
+
+    <sc-if value="{{listening}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 14px; height: 460px; border-radius: 28px; background: #0b1226; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px">
+        <div style="display: flex; align-items: center; gap: 8px; height: 80px">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="9">
+            <span style="width: 8px; height: {{b.h}}px; border-radius: 4px; background: {{b.c}}; transition: height .25s"></span>
+          </sc-for>
+        </div>
+        <div style="font-family: 'Instrument Sans', sans-serif; font-size: 34px; letter-spacing: -0.02em; max-width: 24ch; text-align: center; min-height: 42px">{{heard}}</div>
+        <div style="display: flex; gap: 12px">
+          <a href="Chat.dc.html" data-ask="{{heardQ}}" style="background: #ffffff; color: #000710; border-radius: 9999px; padding: 12px 22px; font: 500 15px 'Instrument Sans', sans-serif; text-decoration: none">Done</a>
+          <button type="button" onClick="{{cancelMic}}" style="background: transparent; color: #ffffff; border: 1px solid #60646c; border-radius: 9999px; padding: 12px 22px; font: 500 15px 'Instrument Sans', sans-serif; cursor: pointer">Cancel</button>
+        </div>
+        <span style="font-size: 13px; color: #b9bbc6">Listening. Speak your question.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{browsing}}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top: 14px; height: 460px; border-radius: 28px; position: relative; overflow: hidden">
+        <sc-for list="{{slides}}" as="s" hint-placeholder-count="6">
+          <a href="Chat.dc.html" data-ask="{{s.q}}" aria-label="Ask: {{s.q}}" style="position: absolute; inset: 0; border: 0; padding: 24px; cursor: pointer; text-decoration: none; box-sizing: border-box; background: {{s.bg}}; opacity: {{s.op}}; transform: scale({{s.sc}}); transition: opacity .7s ease, transform 1.2s ease; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left">
+            <span></span>
+            <span style="color: #ffffff; font: 500 30px/1.15 'Instrument Sans', sans-serif; letter-spacing: -0.02em; max-width: 22ch">“{{s.q}}”</span>
+          </a>
+        </sc-for>
+        <div style="position: absolute; left: 24px; right: 24px; bottom: 16px; display: flex; gap: 6px; pointer-events: none">
+          <sc-for list="{{slides}}" as="s" hint-placeholder-count="6">
+            <span style="flex: 1; height: 3px; border-radius: 2px; background: {{s.dot}}"></span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{browsing}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; justify-content: center; gap: 12px; padding-top: 24px">
+      <button type="button" onClick="{{prev}}" aria-label="Previous question" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #b9bbc6; background: #ffffff; cursor: pointer; font-size: 16px">‹</button>
+      <button type="button" onClick="{{toggle}}" aria-label="{{playLabel}}" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #b9bbc6; background: #ffffff; cursor: pointer; font-size: 13px">{{playIcon}}</button>
+      <button type="button" onClick="{{next}}" aria-label="Next question" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #b9bbc6; background: #ffffff; cursor: pointer; font-size: 16px">›</button>
+    </div>
+  </sc-if>
+</section>
+</div>
+
+<section id="what" style="padding: 160px 24px 140px">
+  <div style="max-width: 1080px; margin: 0 auto; text-align: center">
+    <h2 style="margin: 0 auto 72px; max-width: 22ch; font-family: 'Instrument Sans', sans-serif; font-weight: 500; font-size: 60px; line-height: 1.05; letter-spacing: -0.04em">We make AI work for your business by properly automating the jobs that matter <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 0.95em; height: 0.95em; border-radius: 9999px; background: #0a4cff; color: #ffffff; vertical-align: -0.08em; margin: 0 0.12em"><svg width="0.5em" height="0.5em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span> and connecting <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 0.95em; height: 0.95em; border-radius: 9999px; background: #f3f3f7; color: #0a4cff; vertical-align: -0.08em; margin: 0 0.12em"><svg width="0.55em" height="0.55em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.4L20 10l-6.2 1.6L12 18l-1.8-6.4L4 10l6.2-1.6z"></path><path d="M19 15l.8 2.4L22 18l-2.2.6L19 21l-.8-2.4L16 18l2.2-.6z"></path></svg></span> Claude to your tools.</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; text-align: left">
+      <sc-for list="{{pillars}}" as="p" hint-placeholder-count="3">
+        <div style="background: #f3f3f7; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="height: 220px; background: {{p.img}}; position: relative">
+            <span aria-hidden="true" style="position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 9999px; background: rgba(255,255,255,.92); color: #0a4cff; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
+          </div>
+          <div style="padding: 28px 28px 32px">
+            <div style="font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 10px">{{p.t}}</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #60646c">{{p.d}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin: 56px auto 0; max-width: 34ch; font-size: 28px; line-height: 1.3; letter-spacing: -0.025em; color: #000710">You end up with Claude set up as the blueprint of your business. <span style="color: #60646c">Connected to everything. It just works.</span></p>
+  </div>
+</section>
+
+
+
+<section id="how" style="padding: 0 24px 140px">
+  <div style="max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 96px">
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+      <div style="flex: 0 0 340px; height: 340px; border-radius: 28px; background: #000710; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 28px; box-sizing: border-box">
+        <div style="align-self: flex-end; background: #ffffff; color: #000710; border-radius: 18px; padding: 12px 16px; font-size: 14px; max-width: 85%">How are you using AI at the moment?</div>
+        <div style="background: rgba(255,255,255,.14); color: #ffffff; border-radius: 18px; padding: 12px 16px; font-size: 14px; line-height: 1.45; max-width: 90%">What's working for you, and what's not?</div>
+        <div style="display: flex; gap: 8px; margin-top: 4px"><span style="background: #ffffff; color: #000710; border-radius: 9999px; padding: 6px 12px; font-size: 12px; font-weight: 500">30 minutes</span><span style="background: rgba(255,255,255,.14); color: #ffffff; border-radius: 9999px; padding: 6px 12px; font-size: 12px">Free</span></div>
+      </div>
+      <div style="flex: 1 1 300px; min-width: 0">
+        <div style="font-size: 14px; font-weight: 600; color: #0a4cff; margin-bottom: 10px">01</div>
+        <h2 style="margin: 0 0 14px; font-size: 32px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 500">A free 30-minute chat.</h2>
+        <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.55; color: #60646c; max-width: 40ch">We talk about how you're using AI at the moment, what's working for you and what's not. If you're further along, we'll try to give you some quick wins you can set up yourself.</p>
+        <a href="Chat.dc.html" data-ask="What happens in the free chat?" style="font-size: 15px; font-weight: 500; text-decoration: none">Ask what the chat covers</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+      <div style="flex: 0 0 340px; height: 340px; border-radius: 28px; background: radial-gradient(ellipse at 30% 30%, #c9d5ff 0%, rgba(201,213,255,0) 60%), #e9ecf8; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+        <div style="width: 100%; background: #ffffff; border-radius: 18px; padding: 18px; box-shadow: 0 16px 32px rgba(0,7,16,.10)">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px"><span style="font-size: 14px; font-weight: 600">What we'd build first</span><span style="font-size: 11px; color: #6f737b">By value</span></div>
+          <sc-for list="{{ranked}}" as="r" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #f3f3f7; font-size: 13px"><span style="width: 20px; height: 20px; border-radius: 9999px; background: #f3f3f7; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{r.n}}</span><span style="flex: 1">{{r.t}}</span><span style="height: 5px; width: {{r.w}}px; border-radius: 3px; background: #0a4cff"></span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1 1 300px; min-width: 0">
+        <div style="font-size: 14px; font-weight: 600; color: #0a4cff; margin-bottom: 10px">02</div>
+        <h2 style="margin: 0 0 14px; font-size: 32px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 500">Your report in 48 hours.</h2>
+        <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.55; color: #60646c; max-width: 40ch">What we'd actually build for you, and what it's worth over 12 months. The plan is yours. You can just take it and go.</p>
+        <a href="Chat.dc.html" data-ask="What's in the report?" style="font-size: 15px; font-weight: 500; text-decoration: none">Ask what's in the report</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+      <div style="flex: 0 0 340px; height: 340px; border-radius: 28px; background: linear-gradient(135deg, #0a4cff 0%, #00a3ff 100%); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+        <div style="width: 100%; background: #ffffff; border-radius: 18px; padding: 18px; box-shadow: 0 16px 32px rgba(0,7,16,.14)">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px"><span style="font-size: 14px; font-weight: 600">Connected to Claude</span><span style="background: #e5f4e4; color: #1f6b2a; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 500">No passwords</span></div>
+          <sc-for list="{{mapFiles}}" as="f" hint-placeholder-count="5">
+            <div style="display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid #f3f3f7; font-size: 13px"><span style="flex: 0 0 96px; font-weight: 500">{{f.p}}</span><span style="color: #6f737b">{{f.d}}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1 1 300px; min-width: 0">
+        <div style="font-size: 14px; font-weight: 600; color: #0a4cff; margin-bottom: 10px">03</div>
+        <h2 style="margin: 0 0 14px; font-size: 32px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 500">Two to three weeks to build and test.</h2>
+        <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.55; color: #60646c; max-width: 40ch">Week one is the interview, a look at your tool stack, and getting access sorted. Week two we implement it, test it and see how it works. We're not going to need your passwords.</p>
+        <a href="Chat.dc.html" data-ask="How much of my time will this take?" style="font-size: 15px; font-weight: 500; text-decoration: none">Ask how much of your time it takes</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+      <div style="flex: 0 0 340px; height: 340px; border-radius: 28px; background: #f3f3f7; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+        <div style="width: 100%; background: #ffffff; border-radius: 18px; padding: 18px; box-shadow: 0 16px 32px rgba(0,7,16,.08)">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px"><span style="font-size: 14px; font-weight: 600">Test log</span><span style="font-size: 11px; color: #6f737b">Real examples</span></div>
+          <sc-for list="{{tests}}" as="x" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #f3f3f7; font-size: 13px"><span style="flex: 1">{{x}}</span><span style="background: #e5f4e4; color: #1f6b2a; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 500">Pass</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1 1 300px; min-width: 0">
+        <div style="font-size: 14px; font-weight: 600; color: #0a4cff; margin-bottom: 10px">04</div>
+        <h2 style="margin: 0 0 14px; font-size: 32px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 500">Handover.</h2>
+        <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.55; color: #60646c; max-width: 40ch">Teams generally pick this up pretty quickly. Your team gets Loom videos on the workflows we built, and a direct line to us. When we're done, we step off your tools and systems.</p>
+        <a href="Chat.dc.html" data-ask="What happens after handover?" style="font-size: 15px; font-weight: 500; text-decoration: none">Ask about handover</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="guides" style="padding: 140px 24px; background: #f7f7fa">
+  <div style="max-width: 1280px; margin: 0 auto">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 40px">
+      <div>
+        <h2 style="margin: 0 0 16px; font-family: 'Instrument Sans', sans-serif; font-weight: 500; font-size: 72px; line-height: 1; letter-spacing: -0.04em">Guides and insights</h2>
+        <p style="margin: 0; font-size: 19px; color: #60646c; max-width: 44ch">Plain answers on setting up AI in a small business. Everything here also feeds the chat.</p>
+      </div>
+      <div style="display: flex; gap: 8px; background: #ffffff; border-radius: 9999px; padding: 6px">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+          <button type="button" onClick="{{t.pick}}" style="border: 0; border-radius: 9999px; padding: 10px 18px; cursor: pointer; font: 500 15px 'Instrument Sans', sans-serif; background: {{t.bg}}; color: {{t.ink}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{showFeature}}" hint-placeholder-val="{{ true }}">
+      <a href="Post.dc.html" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-radius: 40px; overflow: hidden; background: #ffffff; text-decoration: none; color: #000710; margin-bottom: 20px">
+        <div style="min-height: 420px; background: #000710; display: flex; align-items: center; justify-content: center; padding: 40px">
+          <div style="width: 420px; background: #ffffff; border-radius: 24px; padding: 24px 28px">
+            <div style="font-size: 13px; color: #6f737b; margin-bottom: 8px">The simple sum</div>
+            <div style="font-size: 28px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 16px">Hours saved × hourly rate</div>
+            <div style="font-size: 13px; color: #6f737b; margin-bottom: 10px">What it leaves out</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{missing}}" as="m" hint-placeholder-count="6">
+                <span style="background: #f3f3f7; border-radius: 9999px; padding: 6px 12px; font-size: 13px">{{m}}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+          <div>
+            <div style="font-size: 14px; color: #60646c; margin-bottom: 16px">Insight · 12 Nov 2026</div>
+            <div style="font-size: 36px; line-height: 1.1; letter-spacing: -0.035em; font-weight: 500; margin-bottom: 16px">Before you hire an AI automation agency, check their maths</div>
+            <div style="font-size: 17px; line-height: 1.55; color: #60646c">AI automation agencies quote big savings from one line of maths. What that sum leaves out, and what to ask before you sign.</div>
+          </div>
+          <span style="font-size: 16px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Read the insight</span>
+        </div>
+      </a>
+    </sc-if>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="5">
+        <a href="{{c.href}}" style="background: #ffffff; border-radius: 28px; overflow: hidden; text-decoration: none; color: #000710; display: flex; flex-direction: column">
+          <div style="height: 200px; background: {{c.bg}}; display: flex; align-items: flex-end; padding: 20px"><span style="background: rgba(255,255,255,.92); border-radius: 9999px; padding: 6px 12px; font-size: 13px; font-weight: 500">{{c.kind}}</span></div>
+          <div style="padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+            <span style="font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500">{{c.t}}</span>
+            <span style="font-size: 15px; line-height: 1.5; color: #60646c">{{c.d}}</span>
+            <span style="margin-top: auto; padding-top: 8px; font-size: 13px; color: #6f737b">{{c.meta}}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px">
+      <a href="Chat.dc.html" style="background: #000710; color: #ffffff; border-radius: 9999px; padding: 14px 22px; font-size: 15px; font-weight: 500; text-decoration: none">Can't find it? Ask the chat</a>
+      <a href="Blog.dc.html" style="color: #000710; font-size: 16px; font-weight: 500">See all guides and insights</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="faq" style="padding: 140px 24px 80px; text-align: center">
+  <div style="display: flex; flex-direction: column; gap: 6px; font-family: 'Instrument Sans', sans-serif; font-size: 44px; line-height: 1.2; letter-spacing: -0.03em">
+    <sc-for list="{{faq}}" as="q" hint-placeholder-count="7">
+      <a href="Chat.dc.html" data-ask="{{q}}" style="text-decoration: none">{{q}}</a>
+    </sc-for>
+  </div>
+</section>
+
+<section id="book" style="padding: 60px 24px 40px; text-align: center">
+  <h2 style="margin: 0 0 32px; font-family: 'Instrument Sans', sans-serif; font-weight: 500; font-size: 150px; line-height: 0.95; letter-spacing: -0.045em">Start with a 30-minute chat.</h2>
+  <p style="margin: 0 auto 32px; max-width: 30ch; font-size: 22px; line-height: 1.4; color: #60646c">We're not going to build anything we can't show you an ROI on.</p>
+  <a href="Chat.dc.html" data-ask="I'd like to book a 30-minute chat" style="display: inline-flex; background: #0a4cff; color: #ffffff; border-radius: 9999px; padding: 16px 28px; font: 500 17px 'Instrument Sans', sans-serif; text-decoration: none">Book a 30-minute chat</a>
+  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; padding-top: 64px; font-size: 14px; color: #60646c">
+    <a href="Info.dc.html">How we work</a><a href="Chat.dc.html" data-ask="What's in a Claude operating system?">The operating system</a><a href="Chat.dc.html" data-ask="Is this a fit for a business our size?">Who it's for</a><a href="Blog.dc.html">Guides</a><span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>
+  </div>
+</section>
+
+<div style="opacity: {{pillOp}}; visibility: {{pillVis}}; transform: translateY({{pillY}}px); transition: opacity .3s ease, transform .3s ease; position: sticky; bottom: 20px; display: flex; justify-content: center; padding: 0 24px 24px; pointer-events: none">
+  <form onSubmit="{{pillGo}}" style="margin: 0; pointer-events: auto; width: min(100%, 560px); background: #ffffff; border: 1px solid #b9bbc6; border-radius: 9999px; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 24px; box-shadow: 0 8px 24px rgba(0,7,16,.12)">
+    <label for="pill" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Ask anything</label>
+    <input id="pill" value="{{pillText}}" onChange="{{pillType}}" maxlength="500" placeholder="Ask anything…" autocomplete="off" style="flex: 1; min-width: 0; border: 0; outline: none; font: 400 16px 'Instrument Sans', sans-serif; background: transparent">
+    <button type="submit" aria-label="Ask" style="width: 40px; height: 40px; border-radius: 9999px; border: 0; background: #f3f3f7; color: #60646c; font-size: 18px; cursor: pointer">↑</button>
+  </form>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { i: 0, playing: true, mode: "browse", text: "", asked: "", key: "", heard: "", tick: 0, step: 0, tab: "all", pastHero: false, pillText: "" };
+  }
+  componentDidMount(){
+    this.stash = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest("[data-ask]") : null;
+      const q = a ? (a.getAttribute("data-ask") || "").trim() : "";
+      if (q) { try { window.localStorage.setItem("rl-ask", q.slice(0, 500)); } catch (err) {} }
+    };
+    document.addEventListener("click", this.stash, true);
+    this.io = null;
+    let tries = 0;
+    const watch = () => {
+      const hero = document.getElementById("rl-hero");
+      if (hero && typeof IntersectionObserver !== "undefined") {
+        this.io = new IntersectionObserver((es) => { const e = es[0]; this.setState({ pastHero: !e.isIntersecting && e.boundingClientRect.top < 0 }); }, { threshold: 0 });
+        this.io.observe(hero);
+      } else if (tries++ < 20) { this.heroWait = setTimeout(watch, 100); }
+      else { this.setState({ pastHero: true }); }
+    };
+    watch();
+    this.carousel = setInterval(() => {
+      if (this.state.playing && this.state.mode === "browse") this.setState({ i: (this.state.i + 1) % 6 });
+    }, 8000);
+    this.wave = setInterval(() => { if (this.state.mode === "listening") this.setState({ tick: this.state.tick + 1 }); }, 160);
+  }
+  componentWillUnmount(){ document.removeEventListener("click", this.stash, true); clearTimeout(this.heroWait); if (this.io) this.io.disconnect(); clearInterval(this.carousel); clearInterval(this.wave); clearInterval(this.speech); }
+  ask(q){
+    q = (q || "").trim().slice(0, 500); if (!q) return;
+    clearInterval(this.speech);
+    try { window.localStorage.setItem("rl-ask", q); } catch (e) {}
+    this.setState({ mode: "browse", text: "", pillText: "", heard: "" });
+    const go = document.getElementById("rl-go-chat");
+    if (go) go.click();
+  }
+  match(q){
+    const t = q.toLowerCase();
+    if (t.includes("set up claude")) return "setup";
+    if (t.includes("working with")) return "work";
+    if (t.includes("team worth") || t.includes("team plan") || t.includes(" pro")) return "plan";
+    if (t.includes("real value") || t.includes("where do i start")) return "start";
+    if (t.includes("systems thinking")) return "systems";
+    if (t.includes("operating system") || t.includes("what's in")) return "os";
+    if (t.includes("fit") || t.includes("for us")) return "fit";
+    return "other";
+  }
+  listen(){
+    if (this.state.mode === "listening") { this.ask(this.state.heard || this.state.text); return; }
+    const words = "How long does an install take?".split(" ");
+    let n = 0;
+    this.setState({ mode: "listening", heard: "" });
+    clearInterval(this.speech);
+    this.speech = setInterval(() => {
+      n++; this.setState({ heard: words.slice(0, n).join(" ") });
+      if (n >= words.length) clearInterval(this.speech);
+    }, 450);
+  }
+  renderVals() {
+    const S = this.state;
+    const stepData = [
+      { n: 1, t: "A free chat", d: "We talk about how the business runs and where the time goes. Both sides decide if an install is worth it. If it isn't, we say so.", you: "Tell us how things work today.", we: "Listen, ask questions and say plainly what an install would involve.", get: "A clear yes or no, and the next step.", ask: "Ask what the chat covers", bg: "#000710" },
+      { n: 2, t: "Interview and report", d: "Two or three of your people do a short interview. We read it, fill the gaps and rank what we'd build by value, with the cost.", you: "Two or three people answer questions about their work.", we: "Write the summary and the ranked report.", get: "A report and a proposal to sign.", ask: "Ask about the interview", bg: "radial-gradient(ellipse at 30% 30%, #c9d5ff 0%, rgba(201,213,255,0) 60%), #e9ecf8" },
+      { n: 3, t: "Connect and build", d: "On a guided call we connect your tools: you click, we drive. Then we map the business, you sign off the map, and we write the files.", you: "Join one guided call and sign off the map.", we: "Connect the tools, then write the files, workflows and skills.", get: "Your business, written down in your own Claude.", ask: "Ask what gets built", bg: "linear-gradient(160deg, #0a4cff 0%, #00a3ff 100%)" },
+      { n: 4, t: "Test and hand over", d: "Every workflow is tested on real examples from your business. When it all passes, your team takes over.", you: "Give us real examples to test with.", we: "Test, fix, then hand over with a written pack.", get: "A tested system your team runs, and our access removed.", ask: "Ask about handover", bg: "#f3f3f7" }
+    ];
+    const cardData = [
+      { type: "insight", kind: "Insight", t: "Do you have an AI problem or a process problem?", d: "AI can't automate a process you can't draw. A quick test and a 4-stage map of your business.", meta: "[Date to confirm]", href: "Blog.dc.html", bg: "radial-gradient(ellipse at 30% 40%, #c9d5ff 0%, rgba(201,213,255,0) 60%), #e9ecf8" },
+      { type: "guide", kind: "Guide", t: "Setting up Claude for your team", d: "Plans, Projects and connectors for a business of 5 to 20 people.", meta: "In progress", href: "Article.dc.html", bg: "linear-gradient(160deg, #0a4cff 0%, #00a3ff 100%)" },
+      { type: "guide", kind: "Guide", t: "How to use Claude in a business", d: "Where it helps first, and how to get your team using it.", meta: "In progress", href: "Article.dc.html", bg: "#000710" },
+      { type: "guide", kind: "Guide", t: "Systems thinking for business owners", d: "How to see your business as a set of jobs AI can follow.", meta: "In progress", href: "Article.dc.html", bg: "#dfe3ef" },
+      { type: "guide", kind: "Guide", t: "The business file system", d: "Organising what your business knows so AI can use it.", meta: "In progress", href: "Article.dc.html", bg: "linear-gradient(160deg, #1d3a8f 0%, #000710 100%)" }
+    ];
+    const rowData = [
+        { t: "Your business, written down.", d: "A start-here file, your mission, brand and customer profile, plus workflows and the written skills for each step.", link: "Ask what's in it", visual: "Visual: the file tree", bg: "#f3f3f7" },
+        { t: "Built for teams of 5 to 20.", d: "Established Australian businesses with revenue, customers and a team, where the business still runs on the owner.", link: "Ask if it fits you", visual: "", bg: "url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, #0a4cff" },
+        { t: "Yours to keep.", d: "You own the project, the files and the data. Nothing is locked to us.", link: "Ask about ownership", visual: "Visual: files in the client's own Claude", bg: "#f3f3f7" }
+    ];
+    const slides = [
+      { q: "How do I set up Claude properly for my team?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, linear-gradient(160deg, #0a4cff 0%, #0b1f5c 100%)" },
+      { q: "What does working with Roadmap Labs look like?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, linear-gradient(160deg, #1d3a8f 0%, #000710 100%)" },
+      { q: "Is Claude Team worth it for a business our size?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, linear-gradient(160deg, #3b5bd6 0%, #101a3a 100%)" },
+      { q: "How much of my time will this take?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, linear-gradient(160deg, #0a4cff 0%, #00a3ff 100%)" },
+      { q: "Do we have to change our tools?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, linear-gradient(160deg, #24305e 0%, #000710 100%)" },
+      { q: "What's in a Claude operating system?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, linear-gradient(160deg, #2f6bff 0%, #0b1f5c 100%)" }
+    ];
+    const n = slides.length;
+    const noAnswer = "We haven't written that answer up yet, so we won't guess. It's a good one to bring to a 30-minute chat with Dan.";
+    const A = {
+      setup: { text: "We write your business down in a set of files inside your own Claude: what the business is, who you serve, how you sound, and how each job gets done. Then every person and every chat starts from the same picture. Here's how we get there.", hasSteps: true, hasBook: true },
+      work: { text: "Four steps. We walk into the in-person session with a first version already drafted, not a blank page.", hasSteps: true, hasBook: true },
+      plan: { text: noAnswer, hasBook: true, hasGuide: true, guide: "Claude Team plan vs Pro: what a business actually needs (coming)" },
+      start: { text: "Most businesses we talk to have tools half-adopted and automations half-built, and the know-how lives in people's heads and inboxes. The start is writing it down where AI can use it.", hasFiles: true, hasBook: true },
+      systems: { text: noAnswer, hasBook: true, hasGuide: true, guide: "Systems thinking for business owners: applying it to AI (coming)" },
+      os: { text: "A set of plain files in your own Claude. Claude is our pick, and the files work with any AI tool. You own them.", hasFiles: true },
+      fit: { text: "We work with established Australian businesses with 5 to 20 staff, the sweet spot around 10.", hasFit: true, hasBook: true },
+      other: { text: noAnswer, hasBook: true }
+    };
+    const ans = A[S.key] || A.other;
+    const followQs = { setup: ["What's in a Claude operating system?","Is this a fit for us?"], work: ["What's in a Claude operating system?","Is this a fit for us?"], plan: ["How do I set up Claude properly for my team?"], start: ["What does working with Roadmap Labs look like?","Is this a fit for us?"], systems: ["What's in a Claude operating system?"], os: ["What does working with Roadmap Labs look like?","Is this a fit for us?"], fit: ["What does working with Roadmap Labs look like?"], other: ["What's in a Claude operating system?","Is this a fit for us?"] }[S.key] || [];
+    const live = S.mode === "listening";
+    return {
+      pillOp: S.pastHero ? 1 : 0,
+      pillVis: S.pastHero ? "visible" : "hidden",
+      pillY: S.pastHero ? 0 : 16,
+      browsing: S.mode === "browse",
+      listening: live,
+      chatting: S.mode === "chat",
+      text: S.text,
+      placeholder: "Try ‘" + slides[S.i].q + "’",
+      heroAsk: (S.text || "").trim() || slides[S.i].q,
+      heardQ: S.heard || "",
+      pillText: S.pillText,
+      pillType: (e) => this.setState({ pillText: e.target.value }),
+      pillGo: (e) => { e.preventDefault(); this.ask(S.pillText); },
+      type: (e) => this.setState({ text: e.target.value }),
+      submit: (e) => { e.preventDefault(); this.ask(S.text || (S.mode === "browse" ? slides[S.i].q : "")); },
+      slides: slides.map((s, k) => ({ ...s, op: k === S.i ? 1 : 0, sc: k === S.i ? 1 : 1.06, dot: k === S.i ? "#ffffff" : "rgba(255,255,255,.35)", ask: () => this.ask(s.q) })),
+      next: () => this.setState({ i: (S.i + 1) % n }),
+      prev: () => this.setState({ i: (S.i + n - 1) % n }),
+      toggle: () => this.setState({ playing: !S.playing }),
+      playIcon: S.playing ? "❚❚" : "▶",
+      playLabel: S.playing ? "Pause" : "Play",
+      mic: () => this.listen(),
+      cancelMic: () => { clearInterval(this.speech); this.setState({ mode: "browse", heard: "" }); },
+      micLabel: live ? "Stop and ask" : "Ask by voice",
+      micBg: live ? "#0a4cff" : "#f3f3f7",
+      micInk: live ? "#ffffff" : "#000710",
+      heard: S.heard || "…",
+      bars: [0,1,2,3,4,5,6,7,8].map((k) => ({ h: 12 + Math.round(60 * Math.abs(Math.sin((S.tick + 1) * (k + 2) * 0.7))), c: k % 2 ? "#00a3ff" : "#0a4cff" })),
+      asked: S.asked,
+      ans: { hasSteps: false, hasFiles: false, hasFit: false, hasBook: false, hasGuide: false, guide: "", ...ans },
+      steps: stepData.map((x, k) => ({ ...x, ink: k === S.step ? "#000710" : "#8b8d98", bar: k === S.step ? "#0a4cff" : "#e3e4ea", pick: () => this.setState({ step: k }) })),
+      cur: stepData[S.step],
+      v1: S.step === 0, v2: S.step === 1, v3: S.step === 2, v4: S.step === 3,
+      nextStep: () => this.setState({ step: (S.step + 1) % 4 }),
+      pillars: [{ img: "url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, #dfe3ef", t: "What good looks like", d: "We interview you and your team to get clear on what good looks like across your key tasks." }, { img: "url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, #dfe3ef", t: "Which tasks are worth it", d: "We work out what each automation costs and the hours it saves. If we can't show an ROI, we don't build it." }, { img: "url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, #dfe3ef", t: "What each one needs", d: "The tools and inputs each task needs. Then we implement it, test it and see how it works." }],
+      mapFiles: [{ p: "Xero", d: "Finance" }, { p: "Pipedrive", d: "CRM" }, { p: "Google Drive", d: "Files" }, { p: "Notion", d: "Notes and docs" }, { p: "skills/", d: "A recipe for each step" }],
+      ranked: [{ n: 1, t: "Proposals", w: 64 }, { n: 2, t: "Invoices", w: 48 }, { n: 3, t: "Compliance", w: 34 }, { n: 4, t: "Client communication", w: 20 }],
+      tests: ["Proposal for a new client", "Invoice run", "Compliance check", "Client update email"],
+      tabs: [["all","All"],["guide","Guides"],["insight","Insights"]].map(([k,l]) => ({ label: l, bg: S.tab === k ? "#000710" : "transparent", ink: S.tab === k ? "#ffffff" : "#000710", pick: () => this.setState({ tab: k }) })),
+      showFeature: S.tab !== "guide",
+      cards: cardData.filter((c) => S.tab === "all" || c.type === S.tab),
+      missing: ["Setup and build", "Checking the output", "Fixing mistakes", "Monthly running costs", "Maintenance", "Staff time to learn it"],
+      files: [
+        { p: "README.md", d: "Start here: the business and where things live" },
+        { p: "brand.md", d: "How you look and sound" },
+        { p: "customer.md", d: "Who you serve, in your words" },
+        { p: "reference.md", d: "Tools, accounts and decisions" },
+        { p: "workflows/", d: "Each job, step by step" },
+        { p: "skills/", d: "How to do each step well" }
+      ],
+      follow: followQs.map((q) => ({ q, ask: () => this.ask(q) })),
+      reset: () => this.setState({ mode: "browse", text: "", asked: "" }),
+      rows: rowData.map((r) => ({ ...r, lbl: r.visual ? "inline-flex" : "none" })),
+      faq: ["What does it cost?","How long does it take?","Is our data safe?","Which Claude plan do we need?","Do our staff need training?","What happens after handover?"]
+    };
+  }
+}
+</script>
+</body>
+</html>
