@@ -37,7 +37,7 @@ class Component extends DCLogic {
     const B = "url(/canvas/team-at-work-2.webp) center / cover no-repeat, #dfe3ef";
     const C = "url(/canvas/team-at-work-3.webp) center / cover no-repeat, #dfe3ef";
     const shade = "linear-gradient(180deg, rgba(0,7,16,0) 35%, rgba(0,7,16,.78) 100%), ";
-    const qs = ["How can I make AI work better in my business?", "How do I get the most out of AI?", "What would Claude actually know about my business?", "What would the folders and files look like for us?", "How do I get my team using it, not ignoring it?", "Why put it all on one platform?"];
+    const qs = ["What's different about your approach to AI?", "How can I make AI work better in my business?", "How do I get the most out of AI?", "What would the folders and files look like for us?", "How do I get my team using it, not ignoring it?", "What would Claude actually know about my business?"];
     const imgs = [A, "url(https://images.unsplash.com/photo-1666101043509-e9b60b6698d3?w=2000&fm=webp&q=75) 50% 35% / cover no-repeat, #dfe3ef", C, "url(https://images.unsplash.com/photo-1545184180-25d471fe75eb?w=2000&fm=webp&q=75) 55% 40% / cover no-repeat, #dfe3ef", "url(https://images.unsplash.com/photo-1603195827187-459ab02554a0?w=2000&fm=webp&q=75) 50% 40% / cover no-repeat, #dfe3ef", "url(https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?w=2000&fm=webp&q=75) 50% 55% / cover no-repeat, #dfe3ef"];
     return {
       pillOp: S.pastHero ? 1 : 0,
