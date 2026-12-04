@@ -1,9 +1,9 @@
 ---
 const links = [
+  { href: '/how-we-work', label: 'How we work' },
+  { href: '/blog', label: 'Guides and insights' },
   { href: '/work', label: 'Our work' },
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Insights' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/chat', label: 'Ask' },
 ];
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
@@ -18,8 +18,8 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
         <li><a class="rl-link" href={l.href} aria-current={current(l.href) ? 'page' : undefined}>{l.label}</a></li>
       ))}
     </ul>
-    <a class="hd__offer" href="/contact">Free AI strategy session</a>
-    <a class="rl-btn ev-nav-cta" href="/contact">Book a session</a>
+    <a class="hd__offer" href="/chat?book=1">Free 30-minute chat</a>
+    <a class="rl-btn ev-nav-cta" href="/chat?book=1">Book a 30-minute chat</a>
     <button class="ev-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" style="color: #000000">
       <svg class="icon-open" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg class="icon-close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -29,7 +29,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
     {links.map((l) => (
       <a class="rl-link" href={l.href} aria-current={current(l.href) ? 'page' : undefined} style="color: #000000">{l.label}</a>
     ))}
-    <a class="rl-btn rl-btn--lg" href="/contact">Book your free session</a>
+    <a class="rl-btn rl-btn--lg" href="/chat?book=1">Book a 30-minute chat</a>
   </div>
 </header>
 <script is:inline>

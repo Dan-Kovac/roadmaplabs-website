@@ -1,296 +1,196 @@
 ---
-import Base from '../layouts/Base.astro';
-import ClosingCTA from '../components/ClosingCTA.astro';
-import Mockup from '../components/Mockup.astro';
+// Home page of the chat site, from the "Main" board on the design canvas. Every "Ask" link opens the chat with
+// the question already asked (/chat?q=...).
+import Site from '../layouts/Site.astro';
 import Img from '../components/Img.astro';
-import Faq from '../components/Faq.astro';
-import { HOME_FAQ, faqSchema } from '../data/site';
-import danKovac from '../assets/images/dan-kovac.jpg';
-import Scene from '../components/Scene.astro';
-import reportCover from '../assets/images/report/example-report-cover.png';
-import reportSummary from '../assets/images/report/example-report-summary.png';
-import reportRoadmap from '../assets/images/report/example-report-roadmap.png';
-import bgMap from '../assets/images/backgrounds/process-diagram-whiteboard.jpg';
-import bgFind from '../assets/images/backgrounds/factory-conveyor-line.jpg';
-import bgBuild from '../assets/images/backgrounds/warehouse-clipboard.jpg';
-import bgSession from '../assets/images/backgrounds/talking-at-laptop.jpg';
+import { getPosts, formatDate } from '../lib/blog';
+import photo1 from '../assets/images/home/team-at-work-1.jpg';
+import photo2 from '../assets/images/home/team-at-work-2.jpg';
+import photo3 from '../assets/images/home/team-at-work-3.jpg';
+
+const ask = (q: string) => `/chat?q=${encodeURIComponent(q)}`;
+const slides = [
+  { q: 'How do I set up Claude properly for my team?', img: photo1 },
+  { q: 'What does working with Roadmap Labs look like?', img: photo2 },
+  { q: 'Is Claude Team worth it for a business our size?', img: photo3 },
+  { q: 'How much of my time will this take?', img: photo1 },
+  { q: 'Do we have to change our tools?', img: photo2 },
+  { q: "What's in a Claude operating system?", img: photo3 },
+];
+const pillars = [
+  { t: 'What good looks like', d: 'We interview you and your team to get clear on what good looks like across your key tasks.' },
+  { t: 'Which tasks are worth it', d: "We work out what each automation costs and the hours it saves. If we can't show an ROI, we don't build it." },
+  { t: 'What each one needs', d: 'The tools and inputs each task needs. Then we implement it, test it and see how it works.' },
+];
+const faq = ['What does it cost?', 'How long does it take?', 'Is our data safe?', 'Which Claude plan do we need?', 'Do our staff need training?', 'What happens after handover?'];
+const posts = (await getPosts()).slice(0, 3);
 ---
-<Base
-  title='Claude Operating System Installs for Australian Businesses | Roadmap Labs'
-  description='We install a Claude operating system inside established Australian businesses: your processes, documents and tools connected in your own Claude account.'
+<Site
+  title="Claude set up for your business | Roadmap Labs"
+  description="We install a Claude operating system in established Australian businesses: your key tasks automated, your tools connected, in two to three weeks. Ask us anything."
   path="/"
-  schema={[faqSchema(HOME_FAQ)]}
 >
-
-<section class="hm-hero">
-  <div class="hm-hero__inner">
-    <div class="hm-hero__copy">
-      <h1 class="rl-rise">We install a Claude operating system <span>inside your business.</span></h1>
-      <p class="hm-hero__lead rl-rise rl-d1">Your processes, documents and tools connected in your own Claude account, then the automations built on top that take the repetitive work off your team.</p>
-      <div class="hm-hero__actions rl-rise rl-d2">
-        <a class="rl-btn rl-btn--lg" href="/contact">Book your free session</a>
-        <a class="rl-link-action" href="/work">See the work</a>
-      </div>
-      <p class="hm-hero__note rl-rise rl-d2">Melbourne-based, working across Australia.</p>
-    </div>
-  </div>
-  <div class="hm-stage rl-rise rl-d1" role="img" aria-label="An example Roadmap Labs report: the cover, a summary showing about $33,000 expected in year one, and five automations ranked by what each returns">
-    <div class="hm-stage__slab" aria-hidden="true">
-      <Img src={reportSummary} alt="" class="hm-page hm-page--summary" sizes="(max-width: 999px) 46vw, 420px" widths={[320, 480, 640, 911]} eager />
-      <Img src={reportRoadmap} alt="" class="hm-page hm-page--roadmap" sizes="(max-width: 999px) 46vw, 420px" widths={[320, 480, 640, 911]} eager priority />
-      <Img src={reportCover} alt="" class="hm-page hm-page--cover" sizes="(max-width: 999px) 46vw, 420px" widths={[320, 480, 640, 911]} eager />
-    </div>
-  </div>
-</section>
-
-<section id="how" class="ev-dark ev-signal">
-  <div class="ev-pad" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
-    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
-      <span class="ev-eyebrow">Sound familiar?</span>
-      <h2 style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 500; max-width: 18ch; color: var(--paper)">Feeling behind on AI? We'll get you ahead of it.</h2>
-    </div>
-    <ul class="ev-worries" aria-label="Common worries">
-      <li class="ev-worry"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Our competitors are already using it</li>
-      <li class="ev-worry"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Our CRM, email and ads don't talk to each other</li>
-      <li class="ev-worry"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Our tech stack is too complicated for AI to work with</li>
-      <li class="ev-worry"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Half the team uses ChatGPT or Claude, and half don't</li>
-      <li class="ev-worry"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>We're too close to the business to see what to fix</li>
-      <li class="ev-worry"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Which AI provider and tools do we pick?</li>
-      <li class="ev-worry"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Is it secure and compliant?</li>
-      <li class="ev-worry"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Will token costs go up and burn us?</li>
-    </ul>
-
-    <hr class="ev-rule" style="margin-top: 24px">
-
-    <div id="how-it-works" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px; scroll-margin-top: 24px">
-      <div style="display: flex; flex-direction: column; gap: 12px">
-        <span class="ev-eyebrow">How it works</span>
-        <h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 500; color: var(--paper)">How we get you there, in three steps</h3>
-        <p style="margin: 0; font-size: 18px; line-height: 28px; letter-spacing: -0.01em; color: var(--mist); max-width: 34em">We reverse-engineer the system and its ROI first. Before you pay anything, you see the process, the files and the plan, and know exactly what your system looks like and how we'll build it. Then you decide.</p>
-      </div>
-      <a class="rl-btn rl-btn--lg" href="/contact" style="background: var(--paper); color: var(--ink)">Book your free session</a>
-    </div>
-
-    <ol class="ev-steps">
-      <li class="ev-step">
-        <span class="ev-node" aria-hidden="true">1</span>
-        <Scene bg={bgMap} class="ev-scene--step" label="Example process map: lead, proposal, sale and invoice, running across the CRM, inbox, ads and spreadsheets">
-          <div class="rl-ui">
-            <div class="rl-ui__row"><span class="rl-ui__meta">Process map</span><span class="rl-pill rl-pill--quiet">Example</span></div>
-            <div class="ev-rows">
-              <div class="ev-flow"><span>Lead</span><i></i><span>Proposal</span><i></i><span>Sale</span><i></i><span>Invoice</span></div>
-              <span class="rl-ui__meta">Runs across</span>
-              <div class="ev-chips"><span>CRM</span><span>Inbox</span><span>Ads</span><span>Spreadsheets</span></div>
-            </div>
-            <span class="rl-ui__meta">How the business really runs</span>
-          </div>
-        </Scene>
-        <h3>A short intake, then 30 minutes with Dan</h3>
-        <p>Your team answers a short intake in their own time, and it maps how the business actually runs. For most owners, it's the first time that's been written down. Then 30 minutes with Dan on where time and money leak, and what a good AI strategy looks like for you.</p>
-      </li>
-      <li class="ev-step">
-        <span class="ev-node" aria-hidden="true">2</span>
-        <Scene bg={bgFind} class="ev-scene--step" label="Example bottlenecks: following up quotes, building proposals and data entry, with the top one costing $18,720 a year">
-          <div class="rl-ui">
-            <div class="rl-ui__row"><span class="rl-ui__meta">Where time and money leak</span><span class="rl-pill rl-pill--quiet">Example</span></div>
-            <div class="ev-rows">
-              <div style="display: grid; gap: 4px"><span>Following up quotes</span><div class="rl-bar"><i style="width: 92%"></i></div></div>
-              <div style="display: grid; gap: 4px"><span style="color: var(--text-secondary)">Building proposals</span><div class="rl-bar ev-bar-quiet"><i style="width: 64%"></i></div></div>
-              <div style="display: grid; gap: 4px"><span style="color: var(--text-secondary)">Data entry</span><div class="rl-bar ev-bar-quiet"><i style="width: 41%"></i></div></div>
-            </div>
-            <div class="ev-total"><span>Cost each year</span><strong>$18,720</strong></div>
-          </div>
-        </Scene>
-        <h3>Your custom report</h3>
-        <p>It brings together the files we create: your workflows, the gaps, and every automation ranked by what it saves over 12 months and costs to build. It's yours to keep.</p>
-      </li>
-      <li class="ev-step">
-        <span class="ev-node" aria-hidden="true">3</span>
-        <Scene bg={bgBuild} class="ev-scene--step" label="Example automation roadmap: quote follow-ups ranked first, then building proposals and invoice matching, each built, tested and handed over with training">
-          <div class="rl-ui">
-            <div class="rl-ui__row"><span class="rl-ui__meta">Automation roadmap</span><span class="rl-pill rl-pill--quiet">Example</span></div>
-            <div class="ev-rows">
-              <div class="rl-ui__row"><span>1. Quote follow-ups</span><span class="rl-pill">Top value</span></div>
-              <div class="rl-ui__row" style="color: var(--text-secondary)"><span>2. Building proposals</span></div>
-              <div class="rl-ui__row" style="color: var(--text-secondary)"><span>3. Invoice matching</span></div>
-            </div>
-            <div class="ev-checks" style="padding-top: 9px; border-top: 1px solid #e6e7ec"><span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Built</span><span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Tested</span><span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Team trained</span></div>
-          </div>
-        </Scene>
-        <h3>You decide on the build</h3>
-        <p>You get the exact plan for the build before you commit. Build with us or run it yourself. There's no lock-in.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section style="background: var(--paper)">
-  <div class="ev-pad--top" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
-    <div style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
-      <span class="ev-eyebrow">Why Claude</span>
-      <h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 500">Why we build on Claude</h2>
-    </div>
-    <div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 16px">
-      <p style="margin: 0; font-size: 18px; line-height: 28px; color: var(--text-secondary)">Your install is a Claude project in your own account. It holds your documents, processes and instructions, and connects to tools you already use, like Google Drive and Slack. Your whole team works in it, and we hand it over, so it runs in your account, not ours. For established Australian small- to medium-sized businesses, that's what an operating system needs.</p>
-      <p style="margin: 0; font-size: 18px; line-height: 28px; color: var(--text-secondary)">The install is the foundation. What you're buying is what we build on it: automations that quote, follow up, file and report while your team does the work that grows the business.</p>
-      <p style="margin: 0; font-size: 18px; line-height: 28px; color: var(--text-secondary)">That's what it's built for: an established small- to medium-sized business that works like a company many times its size, and grows without growing headcount. The free session is where we work out which automations get you there.</p>
-    </div>
-  </div>
-</section>
-
-<section style="background: var(--paper)">
-  <div class="ev-pad--top" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 0; box-sizing: border-box">
-    <div class="rl-split" style="align-items: center">
-      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
-        <span class="ev-eyebrow">How it's set up</span>
-        <h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 500">Your business, in folders and files</h2>
-        <p style="margin: 0; font-size: 18px; line-height: 28px; color: var(--text-secondary); max-width: 34em">Your system lives as plain folders and files in your own Claude account, so every agent works from the same structure and nothing starts from a blank page. The work lands back in those files, so they get sharper over time. It's all yours, and you can take it anywhere.</p>
-      </div>
-      <div class="ev-report" role="img" aria-label="Example install structure: README.md, the map of the whole system; workflows, how each job gets done, with quoting.md as one job; routines, what kicks each job off; and skills, the standing instructions every agent follows">
-        <div class="rl-ui" aria-hidden="true">
-          <div class="rl-ui__row"><span class="rl-ui__meta">Your Claude account</span><span class="rl-pill rl-pill--quiet">Example</span></div>
-          <div class="ev-report__checks">
-            <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>README.md<em style="margin-left: auto; padding-left: 12px; font: 400 13px/18px var(--font-sans); font-style: normal; color: var(--text-secondary); text-align: right">The map of the system</em></span>
-            <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>workflows<em style="margin-left: auto; padding-left: 12px; font: 400 13px/18px var(--font-sans); font-style: normal; color: var(--text-secondary); text-align: right">How each job gets done</em></span>
-            <span style="padding-left: 24px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>quoting.md<em style="margin-left: auto; padding-left: 12px; font: 400 13px/18px var(--font-sans); font-style: normal; color: var(--text-secondary); text-align: right">One file per job</em></span>
-            <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>routines<em style="margin-left: auto; padding-left: 12px; font: 400 13px/18px var(--font-sans); font-style: normal; color: var(--text-secondary); text-align: right">What kicks each job off</em></span>
-            <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>skills<em style="margin-left: auto; padding-left: 12px; font: 400 13px/18px var(--font-sans); font-style: normal; color: var(--text-secondary); text-align: right">The standing instructions</em></span>
-          </div>
-          <span class="rl-ui__meta">Every agent works from the same files</span>
+  <section class="hm-hero cs-wrap" id="hm-hero">
+    <h1 class="cs-h1">We install a Claude operating system in your business.</h1>
+    <div class="hm-hero-grid">
+      <div>
+        <div class="hm-slides" aria-roledescription="carousel" aria-label="Questions people ask">
+          <div class="hm-dots" aria-hidden="true">{slides.map((_, i) => <span class={i === 0 ? 'is-on' : ''}></span>)}</div>
+          {slides.map((s, i) => (
+            <a class={`hm-slide${i === 0 ? ' is-on' : ''}`} href={ask(s.q)} aria-label={`Ask: ${s.q}`} data-q={s.q} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : -1}>
+              <Img src={s.img} alt="" sizes="(max-width: 900px) 100vw, 600px" widths={[480, 800, 1200]} eager={i === 0} priority={i === 0} />
+              <span>“{s.q}”</span>
+            </a>
+          ))}
+        </div>
+        <div class="hm-ctrl">
+          <button type="button" data-go="-1" aria-label="Previous question">‹</button>
+          <button type="button" data-play aria-label="Pause">❚❚</button>
+          <button type="button" data-go="1" aria-label="Next question">›</button>
         </div>
       </div>
+      <form class="hm-askwrap" action="/chat" method="get">
+        <label for="hero-ask">Ask Roadmap Labs anything about AI in your business</label>
+        <div class="cs-ask">
+          <input id="hero-ask" name="q" maxlength="1000" autocomplete="off" placeholder={`Try ‘${slides[0].q}’`}>
+          <button type="submit" aria-label="Ask">↑</button>
+        </div>
+      </form>
     </div>
-  </div>
-</section>
+  </section>
 
-<section style="background: var(--paper)">
-  <div class="ev-pad--top" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
-    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-      <span class="ev-eyebrow">Why established businesses work with us</span>
-      <h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 500">We build on the systems that made you successful</h2>
+  <section class="hm-what cs-wrap" id="what">
+    <h2 class="cs-h2">We make AI work for your business by properly automating the jobs that matter <span class="ic" aria-hidden="true"><svg width="0.5em" height="0.5em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span> and connecting <span class="ic" aria-hidden="true"><svg width="0.55em" height="0.55em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.4L20 10l-6.2 1.6L12 18l-1.8-6.4L4 10l6.2-1.6z"/></svg></span> Claude to your tools.</h2>
+    <div class="hm-pillars">
+      {pillars.map((p) => (
+        <div class="hm-pillar">
+          <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          <div><b>{p.t}</b><p>{p.d}</p></div>
+        </div>
+      ))}
     </div>
-    <div class="ev-why">
-      <div class="ev-why__card">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b8d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16V9M10 16V5M14 16v-6M18 16V7"/></svg>
-        <h3>Keep what works</h3>
-        <p>We improve the tools and processes you already run on. We'll only suggest something new once we've got real value out of what's there.</p>
-      </div>
-      <div class="ev-why__card">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b8d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.7 0-2.8.8-2.8 2s1.1 1.7 2.8 2 2.8.8 2.8 2-1.1 2-2.8 2c-1.3 0-2.3-.4-2.8-1.2M12 6.5v1.5M12 16v1.5"/></svg>
-        <h3>A dollar figure on everything</h3>
-        <p>Every automation comes with what it saves over 12 months, so you choose what to build with the numbers in front of you.</p>
-      </div>
-      <div class="ev-why__card">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b8d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.3.2 4 1.9 4.5 4.8"/></svg>
-        <h3>The whole team on board</h3>
-        <p>We roll it out securely and train your team, so everyone uses it the same way.</p>
-      </div>
-      <div class="ev-why__card">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b8d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
-        <h3>Stop paying for software you barely use</h3>
-        <p>We often see businesses paying $3,000+ a month for Salesforce and using about 10% of it. We'll show you where your tooling money goes.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <p class="hm-core">You end up with Claude set up as the blueprint of your business. <span>Connected to everything. It just works.</span></p>
+  </section>
 
-<section style="background: var(--paper)">
-  <div class="ev-pad" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px; box-sizing: border-box">
-    <div class="rl-split" style="align-items: stretch">
-      <div style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px">
-        <span class="rl-tag">Free · Online</span>
-        <h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 500">A free session on where AI fits in your business</h2>
-        <ul class="ev-checklist">
-          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></svg><span><strong style="font-weight: 600">Your bottlenecks.</strong> <span style="color: var(--text-secondary)">Where the time and money go, and what's holding the business back.</span></span></li>
-          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></svg><span><strong style="font-weight: 600">Your goals.</strong> <span style="color: var(--text-secondary)">Where you want the business to be, and what AI can realistically do to get it there.</span></span></li>
-          <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></svg><span><strong style="font-weight: 600">Our suggestions.</strong> <span style="color: var(--text-secondary)">The tools and automations that suit a business like yours.</span></span></li>
-        </ul>
-        <p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--text-secondary); max-width: 34em">Your team answers a short intake in their own time, then it's 30 minutes with Dan. You get a custom report with every automation ranked by what it saves over 12 months, and what each costs to build. Then you decide on the build, with the full plan in hand. There's no lock-in.</p>
-        <p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--text-secondary); max-width: 34em">By the time we talk price, you know what each fix is worth.</p>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding-top: 4px">
-          <a class="rl-btn rl-btn--lg" href="/contact">Book your free session</a>
-          <a class="rl-link-action" href="#how-it-works" style="padding: 12px 0">See how it works</a>
+  <section class="hm-steps cs-wrap" id="how">
+    <div class="hm-step">
+      <div class="hm-vis blue">
+        <div class="hm-bubble">How are you using AI at the moment?</div>
+        <div class="hm-bubble">What's working for you, and what's not?</div>
+        <div class="hm-chips"><span>30 minutes</span><span>Free</span></div>
+      </div>
+      <div>
+        <div class="hm-num">01</div>
+        <h2 class="cs-h2">A free 30-minute chat.</h2>
+        <p>We talk about how you're using AI at the moment, what's working for you and what's not. If you're further along, we'll try to give you some quick wins you can set up yourself.</p>
+        <a class="cs-link" href={ask('What happens in the free chat?')}>Ask what the chat covers</a>
+      </div>
+    </div>
+    <div class="hm-step">
+      <div class="hm-vis">
+        <div class="hm-panel">
+          <div class="hm-panel-h"><span>What we'd build first</span><span>By value</span></div>
+          {['Proposals', 'Invoices', 'Compliance', 'Client communication'].map((t, i) => <div class="hm-row"><span class="n">{i + 1}</span><span>{t}</span></div>)}
         </div>
       </div>
-      <Scene bg={bgSession} class="ev-scene--center" label="Example custom report: your business mapped, the automations that suit you and a 12-month value on each one">
-      <div class="rl-ui">
-        <div class="rl-ui__row"><span class="rl-ui__meta">Your custom report</span><span class="rl-pill rl-pill--quiet">Example</span></div>
-        <div style="font: 600 20px/28px var(--font-sans); letter-spacing: -0.015em">Prepared for your business</div>
-        <div class="ev-report__checks">
-          <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your business mapped</span>
-          <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Automations that suit you</span>
-          <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60646c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A 12-month value on each one</span>
-        </div>
-        <div style="display: grid; gap: 4px"><div class="rl-ui__row"><span>1. Quote follow-ups</span><span class="rl-pill">Top value</span></div><div class="rl-bar rl-bar--signal"><i style="width: 92%"></i></div></div>
-        <div style="display: grid; gap: 4px"><div class="rl-ui__row"><span>2. Building proposals</span></div><div class="rl-bar rl-bar--signal"><i style="width: 64%"></i></div></div>
-        <div style="display: grid; gap: 4px"><div class="rl-ui__row"><span>3. Data entry</span></div><div class="rl-bar rl-bar--signal"><i style="width: 41%"></i></div></div>
-        <span class="rl-ui__meta">Ranked by what each saves over 12 months</span>
-      </Scene>
+      <div>
+        <div class="hm-num">02</div>
+        <h2 class="cs-h2">Your report in 48 hours.</h2>
+        <p>What we'd actually build for you, and what it's worth over 12 months. The plan is yours. You can just take it and go.</p>
+        <a class="cs-link" href={ask("What's in the report?")}>Ask what's in the report</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section style="background: var(--fog)">
-  <div class="ev-pad" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-      <div style="display: flex; flex-direction: column; gap: 12px">
-        <span class="ev-eyebrow">Our work</span>
-        <h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 500">AI and automation case studies</h2>
+    <div class="hm-step">
+      <div class="hm-vis dark">
+        <div class="hm-panel">
+          <div class="hm-panel-h"><span>Connected to Claude</span><span>No passwords</span></div>
+          {[['Xero', 'Finance'], ['Pipedrive', 'CRM'], ['Google Drive', 'Files'], ['Notion', 'Notes and docs'], ['skills/', 'A recipe for each step']].map(([p, d]) => <div class="hm-row"><span>{p}</span><span class="r">{d}</span></div>)}
+        </div>
       </div>
-      <a class="rl-link-action" href="/work">All case studies</a>
+      <div>
+        <div class="hm-num">03</div>
+        <h2 class="cs-h2">Two to three weeks to build and test.</h2>
+        <p>Week one is the interview, a look at your tool stack, and getting access sorted. Week two we implement it, test it and see how it works. We're not going to need your passwords.</p>
+        <a class="cs-link" href={ask('How much of my time will this take?')}>Ask how much of your time it takes</a>
+      </div>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
-      <a href="/work/compass-buyers-agency" class="ev-case">
-        <div class="mk-stage" style="background: linear-gradient(160deg, #3a6b68 0%, #173a39 100%)"><span class="rl-tag ev-case__tag">Client work</span><Mockup case="compass" sizes="(max-width: 720px) calc(100vw - 48px), (max-width: 1100px) 50vw, 384px" /></div>
-        <div class="ev-case__body">
-          <h3>Compass Buyers Agency</h3>
-          <p>A data-driven website that reports on every suburb they buy in, and a bespoke web app that runs the business behind it.</p>
-          <span class="rl-link-action" style="margin-top: 8px">Read the case study</span>
+    <div class="hm-step">
+      <div class="hm-vis">
+        <div class="hm-panel">
+          <div class="hm-panel-h"><span>Test log</span><span>Real examples</span></div>
+          {['Proposal for a new client', 'Invoice run', 'Compliance check', 'Client update email'].map((t) => <div class="hm-row"><span>{t}</span><span class="ok">Pass</span></div>)}
         </div>
-      </a>
-      <a href="/work/reviewbuddy" class="ev-case">
-        <div class="mk-stage" style="background: linear-gradient(160deg, #4cc2ff 0%, #1f9be6 100%)"><span class="rl-tag ev-case__tag">Our product</span><Mockup case="reviewbuddy" sizes="(max-width: 720px) calc(100vw - 48px), (max-width: 1100px) 50vw, 384px" /></div>
-        <div class="ev-case__body">
-          <h3>ReviewBuddy</h3>
-          <p>A reviews platform in live pilot, and growing on the same kind of automations we build for clients.</p>
-          <span class="rl-link-action" style="margin-top: 8px">Read the case study</span>
-        </div>
-      </a>
-      <a href="/work/flexfolio" class="ev-case">
-        <div class="mk-stage" style="background: linear-gradient(160deg, #2a2a2a 0%, #0b0b0b 100%)"><span class="rl-tag ev-case__tag">Our product</span><Mockup case="flexfolio" sizes="(max-width: 720px) calc(100vw - 48px), (max-width: 1100px) 50vw, 384px" /></div>
-        <div class="ev-case__body">
-          <h3>Flexfolio</h3>
-          <p>A portfolio platform that shows how product managers think, now in pilot with 30 PMs.</p>
-          <span class="rl-link-action" style="margin-top: 8px">Read the case study</span>
-        </div>
-      </a>
+      </div>
+      <div>
+        <div class="hm-num">04</div>
+        <h2 class="cs-h2">Handover.</h2>
+        <p>Teams generally pick this up pretty quickly. Your team gets Loom videos on the workflows we built, and a direct line to us. When we're done, we step off your tools and systems.</p>
+        <a class="cs-link" href={ask('What happens after handover?')}>Ask about handover</a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="ev-pad" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px; box-sizing: border-box">
-  <div class="rl-split">
-    <figure class="rl-photo" style="aspect-ratio: 4 / 5; max-width: 460px; width: 100%; justify-self: center; background: var(--fog)"><Img src={danKovac} alt="Dan Kovac, founder of Roadmap Labs" style="filter: none; mix-blend-mode: normal; object-position: 50% 0%" sizes="(max-width: 720px) calc(100vw - 48px), 460px" /></figure>
-    <div>
-      <span class="ev-eyebrow" style="margin-bottom: 16px">Who you'll work with</span>
-      <h2>Hi, I'm Dan. I'm passionate about helping Aussie businesses scale with AI</h2>
-      <p>I spent 10 years running a digital marketing agency. Working with us means someone attached to your business who brings what's worked across other businesses, including the marketing and growth plays an internal team wouldn't build on its own. And it's me you'll talk to in the free session.</p>
-      <a class="rl-link-action" href="/about">More about Dan</a>
+  <section class="hm-guides cs-wrap" id="guides">
+    <h2 class="cs-h2">Guides and insights</h2>
+    <p class="cs-lede" style="margin-top: 14px">Plain answers on setting up AI in a small business. Everything here also feeds the chat.</p>
+    <div class="hm-gcards">
+      {posts.map((p) => (
+        <a class="hm-gcard" href={`/blog/${p.slug}`}>
+          <div class="top">Insight</div>
+          <div class="body"><b>{p.title}</b><span>{p.excerpt}</span><span>{formatDate(p.published_at)}</span></div>
+        </a>
+      ))}
     </div>
-  </div>
-</section>
-
-<section style="background: var(--fog)">
-  <div class="ev-pad" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
-    <div style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
-      <span class="ev-eyebrow">FAQ</span>
-      <h2 style="margin: 0; font-size: 36px; line-height: 1.21; letter-spacing: -0.02em; font-weight: 500">Common questions</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px">
+      <a class="cs-btn cs-btn--ghost" href="/blog">See all guides and insights</a>
+      <a class="cs-btn cs-btn--ghost" href="/chat">Can't find it? Ask the chat</a>
     </div>
-    <Faq items={HOME_FAQ} />
-  </div>
-</section>
+  </section>
 
-<ClosingCTA />
+  <section class="cs-wrap" id="faq" aria-label="Common questions">
+    <div class="hm-faq">{faq.map((q) => <a href={ask(q)}>{q}</a>)}</div>
+  </section>
 
-</Base>
+  <section class="hm-book cs-wrap" id="book">
+    <h2 class="cs-h2">Start with a 30-minute chat.</h2>
+    <p>We're not going to build anything we can't show you an ROI on.</p>
+    <a class="cs-btn cs-btn--lg" href="/chat?book=1">Book a 30-minute chat</a>
+  </section>
+
+  <form class="cs-pill" id="cs-pill" action="/chat" method="get" aria-label="Ask anything">
+    <div class="cs-ask">
+      <label for="pill" class="cs-sr">Ask anything</label>
+      <input id="pill" name="q" maxlength="1000" autocomplete="off" placeholder="Ask anything…">
+      <button type="submit" aria-label="Ask">↑</button>
+    </div>
+  </form>
+
+  <script is:inline>
+    (function () {
+      var slides = [].slice.call(document.querySelectorAll('.hm-slide'));
+      var dots = [].slice.call(document.querySelectorAll('.hm-dots span'));
+      var input = document.getElementById('hero-ask');
+      var play = document.querySelector('[data-play]');
+      var i = 0, playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function show(n) {
+        i = (n + slides.length) % slides.length;
+        slides.forEach(function (s, k) { var on = k === i; s.classList.toggle('is-on', on); if (on) { s.removeAttribute('aria-hidden'); s.removeAttribute('tabindex'); } else { s.setAttribute('aria-hidden', 'true'); s.setAttribute('tabindex', '-1'); } });
+        dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+        if (input) input.placeholder = 'Try ‘' + slides[i].getAttribute('data-q') + '’';
+      }
+      function sync() { play.textContent = playing ? '❚❚' : '▶'; play.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+      sync();
+      document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(i + Number(b.getAttribute('data-go'))); }); });
+      play.addEventListener('click', function () { playing = !playing; sync(); });
+      setInterval(function () { if (playing && !document.hidden) show(i + 1); }, 8000);
+      // An empty hero box asks the question on screen.
+      document.querySelector('.hm-askwrap').addEventListener('submit', function (e) {
+        if (!input.value.trim()) input.value = slides[i].getAttribute('data-q');
+      });
+      document.getElementById('cs-pill').addEventListener('submit', function (e) { if (!document.getElementById('pill').value.trim()) e.preventDefault(); });
+      // The bottom ask bar appears once the hero has scrolled away.
+      var pill = document.getElementById('cs-pill'), hero = document.getElementById('hm-hero');
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var e = es[0]; pill.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe(hero);
+    })();
+  </script>
+</Site>

@@ -1,0 +1,357 @@
+---
+// The chat, from the "Chat" and "Phone chat" boards on the design canvas. Answers stream from /api/ask (Claude),
+// which holds every guardrail and cap on the server. ?q=... asks a question straight away; ?book=1 opens booking.
+import Site from '../layouts/Site.astro';
+import { SITE_CONTENT, CONTACT } from '../data/site-content';
+import { LINES } from '../lib/chat/config';
+
+const guides = Object.fromEntries(
+  SITE_CONTENT.filter((r) => r.kind === 'guide').map((r) => [r.slug, { t: r.title, d: r.body_md, href: (r.data as any).href, kind: (r.data as any).kind }]),
+);
+const cfg = {
+  cal: (import.meta.env.PUBLIC_CAL_LINK as string | undefined) || '',
+  guides,
+  consent: LINES.consent,
+  failed: LINES.failed,
+  email: CONTACT.email,
+  reply: CONTACT.replyTime,
+  starters: ['What does working with Roadmap Labs look like?', 'How much does it cost?', 'Is this a fit for a business our size?'],
+  fitYes: ['An established Australian business', 'At least five employees, ideally 10 to 15', 'Systems and processes we can build on', "Some wins with AI, but core tasks aren't automated properly"],
+  fitNo: ['New startups still finding product market fit. Our guides are a better place to start.'],
+  offers: [
+    { t: 'Claude install', d: 'We interview your team, build the workflows and skills, connect your tools and check security.', price: 'Around $8,000 to $15,000' },
+    { t: 'Quarterly review', d: 'We check your skills, talk to the team and see what can be improved.', price: 'From about $2,500' },
+  ],
+};
+---
+<Site title="Ask Roadmap Labs | AI in your business" description="Ask anything about setting up AI in an established Australian business. Answers from Roadmap Labs, and a free 30-minute chat with Dan when you want one." path="/chat" bare>
+  <style is:global>
+    .ch { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+    .ch-head { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 12px 32px; }
+    .ch-head .cs-logo { margin-right: auto; }
+    .ch-head a.nav { padding: 10px 14px; border-radius: 9999px; text-decoration: none; font-size: 15px; font-weight: 500; }
+    .ch-head a.nav:hover, .ch-icon:hover { background: var(--cs-soft); }
+    .ch-icon { width: 44px; height: 44px; border-radius: 9999px; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .ch-main { flex: 1; overflow-y: auto; padding: 24px 32px; scrollbar-width: none; }
+    .ch-main::-webkit-scrollbar { display: none; }
+    .ch-col { width: 100%; max-width: 760px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 28px; }
+    .ch-empty { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 24px 4px; animation: csUp .4s ease; }
+    .ch-empty h1 { margin: 0; font-size: clamp(34px, 5vw, 44px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; }
+    .ch-empty p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--cs-sub); max-width: 52ch; }
+    .ch-starters { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 4px; }
+    .ch-chip { border: 1px solid var(--cs-line); background: #fff; border-radius: 18px; padding: 10px 16px; font-size: 15px; text-align: left; cursor: pointer; min-height: 44px; }
+    .ch-chip:hover { border-color: var(--cs-blue); color: var(--cs-blue); }
+    .ch-turn { display: flex; flex-direction: column; gap: 14px; animation: csUp .35s ease; }
+    .ch-q { align-self: flex-end; max-width: 82%; background: var(--cs-bubble); border-radius: 22px 22px 6px 22px; padding: 11px 16px; font-size: 16px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ch-think { display: flex; align-items: center; gap: 10px; }
+    .ch-think i { width: 22px; height: 22px; border-radius: 7px; background: var(--cs-grad); animation: csBreath 1.2s ease-in-out infinite; }
+    .ch-think span { font-size: 14px; font-weight: 500; background: linear-gradient(90deg, #8b8d98 0%, #000710 50%, #8b8d98 100%); background-size: 200px 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: csShimmer 1.4s linear infinite; }
+    .ch-a { font-size: 16px; line-height: 1.6; color: var(--cs-text); overflow-wrap: anywhere; }
+    .ch-a p { margin: 0 0 12px; }
+    .ch-a ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; }
+    .ch-a > :last-child { margin-bottom: 0; }
+    .ch-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+    .ch-note.err { background: #fdf0ee; color: #8a2a1c; }
+    .ch-note.info { background: var(--cs-soft); color: var(--cs-ink); }
+    .ch-note.err button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 9999px; background: #8a2a1c; color: #fff; cursor: pointer; }
+    .ch-box { border: 1px solid var(--cs-line); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; animation: csUp .3s ease; }
+    .ch-who { display: flex; align-items: center; gap: 12px; }
+    .ch-who .av { width: 40px; height: 40px; border-radius: 9999px; background: var(--cs-ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: 0 0 auto; }
+    .ch-who b { display: block; font-size: 15px; font-weight: 600; }
+    .ch-who small { font-size: 13px; color: var(--cs-mute); }
+    .ch-cal { width: 100%; height: 640px; border: 0; border-radius: 14px; background: var(--cs-soft); }
+    .ch-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ch-row > * { flex: 1 1 180px; }
+    .ch-form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+    .ch-form label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--cs-sub); }
+    .ch-form input[type=email], .ch-form input[type=text] { min-height: 44px; border: 1px solid var(--cs-edge); border-radius: 12px; padding: 0 12px; font-size: 16px; background: #fff; width: 100%; }
+    .ch-form .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--cs-sub); line-height: 1.45; }
+    .ch-form .consent input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; }
+    .ch-form .msg { font-size: 13px; color: #8a2a1c; }
+    .ch-done { display: flex; align-items: flex-start; gap: 10px; background: #e5f4e4; border-radius: 14px; padding: 12px 14px; font-size: 14px; color: #1f6b2a; line-height: 1.45; }
+    .ch-offer { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--cs-soft); flex-wrap: wrap; }
+    .ch-offer:first-child { border-top: 0; padding-top: 2px; }
+    .ch-offer div { flex: 1 1 200px; }
+    .ch-offer b { display: block; font-size: 15px; }
+    .ch-offer small { display: block; font-size: 13px; color: var(--cs-mute); line-height: 1.4; }
+    .ch-offer em { display: block; font-style: normal; font-size: 14px; font-weight: 500; margin-top: 4px; }
+    .ch-fit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
+    .ch-fit > div { border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4; }
+    .ch-fit .yes { background: #eef6ee; } .ch-fit .yes b { color: #1f6b2a; }
+    .ch-fit .no { background: var(--cs-soft); } .ch-fit .no b { color: var(--cs-sub); }
+    .ch-fit b { font-size: 13px; }
+    .ch-guide { display: flex; gap: 14px; border: 1px solid var(--cs-line); border-radius: 22px; padding: 10px; text-decoration: none; }
+    .ch-guide i { flex: 0 0 76px; border-radius: 14px; background: var(--cs-grad); }
+    .ch-guide span { display: flex; flex-direction: column; gap: 4px; padding: 4px 4px 4px 0; font-size: 13px; color: var(--cs-sub); line-height: 1.4; }
+    .ch-guide span b { font-size: 15px; color: var(--cs-ink); line-height: 1.3; }
+    .ch-guide span em { font-style: normal; color: var(--cs-blue); font-weight: 500; }
+    .ch-tools { display: flex; align-items: center; gap: 2px; margin-left: -8px; }
+    .ch-tools button { height: 44px; min-width: 44px; padding: 0 10px; border: 0; background: transparent; border-radius: 9999px; color: var(--cs-sub); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+    .ch-tools button:hover { background: var(--cs-soft); }
+    .ch-tools button[aria-pressed=true] { color: var(--cs-blue); }
+    .ch-why { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: -6px; font-size: 13px; color: var(--cs-mute); }
+    .ch-why button { border: 1px solid var(--cs-line); background: #fff; border-radius: 9999px; padding: 0 14px; height: 40px; font-size: 14px; cursor: pointer; }
+    .ch-follow { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ch-foot { flex: 0 0 auto; padding: 8px 32px calc(14px + env(safe-area-inset-bottom)); }
+    .ch-form-ask { max-width: 760px; margin: 0 auto; display: flex; align-items: flex-end; gap: 8px; border: 1px solid var(--cs-edge); border-radius: 28px; padding: 6px 6px 6px 18px; background: #fff; box-shadow: 0 8px 30px rgba(0,7,16,.06); }
+    .ch-form-ask:focus-within { border-color: var(--cs-blue); }
+    .ch-form-ask textarea:focus-visible { outline: 0; }
+    .ch-form-ask textarea { flex: 1; min-width: 0; border: 0; outline: 0; resize: none; background: transparent; font-size: 16px; line-height: 1.45; padding: 11px 0; max-height: 160px; }
+    .ch-form-ask button { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 9999px; border: 0; background: var(--cs-blue); color: #fff; font-size: 20px; cursor: pointer; }
+    .ch-form-ask button:disabled { background: var(--cs-edge); cursor: default; }
+    .ch-notice { max-width: 760px; margin: 8px auto 0; font-size: 12px; color: var(--cs-mute); text-align: center; line-height: 1.4; }
+    .ch-notice a { color: var(--cs-sub); }
+    @media (max-width: 760px) {
+      .ch-head { padding: 8px 12px; }
+      .ch-head a.nav, .ch-head .cs-btn { display: none; }
+      .ch-main { padding: 16px; }
+      .ch-foot { padding: 6px 12px calc(10px + env(safe-area-inset-bottom)); }
+      .ch-q { max-width: 90%; }
+      .ch-cal { height: 560px; }
+    }
+  </style>
+  <div class="ch">
+    <header class="ch-head">
+      <a href="/" class="cs-logo" aria-label="Roadmap Labs home"><img src="/logo-mark.svg" alt="Roadmap Labs" width="120" height="28"></a>
+      <a class="nav" href="/how-we-work">How we work</a>
+      <a class="nav" href="/blog">Guides and insights</a>
+      <button type="button" class="ch-icon" id="ch-new" aria-label="New chat" title="New chat"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+      <button type="button" class="cs-btn cs-btn--sm" id="ch-book" style="margin-left: 4px">Book a 30-minute chat</button>
+    </header>
+    <main class="ch-main" id="ch-main">
+      <div class="ch-col" id="ch-col" aria-live="polite">
+        <div class="ch-empty" id="ch-empty">
+          <h1>Ask anything about AI in your business.</h1>
+          <p>This AI is trained on automations for scaling small to medium businesses. Outside that, it might not be much help. Inside it, it's very helpful.</p>
+          <div class="ch-starters" id="ch-starters"></div>
+        </div>
+      </div>
+    </main>
+    <footer class="ch-foot">
+      <form class="ch-form-ask" id="ch-form">
+        <label for="ch-input" class="cs-sr">Your question</label>
+        <textarea id="ch-input" rows="1" maxlength="1000" placeholder="Ask anything…" autocomplete="off"></textarea>
+        <button type="submit" id="ch-send" aria-label="Send">↑</button>
+      </form>
+      <p class="ch-notice">You're chatting with AI. Please don't share passwords or customer data. <a href="/privacy#chat">Privacy policy</a></p>
+    </footer>
+  </div>
+
+  <script is:inline define:vars={{ cfg }}>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var col = $('ch-col'), main = $('ch-main'), input = $('ch-input'), form = $('ch-form'), sendBtn = $('ch-send');
+      var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }, del: function (k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
+      var uuid = function () { return (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); })); };
+      var session = store.get('rl-session') || uuid(); store.set('rl-session', session);
+      var history = []; try { history = JSON.parse(store.get('rl-history') || '[]'); } catch (e) { history = []; }
+      var busy = false;
+
+      function el(tag, attrs, kids) {
+        var n = document.createElement(tag);
+        for (var k in attrs || {}) { if (k === 'text') n.textContent = attrs[k]; else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]); else n.setAttribute(k, attrs[k]); }
+        (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+        return n;
+      }
+      function follow() { requestAnimationFrame(function () { main.scrollTop = main.scrollHeight; }); }
+      function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      // Answers use a small part of Markdown: paragraphs, "- " bullets and **bold**. Markers like [[card:book]] are hidden.
+      function render(raw) {
+        var t = raw.replace(/\[\[[^\]]*\]\]/g, '').replace(/\[\[[^\]]*$/, '').trim();
+        var out = [], list = null;
+        t.split('\n').forEach(function (line) {
+          var l = esc(line.trim()).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+          if (/^[-•]\s+/.test(l)) { if (!list) { list = []; out.push(list); } list.push(l.replace(/^[-•]\s+/, '')); }
+          else { list = null; if (l) out.push(l); }
+        });
+        return out.map(function (b) { return Array.isArray(b) ? '<ul>' + b.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>' : '<p>' + b + '</p>'; }).join('');
+      }
+      function save() { store.set('rl-history', JSON.stringify(history.slice(-20))); }
+      function hideEmpty() { var e = $('ch-empty'); if (e) e.remove(); }
+      function questions() { return history.map(function (h) { return h.q; }).slice(-5); }
+
+      // ---- cards -------------------------------------------------------------
+      function bookCard() {
+        var box = el('div', { class: 'ch-box' }, [el('div', { class: 'ch-who' }, [el('span', { class: 'av', text: 'DK' }), el('div', {}, [el('b', { text: '30-minute chat with Dan' }), el('small', { text: 'Free · your report within 48 hours' })])])]);
+        if (cfg.cal) {
+          var notes = questions().length ? 'From the website chat: ' + questions().join(' | ') : '';
+          var src = 'https://cal.com/' + cfg.cal + '?embed=true&theme=light&layout=month_view' + (notes ? '&notes=' + encodeURIComponent(notes.slice(0, 900)) : '');
+          box.appendChild(el('iframe', { class: 'ch-cal', src: src, title: 'Book a 30-minute chat with Dan', loading: 'lazy' }));
+          box.appendChild(el('small', { style: 'font-size:12px;color:var(--cs-mute);line-height:1.45', text: 'Booking runs on Cal.com. ' + (notes ? 'Your questions from this chat go into the booking notes, so Dan walks in knowing them. You can edit them before you book.' : '') }));
+        } else {
+          box.appendChild(el('p', { style: 'margin:0;font-size:14px;color:var(--cs-sub);line-height:1.5', text: 'Online booking is being set up. Leave your email and Dan will send you times, ' + cfg.reply + '.' }));
+          box.appendChild(sendForm('booking'));
+        }
+        follow();
+        return box;
+      }
+      function sendForm(kind, question) {
+        var f = el('form', { class: 'ch-form' });
+        var email = el('input', { type: 'email', required: 'required', autocomplete: 'email', maxlength: '254' });
+        var name = el('input', { type: 'text', autocomplete: 'name', maxlength: '120' });
+        var biz = el('input', { type: 'text', autocomplete: 'organization', maxlength: '160' });
+        var tick = el('input', { type: 'checkbox', required: 'required' });
+        var msg = el('div', { class: 'msg', role: 'alert' });
+        var btn = el('button', { type: 'submit', class: 'cs-btn', text: kind === 'booking' ? 'Send me some times' : 'Send to Dan' });
+        f.append(el('label', { class: 'f' }, ['Your email, so Dan can reply', email]), el('label', { class: 'f' }, ['Your name (optional)', name]), el('label', { class: 'f' }, ['Business name (optional)', biz]), el('label', { class: 'consent' }, [tick, el('span', { text: cfg.consent })]), msg, btn);
+        f.addEventListener('submit', function (e) {
+          e.preventDefault(); btn.disabled = true; msg.textContent = '';
+          var q = kind === 'booking' ? 'Wants to book a 30-minute chat. Questions asked: ' + (questions().join(' | ') || 'none') : (question || questions().slice(-1)[0] || '');
+          fetch('/api/ask-event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'send', session: session, email: email.value, name: name.value, business: biz.value, question: q, consent: tick.checked }) })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (r) { if (!r.ok) throw new Error(r.j.error || cfg.failed); f.replaceWith(el('div', { class: 'ch-done' }, [el('span', { 'aria-hidden': 'true', text: '✓' }), el('span', { text: 'Sent. Dan will reply by email, ' + cfg.reply + '.' })])); })
+            .catch(function (err) { btn.disabled = false; msg.textContent = err.message || cfg.failed; });
+        });
+        return f;
+      }
+      function sendCard(q) {
+        var box = el('div', { class: 'ch-box' });
+        var row = el('div', { class: 'ch-row' }, [
+          el('button', { type: 'button', class: 'cs-btn', text: 'Book a 30-minute chat', onclick: function () { box.replaceWith(bookCard()); } }),
+          el('button', { type: 'button', class: 'cs-btn cs-btn--ghost', text: 'Send this question to Dan', onclick: function () { row.replaceWith(sendForm('question', q)); follow(); } }),
+        ]);
+        box.appendChild(row);
+        return box;
+      }
+      function priceCard() {
+        var box = el('div', { class: 'ch-box', style: 'gap:0' });
+        cfg.offers.forEach(function (o) {
+          box.appendChild(el('div', { class: 'ch-offer' }, [el('div', {}, [el('b', { text: o.t }), el('small', { text: o.d }), el('em', { text: o.price })]), el('button', { type: 'button', class: 'cs-btn cs-btn--ghost cs-btn--sm', text: 'Enquire', onclick: function () { box.replaceWith(sendCard('Enquiry: ' + o.t)); } })]));
+        });
+        box.appendChild(el('small', { style: 'font-size:12px;color:var(--cs-mute);padding-top:10px', text: 'Prices in Australian dollars. Your report shows the cost of each automation against its value before you spend anything.' }));
+        return box;
+      }
+      function fitCard() {
+        var wrap = el('div', { style: 'display:flex;flex-direction:column;gap:12px' });
+        wrap.appendChild(el('div', { class: 'ch-fit' }, [
+          el('div', { class: 'yes' }, [el('b', { text: 'Good fit' })].concat(cfg.fitYes.map(function (y) { return el('span', { text: y }); }))),
+          el('div', { class: 'no' }, [el('b', { text: 'Not yet' })].concat(cfg.fitNo.map(function (y) { return el('span', { text: y }); }))),
+        ]));
+        wrap.appendChild(el('button', { type: 'button', class: 'cs-btn', style: 'align-self:flex-start', text: 'Book a 30-minute chat', onclick: function () { wrap.replaceWith(bookCard()); } }));
+        return wrap;
+      }
+      function guideCard(slug) {
+        var g = cfg.guides[slug]; if (!g) return null;
+        return el('a', { class: 'ch-guide', href: g.href }, [el('i'), el('span', {}, [g.kind, el('b', { text: g.t }), g.d, el('em', { text: 'Read it' })])]);
+      }
+      function card(name, q) {
+        if (!name) return null;
+        if (name === 'book') return bookCard();
+        if (name === 'send') return sendCard(q);
+        if (name === 'price') return priceCard();
+        if (name === 'fit') return fitCard();
+        if (name.indexOf('guide:') === 0) return guideCard(name.slice(6));
+        return null;
+      }
+
+      // ---- turns -------------------------------------------------------------
+      function tools(turn, q, getText) {
+        var up = el('button', { type: 'button', 'aria-label': 'Helpful', 'aria-pressed': 'false' });
+        var down = el('button', { type: 'button', 'aria-label': 'Not helpful', 'aria-pressed': 'false' });
+        var copy = el('button', { type: 'button', 'aria-label': 'Copy answer' });
+        copy.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span></span>';
+        var thumb = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"%S><path d="M7 10v11H3V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 21H7"/></svg>';
+        up.innerHTML = thumb.replace('%S', ''); down.innerHTML = thumb.replace('%S', ' style="transform:rotate(180deg)"');
+        copy.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(getText()) : Promise.reject()).then(function () { copy.querySelector('span').textContent = 'Copied'; setTimeout(function () { copy.querySelector('span').textContent = ''; }, 1600); }).catch(function () {}); });
+        up.addEventListener('click', function () { up.setAttribute('aria-pressed', 'true'); down.setAttribute('aria-pressed', 'false'); var w = turn.querySelector('.ch-why'); if (w) w.remove(); });
+        down.addEventListener('click', function () {
+          if (down.getAttribute('aria-pressed') === 'true') return;
+          down.setAttribute('aria-pressed', 'true'); up.setAttribute('aria-pressed', 'false');
+          var why = el('div', { class: 'ch-why' }, [el('span', { text: 'What was wrong?' })]);
+          ['Wrong', "Didn't answer it", 'Too long'].forEach(function (r) {
+            why.appendChild(el('button', { type: 'button', text: r, onclick: function () { fetch('/api/ask-event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'feedback', session: session, question: q, reason: r }) }).catch(function () {}); why.replaceWith(el('div', { class: 'ch-why', text: 'Thanks. We use this to write better answers.' })); } }));
+          });
+          var tl = turn.querySelector('.ch-tools'); turn.insertBefore(why, tl ? tl.nextSibling : null); follow();
+        });
+        return el('div', { class: 'ch-tools' }, [copy, up, down]);
+      }
+      function followUps(list) {
+        if (!list || !list.length) return null;
+        return el('div', { class: 'ch-follow' }, list.map(function (f) { return el('button', { type: 'button', class: 'ch-chip', text: f, onclick: function () { ask(f); } }); }));
+      }
+      function blockedNote(text) {
+        return el('div', { class: 'ch-box' }, [el('p', { style: 'margin:0;font-size:16px;line-height:1.55', text: text }), el('button', { type: 'button', class: 'cs-btn', style: 'align-self:flex-start', text: 'Book a 30-minute chat', onclick: function (e) { e.target.parentNode.replaceWith(bookCard()); } })]);
+      }
+      function setBusy(b) { busy = b; sendBtn.disabled = b; }
+
+      function ask(q) {
+        q = (q || '').trim().slice(0, 1000);
+        if (!q || busy) return;
+        hideEmpty(); setBusy(true);
+        var turn = el('div', { class: 'ch-turn' }, [el('div', { class: 'ch-q', text: q })]);
+        var think = el('div', { class: 'ch-think' }, [el('i'), el('span', { text: 'Thinking' })]);
+        var answer = el('div', { class: 'ch-a' });
+        turn.append(think); col.appendChild(turn); follow();
+        var raw = '', end = null, failed = false;
+        fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: session, question: q, history: history.slice(-10) }) })
+          .then(function (res) {
+            if (!res.ok || !res.body) throw new Error('http');
+            var reader = res.body.getReader(), dec = new TextDecoder(), buf = '';
+            function pump() {
+              return reader.read().then(function (r) {
+                if (r.done) return;
+                buf += dec.decode(r.value, { stream: true });
+                var lines = buf.split('\n'); buf = lines.pop();
+                lines.forEach(function (ln) {
+                  if (!ln) return; var m; try { m = JSON.parse(ln); } catch (e) { return; }
+                  if (m.t === 'd' || m.t === 'replace') { if (think.parentNode) { think.replaceWith(answer); } raw = m.t === 'd' ? raw + m.v : m.v; answer.innerHTML = render(raw); follow(); }
+                  else if (m.t === 'end') end = m;
+                  else if (m.t === 'blocked') { end = { blocked: true }; think.replaceWith(blockedNote(m.text)); }
+                  else if (m.t === 'err') failed = true;
+                });
+                return pump();
+              });
+            }
+            return pump();
+          })
+          .catch(function () { failed = true; })
+          .then(function () {
+            setBusy(false);
+            if (end && end.blocked) { follow(); return; }
+            if (failed || !end) {
+              if (think.parentNode) think.remove();
+              if (answer.parentNode) answer.remove();
+              var note = el('div', { class: 'ch-note err', role: 'alert' }, [el('span', { text: cfg.failed }), el('button', { type: 'button', text: 'Retry', onclick: function () { turn.remove(); ask(q); } })]);
+              turn.appendChild(note); follow(); return;
+            }
+            var text = answer.innerText.trim();
+            history.push({ q: q, a: text }); save();
+            var c = card(end.card, q); if (c) turn.appendChild(c);
+            turn.appendChild(tools(turn, q, function () { return text; }));
+            var f = followUps(end.follow); if (f) turn.appendChild(f);
+            follow();
+          });
+      }
+
+      function showBooking() {
+        hideEmpty();
+        var turn = el('div', { class: 'ch-turn' }, [el('div', { class: 'ch-q', text: "I'd like to book a 30-minute chat" }), el('div', { class: 'ch-a' }, [el('p', { text: 'Pick a time with Dan. A free 30-minute chat, then your report within 48 hours.' })]), bookCard()]);
+        col.appendChild(turn); follow();
+      }
+
+      // ---- restore, starters, events ------------------------------------------
+      history.forEach(function (h) {
+        hideEmpty();
+        var a = el('div', { class: 'ch-a' }); a.innerHTML = render(h.a);
+        col.appendChild(el('div', { class: 'ch-turn' }, [el('div', { class: 'ch-q', text: h.q }), a]));
+      });
+      cfg.starters.forEach(function (s) { var box = $('ch-starters'); if (box) box.appendChild(el('button', { type: 'button', class: 'ch-chip', text: s, onclick: function () { ask(s); } })); });
+      form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; input.style.height = ''; ask(v); });
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+      input.addEventListener('input', function () { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 160) + 'px'; });
+      $('ch-new').addEventListener('click', function () { store.del('rl-history'); store.del('rl-session'); location.href = '/chat'; });
+      $('ch-book').addEventListener('click', showBooking);
+      window.addEventListener('message', function (e) {
+        if (e.origin !== 'https://cal.com' && e.origin !== 'https://app.cal.com') return;
+        var d = e.data || {}; var type = (d.type || (d.data && d.data.type) || '') + '';
+        if (/bookingSuccessful/i.test(type) || /bookingSuccessful/i.test(JSON.stringify(d).slice(0, 2000))) fetch('/api/ask-event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'booked', session: session }) }).catch(function () {});
+      });
+      var params = new URLSearchParams(location.search);
+      if (params.get('q')) ask(params.get('q'));
+      else if (params.get('book')) showBooking();
+      // Drop ?q= from the address so a refresh doesn't ask again.
+      if (params.has('q') || params.has('book')) { try { window.history.replaceState(null, '', '/chat'); } catch (e) {} }
+      if (!params.get('q')) input.focus({ preventScroll: true });
+    })();
+  </script>
+</Site>
