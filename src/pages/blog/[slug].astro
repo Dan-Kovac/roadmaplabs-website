@@ -1,8 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
+import BlogChrome from '../../components/blog/BlogChrome.astro';
+import Photo from '../../components/Photo.astro';
+import { photo } from '../../data/photos';
 import Img from '../../components/Img.astro';
-import PostMeta from '../../components/blog/PostMeta.astro';
-import PostList from '../../components/blog/PostList.astro';
 import { getPosts, renderPost, formatDate, slugify, type Post } from '../../lib/blog';
 import { SITE, abs, faqSchema } from '../../data/site';
 import danPhoto from '../../assets/images/dan-kovac.jpg';
@@ -61,104 +62,118 @@ const schema: object[] = [
 ];
 if (post.faq.length) schema.push(faqSchema(post.faq));
 const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+const hero = post.photo ? photo(post.photo) : undefined;
+const isDraft = post.status === 'draft';
+// The closing card keeps the post's own words; its buttons follow the site: book or ask in the chat.
+const ctaText = cta ? cta.html.replace(/<p class="post-action">[\s\S]*?<\/p>\s*/g, '') : '';
+const askQ = `How does "${post.title}" apply to my business?`;
 ---
-<Base
+<Site
   title={post.meta_title.length <= 44 ? `${post.meta_title} | Roadmap Labs` : post.meta_title}
   description={post.meta_description}
   path={path}
   ogType="article"
   ogImage={image}
-  ogImageAlt={post.featured_image_alt}
-  schema={schema}
->
+  ogImageAlt={post.featured_image_alt || undefined}
+  noindex={isDraft}
+  schema={isDraft ? [] : schema} bare>
   <Fragment slot="head">
     <meta property="article:published_time" content={post.published_at.toISOString()} />
     <meta property="article:modified_time" content={post.updated_at.toISOString()} />
     <meta property="article:author" content={abs('/about')} />
     <meta property="article:section" content={post.cluster.name} />
   </Fragment>
+<BlogChrome>
 
   <article>
-    <header class="post-head">
-      <nav class="post-crumbs" aria-label="Breadcrumb">
-        <ol>
-          <li><a href="/">Home</a></li>
-          <li><a href="/blog">Insights</a></li>
-          <li><a href={`/blog/topics/${post.cluster.slug}`}>{post.cluster.name}</a></li>
-        </ol>
-      </nav>
+    <header class="po-head">
+      <a class="po-back" href="/blog">‹ Guides and insights</a>
+      {isDraft && <span class="bl-draft">Draft, preview only. Not on the live site.</span>}
       <h1>{post.title}</h1>
-      <p class="post-standfirst">{post.excerpt}</p>
-      <div class="post-byline">
-        <Img src={danPhoto} alt="" sizes="48px" widths={[96]} />
-        <span class="who">
-          <a href="/about" rel="author">{post.author_name}</a>
-          <span class="ins-meta">
-            <time datetime={post.published_at.toISOString()}>{formatDate(post.published_at)}</time>
-            {updated && <><span class="sep" aria-hidden="true">·</span><span>Updated <time datetime={post.updated_at.toISOString()}>{formatDate(post.updated_at)}</time></span></>}
-            <span class="sep" aria-hidden="true">·</span>
-            <span>{post.reading_minutes} min read</span>
-          </span>
-        </span>
+      <p class="po-stand">{post.excerpt}</p>
+      <div class="po-by">
+        <Img src={danPhoto} alt="" sizes="36px" widths={[72]} />
+        <a href="/about" rel="author">{post.author_name}</a>
+        <span aria-hidden="true">·</span>
+        <time datetime={post.published_at.toISOString()}>{formatDate(post.published_at)}</time>
+        {updated && <><span aria-hidden="true">·</span><span>Updated <time datetime={post.updated_at.toISOString()}>{formatDate(post.updated_at)}</time></span></>}
+        <span aria-hidden="true">·</span>
+        <span>{post.reading_minutes} min read</span>
       </div>
     </header>
 
-    {post.featured_image && (
-      <div class="post-hero">
-        <picture>
-          {!post.featured_image.startsWith('http') && <source type="image/webp" srcset={`${post.featured_image.replace(/\.png$/, '-800.webp')} 800w, ${post.featured_image.replace(/\.png$/, '.webp')} 1200w`} sizes="(max-width: 1104px) calc(100vw - 48px), 1056px" />}
-          <img src={post.featured_image} alt={post.featured_image_alt} width="1200" height="630" fetchpriority="high" decoding="sync" />
-        </picture>
-      </div>
+    {hero && (
+      <figure class="po-hero" style="margin: 0 auto">
+        <div class="bl-photo"><Photo id={hero.id} ratio={2} sizes="(max-width: 1248px) calc(100vw - 32px), 1152px" eager alt="" /></div>
+        <figcaption class="po-credit">Photo: <a href={hero.page} rel="noopener">{hero.by}</a> on Unsplash</figcaption>
+      </figure>
     )}
 
-    <div class="post-body">
-      <Fragment set:html={intro} />
-      {sections.map((s) => (
-        <>
-          <h2 id={s.id}>{s.title}</h2>
-          <Fragment set:html={s.html} />
-        </>
-      ))}
+    <div class="po-grid">
+      <nav class="po-toc" aria-label="In this post">
+        <strong>In this post</strong>
+        {sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+        {takeaways && <a href="#key-takeaways">Key takeaways</a>}
+      </nav>
 
-      {takeaways && (
-        <section class="post-panel" aria-labelledby="key-takeaways">
-          <h2 id="key-takeaways">Key takeaways</h2>
-          <Fragment set:html={takeaways} />
+      <div class="po-body">
+        <Fragment set:html={intro} />
+        {sections.map((s) => (
+          <>
+            <h2 id={s.id}>{s.title}</h2>
+            <Fragment set:html={s.html} />
+          </>
+        ))}
+
+        {takeaways && (
+          <section class="po-panel" aria-labelledby="key-takeaways">
+            <h2 id="key-takeaways">Key takeaways</h2>
+            <Fragment set:html={takeaways} />
+          </section>
+        )}
+
+        <section class="bl-close" id={cta ? slugify(cta.title) : undefined} aria-labelledby="cta-heading">
+          <h2 id="cta-heading">{cta ? cta.title : 'Book a free session'}</h2>
+          {cta ? <Fragment set:html={ctaText} /> : <p>We'll work out where AI fits in your business. Your team answers a short intake in their own time, then it's 30 minutes with Dan.</p>}
+          <div class="bl-btns">
+            <a class="bl-btn bl-btn--light" href="/chat?book=1">Book a 30-minute chat</a>
+            <a class="bl-btn bl-btn--line" href="/chat" data-ask={askQ}>Ask about this post</a>
+          </div>
         </section>
-      )}
 
-      {cta && (
-        <section class="post-cta" id={slugify(cta.title)} aria-labelledby="cta-heading">
-          <h2 id="cta-heading">{cta.title}</h2>
-          <Fragment set:html={cta.html} />
-        </section>
-      )}
+        <aside class="po-author" aria-label="About the author">
+          <Img src={danPhoto} alt="" sizes="56px" widths={[112]} />
+          <div>
+            <strong>{post.author_name}, founder of Roadmap Labs</strong>
+            <p>I spent 10 years running a digital marketing agency.</p>
+            <a class="cs-link" href="/about">More about Dan</a>
+          </div>
+        </aside>
 
-      <aside class="post-author" aria-label="About the author">
-        <Img src={danPhoto} alt="" sizes="64px" widths={[128]} />
-        <div>
-          <strong>{post.author_name}, founder of Roadmap Labs</strong>
-          <p>I spent 10 years running a digital marketing agency.</p>
-          <a class="rl-link-action" href="/about">More about Dan</a>
+        <div class="po-share">
+          <span>Share</span>
+          <a href={shareLinkedIn} target="_blank" rel="noopener">LinkedIn<span class="cs-sr"> (opens in a new tab)</span></a>
+          <button type="button" data-copy={url}>Copy link</button>
         </div>
-      </aside>
-
-      <div class="post-share">
-        <span>Share</span>
-        <a href={shareLinkedIn} target="_blank" rel="noopener">LinkedIn<span class="cs-sr"> (opens in a new tab)</span></a>
-        <button type="button" data-copy={url}>Copy link</button>
       </div>
     </div>
   </article>
 
   {more.length > 0 && (
-    <section class="post-more" aria-labelledby="keep-reading">
-      <h2 id="keep-reading">Keep reading</h2>
-      <PostList posts={more} />
+    <section class="po-next" aria-labelledby="keep-reading">
+      <h2 id="keep-reading">Read next</h2>
+      <div class="po-cards">
+        {more.map((p) => (
+          <a class="po-card" href={`/blog/${p.slug}`}>
+            {p.photo && <span class="bl-photo" style="display:block"><Photo id={p.photo} ratio={3 / 2} sizes="(max-width: 720px) calc(100vw - 32px), 520px" widths={[480, 800, 1100]} alt="" /></span>}
+            <span>{p.cluster.name} · {formatDate(p.published_at)}</span>
+            <strong>{p.title}</strong>
+          </a>
+        ))}
+      </div>
     </section>
   )}
-  {more.length === 0 && <div style="height: 96px"></div>}
+  <div style="height: 64px"></div>
 
   <script is:inline>
     document.querySelectorAll('[data-copy]').forEach(function (b) {
@@ -167,5 +182,10 @@ const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${enc
         if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done); else done();
       });
     });
+    // Same hand-off as the home page: the chat opens and asks this question.
+    document.querySelectorAll('[data-ask]').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('rl-ask', a.getAttribute('data-ask').slice(0, 500)); } catch (e) {} });
+    });
   </script>
-</Base>
+</BlogChrome>
+</Site>

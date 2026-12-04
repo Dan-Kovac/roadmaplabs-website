@@ -1,0 +1,31 @@
+---
+// A cropped, responsive photo from src/data/photos.ts.
+import { photo, photoUrl, photoSrcset } from '../data/photos';
+interface Props {
+  id: string;
+  /** Width / height of the box it fills (CSS object-fit: cover does the crop). */
+  ratio: number;
+  sizes: string;
+  widths?: number[];
+  class?: string;
+  alt?: string;
+  eager?: boolean;
+}
+const { id, ratio, sizes, widths = [480, 800, 1200, 1600, 2000], class: cls, alt, eager = false } = Astro.props;
+const p = photo(id);
+if (!p) throw new Error(`Unknown photo "${id}" (see src/data/photos.ts)`);
+const w = widths[widths.length - 1];
+---
+<img
+  class={cls}
+  src={photoUrl(p, 1200, undefined, 'jpg')}
+  srcset={photoSrcset(p, widths)}
+  sizes={sizes}
+  width={w}
+  height={Math.round(w / ratio)}
+  alt={alt ?? p.alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding="async"
+  style={p.focus ? `object-position: ${p.focus}` : undefined}
+/>

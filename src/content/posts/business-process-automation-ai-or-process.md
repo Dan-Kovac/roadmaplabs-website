@@ -12,6 +12,7 @@ secondary_keywords: [ai automation, business process mapping, customer journey m
 related_slugs: []
 featured_image: featured.png
 featured_image_alt: "Roadmap Labs card on a cobalt gradient reading: Do you have an AI problem or a process problem? Tagged Where AI fits."
+photo: whiteboard-process
 author_name: Dan Kovac
 reading_minutes: 7
 published_at: "2026-11-10T09:00:00+11:00"

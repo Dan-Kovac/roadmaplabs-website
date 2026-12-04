@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import BlogChrome from '../components/blog/BlogChrome.astro';
+import { PHOTOS } from '../data/photos';
+import '../styles/blog.css';
+---
+<Site title="Photo credits | Roadmap Labs" description="Where the photos on the Roadmap Labs website come from, and who took them." path="/photo-credits" bare>
+<BlogChrome>
+  <section class="bl-mast">
+    <h1>Photo credits</h1>
+    <p>The photos on this site are from Unsplash, used under the Unsplash License. Thank you to the photographers.</p>
+  </section>
+  <div class="bl-wrap" style="padding-bottom: 96px">
+    <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--cs-line)">
+      {Object.values(PHOTOS).map((p) => (
+        <li style="padding: 16px 0; border-bottom: 1px solid var(--cs-line); font-size: 17px; line-height: 1.5">
+          {p.alt}. Photo by <a href={p.page} rel="noopener">{p.by}</a> on Unsplash.
+        </li>
+      ))}
+    </ul>
+  </div>
+</BlogChrome>
+</Site>

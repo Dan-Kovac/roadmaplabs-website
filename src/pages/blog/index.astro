@@ -1,14 +1,13 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PostMeta from '../../components/blog/PostMeta.astro';
-import PostList from '../../components/blog/PostList.astro';
-import { getPosts } from '../../lib/blog';
+import Site from '../../layouts/Site.astro';
+import BlogChrome from '../../components/blog/BlogChrome.astro';
+import Photo from '../../components/Photo.astro';
+import { getPosts, formatDate } from '../../lib/blog';
 import { CLUSTERS } from '../../data/clusters';
 import { SITE, abs } from '../../data/site';
 import '../../styles/blog.css';
 
 const posts = await getPosts();
-const [lead, ...rest] = posts;
 const sections = CLUSTERS.filter((c) => posts.some((p) => p.cluster.slug === c.slug));
 const title = 'AI Insights for Australian Businesses | Roadmap Labs';
 const description = 'Practical guides to putting AI to work in an established Australian business, from mapping your processes to choosing tools. Written by Dan Kovac.';
@@ -22,59 +21,56 @@ const schema = [
     description,
     inLanguage: 'en-AU',
     publisher: { '@id': `${SITE.url}/#organization` },
-    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: abs(`/blog/${p.slug}`), datePublished: p.published_at.toISOString() })),
+    blogPost: posts.filter((p) => p.status === 'published').map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: abs(`/blog/${p.slug}`), datePublished: p.published_at.toISOString() })),
   },
 ];
 ---
-<Base title={title} description={description} path="/blog" schema={schema}>
-  <section class="ins-band ins-masthead">
-    <span class="rl-tag" style="justify-self: start">Insights</span>
-    <h1>Practical AI for established Australian businesses</h1>
+<Site title={title} description={description} path="/blog" schema={schema} bare>
+<BlogChrome>
+  <section class="bl-mast">
+    <h1>Guides and insights</h1>
     <p>What we've learnt putting AI to work in real businesses, written by Dan from client projects and our own products.</p>
   </section>
 
-  {lead && (
-    <section class="ins-band" aria-label="Latest post">
-      <a class="ins-lead" href={`/blog/${lead.slug}`}>
-        {lead.featured_image && (
-          <span class="ins-lead__img"><picture>
-            <source type="image/webp" srcset={`${lead.featured_image.replace(/\.png$/, '-800.webp')} 800w, ${lead.featured_image.replace(/\.png$/, '.webp')} 1200w`} sizes="(max-width: 860px) calc(100vw - 48px), 640px" />
-            <img src={lead.featured_image} alt={lead.featured_image_alt} width="1200" height="630" fetchpriority="high" />
-          </picture></span>
-        )}
-        <span class="ins-lead__text">
-          <span class="ins-label">{lead.cluster.name}</span>
-          <h2>{lead.title}</h2>
-          <p>{lead.excerpt}</p>
-          <PostMeta post={lead} />
-        </span>
-      </a>
-    </section>
-  )}
+  <div class="bl-wrap">
+    {posts.map((p, i) => (
+      <>
+        <hr class="bl-rule" />
+        <article class="bl-row">
+          <div class="bl-row__side">
+            <time datetime={p.published_at.toISOString()}>{formatDate(p.published_at)}</time>
+            <a href={`/blog/topics/${p.cluster.slug}`}>{p.cluster.name}</a>
+            {p.status === 'draft' && <span class="bl-draft">Draft, preview only</span>}
+          </div>
+          <div>
+            <h2><a href={`/blog/${p.slug}`}>{p.title}</a></h2>
+            {p.photo && (
+              <a class="bl-photo" href={`/blog/${p.slug}`} tabindex="-1" aria-hidden="true">
+                <Photo id={p.photo} ratio={16 / 9} sizes="(max-width: 720px) calc(100vw - 32px), 808px" eager={i === 0} alt="" />
+              </a>
+            )}
+            <p>{p.excerpt}</p>
+            <a class="bl-more" href={`/blog/${p.slug}`}>Read the post<span class="cs-sr">: {p.title}</span></a>
+          </div>
+        </article>
+      </>
+    ))}
+    <hr class="bl-rule" />
 
-  {rest.length > 0 && (
-    <section class="ins-band" style="padding-bottom: 80px; display: grid; gap: 24px">
-      <h2 class="ins-label" style="margin: 0">Latest</h2>
-      <PostList posts={rest} />
-    </section>
-  )}
+    {sections.length > 1 && (
+      <nav class="bl-topics" aria-label="Topics">
+        {sections.map((c) => <a href={`/blog/topics/${c.slug}`}>{c.name}</a>)}
+      </nav>
+    )}
 
-  {sections.length > 1 && (
-    <section style="background: var(--fog)">
-      <div class="ins-band" style="padding-top: 80px; padding-bottom: 80px; display: grid; gap: 32px">
-        <h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 36px); line-height: 1.21; letter-spacing: -0.02em; font-weight: 500">Browse by section</h2>
-        <div class="ins-sections">
-          {sections.map((c) => <a href={`/blog/topics/${c.slug}`}><strong>{c.name}</strong><span>{c.description}</span></a>)}
-        </div>
+    <section class="bl-close" aria-labelledby="bl-close-h">
+      <h2 id="bl-close-h">We'll work out where AI fits in your business.</h2>
+      <p>Your team answers a short intake in their own time, then it's 30 minutes with Dan. You get a custom report with every automation ranked by what it saves over 12 months.</p>
+      <div class="bl-btns">
+        <a class="bl-btn bl-btn--light" href="/chat?book=1">Book a 30-minute chat</a>
+        <a class="bl-btn bl-btn--line" href="/chat">Ask a question</a>
       </div>
     </section>
-  )}
-
-  <section class="ins-band" style="padding-bottom: 96px">
-    <div class="post-cta" style="max-width: 728px">
-      <h2>Book a free session</h2>
-      <p>We'll work out where AI fits in your business. Your team answers a short intake in their own time, then it's 30 minutes with Dan. You get a custom report with every automation ranked by what it saves over 12 months. There's no obligation and no lock-in.</p>
-      <p class="post-action"><a class="rl-btn rl-btn--lg" href="/contact">Book a session</a></p>
-    </div>
-  </section>
-</Base>
+  </div>
+</BlogChrome>
+</Site>

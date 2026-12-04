@@ -18,6 +18,9 @@ const posts = defineCollection({
     related_slugs: z.array(z.string()).default([]),
     featured_image: z.string().optional(),
     featured_image_alt: z.string().optional(),
+    // A photo from src/data/photos.ts, shown on the blog list and at the top of the post.
+    // featured_image stays the branded share card (Open Graph).
+    photo: z.string().optional(),
     author_name: z.string().default('Dan Kovac'),
     reading_minutes: z.number().int().optional(),
     published_at: z.coerce.date(),
