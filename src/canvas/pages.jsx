@@ -40,8 +40,44 @@ function withSite(Base) {
   };
 }
 
-const MainLogic = withSite(Main.makeLogic(DCLogic));
-const PhoneHomeLogic = withSite(PhoneHome.makeLogic(DCLogic));
+// Home hero: the ask box shows the question on the slide in view, so people get ideas of what to ask. Arrows, the
+// timer and a click on a slide all change it. Once someone types their own question, the box is theirs until they
+// clear it or ask. Clicking the slide already in the box asks it.
+function withPrompts(Base, inputId) {
+  return class extends Base {
+    ask(q) { super.ask(q); this.setState({ own: false }); }
+    renderVals() {
+      const v = super.renderVals();
+      const S = this.state;
+      const own = !!S.own;
+      const slides = v.slides || [];
+      const cur = slides[S.i]?.q || '';
+      return {
+        ...v,
+        text: own ? S.text : cur,
+        type: (e) => { const t = e.target.value; this.setState({ text: t, own: t !== '' }); },
+        askFocus: (e) => {
+          if (!own) { const el = e.target; setTimeout(() => el.select && el.select(), 0); }
+          if (S.playing) this.setState({ playing: false });
+        },
+        slides: slides.map((s, k) => ({
+          ...s,
+          pe: k === S.i ? 'auto' : 'none',
+          pick: (e) => {
+            if (k === S.i && !own && !S.playing) return; // already in the box: follow the link and ask it
+            e.preventDefault();
+            this.setState({ i: k, own: false, text: '', playing: false });
+            const box = document.getElementById(inputId);
+            if (box && window.matchMedia('(hover: hover)').matches) box.focus({ preventScroll: true });
+          },
+        })),
+      };
+    }
+  };
+}
+
+const MainLogic = withSite(withPrompts(Main.makeLogic(DCLogic), 'hero-ask'));
+const PhoneHomeLogic = withSite(withPrompts(PhoneHome.makeLogic(DCLogic), 'p-ask'));
 
 export function HomePage(props) {
   return h(Responsive, {
