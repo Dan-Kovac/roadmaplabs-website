@@ -20,6 +20,12 @@ export type PageData = {
   cards: [string, string][];
   closing: string;
   ask: string;
+  /** Show the "a workflow, written down" panel, with this heading. */
+  workflow?: boolean;
+  workflowTitle?: string;
+  /** Plain explanation under the cards: a heading and short [bold line, text] pairs. */
+  moreTitle?: string;
+  more?: [string, string][];
   extra_md?: string;
 };
 export type ContentRow = {
@@ -83,62 +89,56 @@ export const SITE_CONTENT: ContentRow[] = [
     data: { href: '/blog/business-process-automation-ai-or-process', kind: 'Insight' } },
 
   // ---- information pages ---------------------------------------------------
-  { slug: 'page-how-we-work', kind: 'page', title: 'How we work', status: 'published', sort: 400, body_md: '',
+  // Three pages, in the order a buyer asks (Dan, 4 Dec 2026): what we build and why, what you get, then cost and
+  // security. They replace the six pages of Copy V1; the old addresses redirect (vercel.json).
+  { slug: 'page-what-we-build', kind: 'page', title: 'What we build', status: 'published', sort: 400, body_md: '',
     data: {
-      path: '/how-we-work', nav: 'How we work',
+      path: '/what-we-build', nav: 'What we build',
+      headline: 'Your business, written down.',
+      intro: "We set Claude up as the blueprint of your business. In practice, that's a set of plain folders and files inside your own Claude, connected to the tools you already use. Every person and every chat starts from the same picture of how your business works.",
+      section: 'Folders and files, in plain English',
+      cards: [['A start-here file.', 'What the business is, who you serve and how you sound, from your interview.'], ['A folder for each workflow.', 'One job your business does, in the order it gets done.'], ['Works beyond Claude.', 'The same files work in ChatGPT. You can zip them up and move them.'], ['Real examples of good work.', 'Signed off by your team, so there is something to measure against.']],
+      workflow: true, workflowTitle: 'A workflow, up close',
+      moreTitle: 'How we think about it',
+      more: [
+        ['No return, no build.', "We're not going to build anything we can't show you an ROI on. If the numbers don't stack up, we'll give you the strategy and you can run it yourself. We see that as a win."],
+        ['Master one platform.', 'Switching tools costs your team focus. We set you up properly on Claude Team, rather than chasing every new tool, and build fewer agents, so there is less work created for you to check and fix.'],
+        ['Skills are recipes.', 'A skill is the written instructions for doing one step in a workflow really well. Your team and Claude follow the same recipe every time.'],
+        ['Keep your tools.', "Your team might moan about the tools you've got. Once they're connected properly, they can just ask Claude, and the work gets done from there."],
+      ],
+      closing: 'Start with a 30-minute chat.', ask: 'What would our folders look like?',
+    } satisfies PageData },
+  { slug: 'page-what-you-get', kind: 'page', title: 'What you get', status: 'published', sort: 410, body_md: '',
+    data: {
+      path: '/what-you-get', nav: 'What you get',
       headline: 'Working in two to three weeks.',
       intro: "From a 30-minute chat to a working system in two to three weeks. Your time: about four hours of focused thinking about how the business runs and what you'd love it to do, plus some admin to sort out access.",
       section: 'What you get from our engagement',
       cards: [['A free 30-minute chat.', 'How you use AI now, and a few quick wins.'], ['Your report in 48 hours.', "What we'd build, what it costs, what it's worth over 12 months."], ['Week one: what good looks like.', 'We interview you and your team about the work you do.'], ['Week two: build and test.', 'Workflows, skills and connections, all tested before handover.']],
+      moreTitle: 'The detail',
+      more: [
+        ['Your report.', "What we'd actually build for you: the tools we'd connect, what each automation costs, the hours it saves and what it's worth over 12 months. The plan is yours. You can just take it and go."],
+        ['Your tools, connected.', "If there's an MCP connection, we can connect it. If there isn't one, we can build it. Xero, MYOB, Pipedrive, Attio, Salesforce, Notion and Google Workspace, for example."],
+        ['After handover.', 'Teams generally pick this up pretty quickly. Your team gets Loom videos on the workflows we built and a direct line to us. Then we step off your tools and systems.'],
+        ["Who it's for.", 'Established Australian businesses of five or more people, usually 10 to 15, with systems and processes that have stood the test of time. Not new startups still finding product market fit: our guides are a better place to start.'],
+      ],
       closing: 'Start with a 30-minute chat.', ask: 'What would week one look like for us?',
-      extra_md: "When it's complete, you have Claude set up as the blueprint of your business. Connected to everything. Each workflow has its own folder, built from interviews about what good looks like, with skills for each step and real examples of good work to measure against. You own the project, the files and the data.",
     } satisfies PageData },
-  { slug: 'page-pricing', kind: 'page', title: 'Pricing', status: 'published', sort: 410, body_md: '',
+  { slug: 'page-pricing-security', kind: 'page', title: 'Pricing and security', status: 'published', sort: 420, body_md: '',
     data: {
-      path: '/pricing', nav: 'Pricing',
-      headline: 'System cost.',
+      path: '/pricing-and-security', nav: 'Pricing and security',
+      headline: 'What it costs. How we keep it safe.',
       intro: "A free conversation first. Then interview rounds, a blueprint of exactly what we'll build, and the ROI worked out for each system, before we talk about cost. As a guide, implementations generally cost around $8,000 to $15,000, and we always aim to clearly demonstrate a five to ten x ROI over a twelve month period.",
       section: 'What you pay',
       cards: [['From about $8,000.', 'Most installs land between $8,000 and $15,000.'], ['Shown before you spend.', "Your report sets each automation's cost against its value."], ['Your subscriptions, in your name.', 'You pay Claude and your tools directly.'], ['Quarterly review, if you want it.', 'From about $2,500.']],
+      moreTitle: 'How we keep it safe',
+      more: [
+        ["We don't need your passwords.", 'We ask for the lowest level of access each tool needs to connect to Claude.'],
+        ['Every tool checked.', "We check each of your tools and how well it's set up for Claude, and how your team could compromise business or customer data. It goes in your report."],
+        ['Risks fixed first.', 'If we see significant security risks, we suggest how to fix them before we implement anything.'],
+        ['Handed back.', "When we're done, we step off your tools and systems. We don't become another seat you pay for."],
+      ],
       closing: "Find out what it's worth to you.", ask: 'What would it cost for a business our size?',
-    } satisfies PageData },
-  { slug: 'page-who-its-for', kind: 'page', title: "Who it's for", status: 'published', sort: 420, body_md: '',
-    data: {
-      path: '/who-its-for', nav: "Who it's for",
-      // Dan's rough main line, 4 Dec 2026. Still to workshop with him.
-      headline: 'For established Australian businesses.',
-      intro: "We work with established Australian businesses of five or more people, usually 10 to 15. You've been going for years, and you have systems and processes that got you here. That's what we build on and automate.",
-      section: 'Sound like you?',
-      cards: [['Five or more people.', 'Usually 10 to 15.'], ['Systems that already work.', 'We build on what got you here.'], ['AI in pockets.', "Some wins, but the core work isn't automated yet."], ['Bills and risk creeping up.', 'Costs, security and connections getting confusing.']],
-      closing: 'See if it fits your business.', ask: 'Would this work for a business like mine?',
-      extra_md: "**Not a fit yet:** new startups without product market fit. Not that we don't believe in startups. Our service of building automations just works best for established businesses. If that's you, start with our [guides and insights](/blog).",
-    } satisfies PageData },
-  { slug: 'page-security', kind: 'page', title: 'Data and security', status: 'published', sort: 430, body_md: '',
-    data: {
-      path: '/security', nav: 'Data and security',
-      headline: "We don't need your passwords.",
-      intro: "To connect your tools to Claude, we ask for the lowest level of access that does the job. When we're finished, we hand it back. We don't hold on to your systems, and we don't become another seat you pay for.",
-      section: 'How we keep it safe',
-      cards: [['Minimum access.', 'Only what each connection needs.'], ['Handed back.', "We step off your systems when we're done."], ['Every tool checked.', 'How well each one is set up for Claude.'], ['Risks fixed first.', 'Anything serious is fixed before we build.']],
-      closing: "Ask what access we'd need.", ask: 'What access would you need from us?',
-    } satisfies PageData },
-  { slug: 'page-why-claude', kind: 'page', title: 'Why Claude', status: 'published', sort: 440, body_md: '',
-    data: {
-      path: '/why-claude', nav: 'Why Claude',
-      headline: 'We recommend Claude. Your setup works anywhere.',
-      intro: "We set businesses up on Claude Team, because we think it's the best on the market for business right now. If your business already runs on ChatGPT, that's fine. The same setup works there.",
-      section: 'Why Claude',
-      cards: [['Claude Team.', 'The best for business right now, in our view.'], ['One platform, mastered.', 'Switching tools costs your team focus.'], ['Fewer agents.', 'Less work created for you to check and fix.'], ['Never stuck.', 'Files and folders move to another AI tool.']],
-      closing: 'Ask which platform suits you.', ask: 'What happens if we want to switch to ChatGPT later?',
-    } satisfies PageData },
-  { slug: 'page-tools', kind: 'page', title: 'Tools and after handover', status: 'published', sort: 450, body_md: '',
-    data: {
-      path: '/tools', nav: 'Tools',
-      headline: 'Keep your tools. Connect them properly.',
-      intro: "Your team might moan about the tools you've got. Once they're connected properly, though, the team can just ask Claude, and the work gets done from there.",
-      section: 'What we connect',
-      cards: [['What we connect.', 'Xero, MYOB, Pipedrive, Attio, Salesforce, Notion, Google Workspace.'], ['No connection?', 'We build one.'], ['Custom software, sometimes.', 'Only when it clearly pays off.'], ['After handover.', 'Short videos and a direct line to us.']],
-      closing: 'Ask about your tools.', ask: 'Can you connect to the tools we use?',
     } satisfies PageData },
 ];
 

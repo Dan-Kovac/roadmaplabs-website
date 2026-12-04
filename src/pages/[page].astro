@@ -1,5 +1,5 @@
 ---
-// Information pages (how we work, pricing, who it's for, security, why Claude, tools), from the "Info" board on the
+// Information pages (what we build, what you get, pricing and security), from the "Info" board on the
 // design canvas. The words come from Supabase public.site_content (kind "page") at build time, or the seed in
 // src/data/site-content.ts. Editing a page in the admin triggers a rebuild.
 // The canvas has no phone version of this board, so the phone sizes below scale the desktop board down.
@@ -34,7 +34,9 @@ const props = { ...(await siteProps(all)), page: p };
       .cv-info [style*="font-size: 26px; font-weight: 600"] { font-size: 20px !important; }
       .cv-info [style*="font-size: 24px; color: #60646c"] { font-size: 18px !important; }
       .cv-info [style*="padding: 80px 24px 200px"] { padding: 48px 16px 120px !important; }
-      .cv-info [style*="font-size: 96px"] { font-size: 44px !important; }
+      .cv-info [style*="font-size: 64px"] { font-size: 36px !important; }
+      .cv-info [style*="gap: 48px 64px"] { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
+      .cv-info [style*="margin: 0 0 64px"] { margin-bottom: 28px !important; }
       .cv-info [style*="width: 210px; height: 210px"] { width: 150px !important; height: 150px !important; }
     }
   </style>

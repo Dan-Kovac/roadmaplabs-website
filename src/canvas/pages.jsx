@@ -61,7 +61,8 @@ class InfoLogic extends InfoBase {
     return {
       ...v,
       headline: p.headline, intro: p.intro, section: p.section, closing: p.closing, ask: p.ask,
-      workflow: p.path === '/how-we-work',
+      workflow: !!p.workflow, workflowTitle: p.workflowTitle || '',
+      hasMore: !!(p.more && p.more.length), moreTitle: p.moreTitle || '', more: (p.more || []).map(([b, t]) => ({ b, t })),
       c1b: c[0]?.[0] || '', c1t: c[0]?.[1] || '', c2b: c[1]?.[0] || '', c2t: c[1]?.[1] || '',
       c3b: c[2]?.[0] || '', c3t: c[2]?.[1] || '', c4b: c[3]?.[0] || '', c4t: c[3]?.[1] || '',
       examples: [{ t: 'Proposal for a new client' }, { t: 'Invoice run' }, { t: 'Client update email' }],

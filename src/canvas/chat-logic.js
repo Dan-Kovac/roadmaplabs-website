@@ -61,6 +61,8 @@ export function makeChatLogic(DCLogic) {
         }
       };
       window.addEventListener('message', this.onMessage);
+      this.onKey = (e) => { if (e.key === 'Escape' && this.state.sheet) this.setState({ sheet: '' }); };
+      document.addEventListener('keydown', this.onKey);
       const params = new URLSearchParams(window.location.search);
       let q = params.get('q') || '';
       try { q = q || window.localStorage.getItem('rl-ask') || ''; window.localStorage.removeItem('rl-ask'); } catch { /* storage off */ }
@@ -73,6 +75,7 @@ export function makeChatLogic(DCLogic) {
       this.halt();
       clearTimeout(this.followT); clearTimeout(this.copyT); clearTimeout(this.statusT);
       window.removeEventListener('message', this.onMessage);
+      document.removeEventListener('keydown', this.onKey);
     }
 
     blank(q) {
@@ -272,6 +275,12 @@ export function makeChatLogic(DCLogic) {
           this.setState({ turns: [], text: '', sheet: '' });
         },
         bookNow: book,
+        // Close: back to the page they came from on this site, otherwise the home page.
+        leave: (e) => {
+          let back = false;
+          try { const r = new URL(document.referrer); back = r.origin === window.location.origin && !r.pathname.startsWith('/chat'); } catch { /* no referrer */ }
+          if (back && window.history.length > 1) { e.preventDefault(); window.history.back(); }
+        },
         openMenu: () => this.setState({ sheet: 'menu' }),
         menuOpen: S.sheet === 'menu', statesOpen: false,
         bookFromMenu: () => { this.setState({ sheet: '' }); book(); },

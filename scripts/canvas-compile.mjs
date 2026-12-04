@@ -19,8 +19,8 @@ const OUT = 'src/canvas/generated';
 
 const LINKS = {
   'Main.dc.html': '/', 'PhoneHome.dc.html': '/', 'Chat.dc.html': '/chat', 'PhoneChat.dc.html': '/chat',
-  'Info.dc.html': '/how-we-work', 'InfoPricing.dc.html': '/pricing', 'InfoWho.dc.html': '/who-its-for',
-  'InfoSecurity.dc.html': '/security', 'InfoClaude.dc.html': '/why-claude', 'InfoTools.dc.html': '/tools',
+  'Info.dc.html': '/what-you-get', 'InfoPricing.dc.html': '/pricing-and-security', 'InfoWho.dc.html': '/what-you-get',
+  'InfoSecurity.dc.html': '/pricing-and-security', 'InfoClaude.dc.html': '/what-we-build', 'InfoTools.dc.html': '/what-you-get',
   'Blog.dc.html': '/blog', 'Article.dc.html': '/blog', 'Post.dc.html': '/blog/ai-automation-agency-savings',
   'PostBlinkers.dc.html': '/blog/put-the-blinkers-on',
 };
@@ -46,6 +46,16 @@ const DESK_MENU = `
   </div>
 </sc-if>
 `;
+// Plain explanation under the four cards, in the board's own type sizes.
+const MORE = `<sc-if value="{{hasMore}}">
+<section style="padding: 40px 24px 120px">
+  <h2 style="margin: 0 0 64px; text-align: center; font-family: 'Instrument Sans', sans-serif; font-weight: 500; font-size: 72px; line-height: 1; letter-spacing: -0.035em">{{moreTitle}}</h2>
+  <div style="max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px">
+    <sc-for list="{{more}}" as="m"><div><div style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 10px">{{m.b}}</div><p style="margin: 0; font-size: 19px; line-height: 1.55; color: #60646c">{{m.t}}</p></div></sc-for>
+  </div>
+</section>
+</sc-if>`;
+const CLOSE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>';
 const UP = `<style>@keyframes rlUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}</style>`;
 const CONSENT = `<label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #60646c; line-height: 1.4"><input type="checkbox" required style="margin-top: 2px">{{consentText}}</label>`;
 
@@ -58,17 +68,23 @@ const PATCHES = {
     once('</style>\n</helmet>', `</style>\n${UP}\n</helmet>`, 'Animation for the menu.'),
     once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}">{{email}}</a><span>{{phone}}</span><a href="/privacy">Privacy</a>', 'Footer: real contact details and the privacy policy.'),
     once(/\n<\/div>\n<\/x-dc>/, `\n${DESK_MENU}</div>\n</x-dc>`, 'Menu sheet added.'),
+    once('font-size: 150px; line-height: 0.95; letter-spacing: -0.045em">Start with a 30-minute chat.', 'font-size: 96px; line-height: 1; letter-spacing: -0.04em">Start with a 30-minute chat.', 'Closing call to action smaller (Dan, 4 Dec).'),
   ],
   PhoneHome: [
+    once('<h2 style="margin: 0 0 24px; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.04em">', '<h2 style="margin: 0 0 24px; font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -0.035em">', 'Closing call to action smaller (Dan, 4 Dec).'),
     once(/<a href="PhoneChat\.dc\.html" aria-label="Ask by voice"[\s\S]*?<\/a>\n\s*/, '', 'Voice is not in the first version: mic link removed.'),
     once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}" style="display: inline-flex; align-items: center; min-height: 44px">{{email}}</a><span>{{phone}}</span><a href="/privacy" style="display: inline-flex; align-items: center; min-height: 44px">Privacy</a>', 'Footer: real contact details and the privacy policy.'),
     once(/<a href="PhoneChat\.dc\.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 18px; text-decoration: none">Ask a question/, '<sc-for list="{{infoLinks}}" as="n"><a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid #eef0f3; font-size: 18px; text-decoration: none">{{n.t}}<span aria-hidden="true" style="color: #8b8d98">›</span></a></sc-for>\n    <a href="PhoneChat.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 18px; text-decoration: none">Ask a question', 'Menu also lists the other information pages.'),
   ],
   Info: [
+    once('font-size: 96px; line-height: 1; letter-spacing: -0.04em">{{closing}}', 'font-size: 64px; line-height: 1.02; letter-spacing: -0.035em">{{closing}}', 'Closing call to action smaller (Dan, 4 Dec).'),
+    once("letter-spacing: -0.035em\">What you get</h2>", "letter-spacing: -0.035em\">{{workflowTitle}}</h2>", 'Heading set per page.'),
+    once('<sc-if value="{{workflow}}"', `${MORE}\n<sc-if value="{{workflow}}"`, 'A section of plain explanation under the cards (Dan, 4 Dec: explain a bit more of what we do).'),
     once(/<a href="Main\.dc\.html" style="width: 160px;[^>]*>\[Logo: ink\]<\/a>/, '<a href="Main.dc.html" aria-label="Roadmap Labs home" style="display: block; line-height: 0"><img src="/_blob/2d11c8e0302c613af79078f7dcdd5d42" alt="Roadmap Labs" style="height: 36px; width: auto; display: block"></a>', 'Logo placeholder replaced with the logo.'),
     once(MENU_BTN, MENU_BTN_LIVE, 'Menu button opens the menu.'),
     once('</style>\n</helmet>', `</style>\n${UP}\n</helmet>`, 'Animation for the menu.'),
     once('[Other tools]', 'Others', 'Placeholder chip.'),
+    once('>to fill</span>', '>draft</span>', 'A "to fill" tag on a live page reads as unfinished.'),
     once('<div style="pointer-events: auto; width: min(100%, 720px);', '<form onSubmit="{{pillGo}}" style="margin: 0; pointer-events: auto; width: min(100%, 720px);', 'Ask bar works.'),
     once('<input id="pill" placeholder="{{ask}}"', '<input id="pill" value="{{pillText}}" onChange="{{pillType}}" maxlength="1000" autocomplete="off" placeholder="{{ask}}"', 'Ask bar works.'),
     once(/<button type="button" aria-label="Ask by voice"[\s\S]*?<\/button>\n\s*/, '', 'Voice is not in the first version.'),
@@ -94,8 +110,16 @@ const CHAT_PATCHES = [
   once(/(<button type="submit" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 9999px; background: #0a4cff; color: #ffffff; font-size: 15px; font-weight: 500; cursor: pointer">Confirm booking<\/button>)/, '<sc-if value="{{t.err}}"><div role="alert" style="font-size: 13px; color: #8a2a1c">{{t.err}}</div></sc-if>\n                      <button type="submit" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 9999px; background: #0a4cff; color: #ffffff; font-size: 15px; font-weight: 500; cursor: pointer">{{t.bookBtn}}</button>', 'Shows a send error; button says what it does.'),
   once(/(<button type="submit" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 9999px; background: #0a4cff; color: #ffffff; font-size: 15px; font-weight: 500; cursor: pointer">Send<\/button>)/, '<sc-if value="{{t.err}}"><div role="alert" style="font-size: 13px; color: #8a2a1c">{{t.err}}</div></sc-if>\n                      $1', 'Shows a send error.'),
 ];
-PATCHES.Chat = CHAT_PATCHES;
-PATCHES.PhoneChat = CHAT_PATCHES;
+// A clear way out of the chat (Dan, 4 Dec): a close button that goes back to the page they came from.
+PATCHES.Chat = [...CHAT_PATCHES,
+  once(/(<button type="button" onClick="\{\{bookNow\}\}" style="height: 40px;[^<]*<\/button>)/, `$1\n  <a href="/" onClick="{{leave}}" aria-label="Close chat and go back" title="Close chat" style="width: 44px; height: 44px; margin-left: 6px; border-radius: 9999px; background: #f3f3f7; color: #000710; display: flex; align-items: center; justify-content: center; text-decoration: none">${CLOSE_ICON}</a>`, 'Close button.'),
+];
+PATCHES.PhoneChat = [...CHAT_PATCHES,
+  once('<header style="flex: 0 0 auto; display: flex; align-items: center; gap: 2px; padding: 8px 8px">', '<header style="flex: 0 0 auto; display: flex; align-items: center; gap: 2px; padding: 8px 8px; position: relative">', 'Logo stays centred with the close button.'),
+  once('style="line-height: 0; margin: 0 auto"><img', 'style="line-height: 0; position: absolute; left: 50%; transform: translateX(-50%)"><img', 'Logo stays centred with the close button.'),
+  once(/(<button type="button" onClick="\{\{newChat\}\}" aria-label="New chat"[\s\S]*?<\/button>)/, `<span style="flex: 1"></span>\n  $1\n  <a href="/" onClick="{{leave}}" aria-label="Close chat and go back" style="width: 44px; height: 44px; border-radius: 9999px; background: #f3f3f7; color: #000710; display: flex; align-items: center; justify-content: center; text-decoration: none">${CLOSE_ICON}</a>`, 'Close button.'),
+  once('<div style="flex: 0 0 auto; background: #ffffff; padding: 6px 0 18px">', '<div style="flex: 0 0 auto; background: #ffffff; padding: 6px 0 calc(14px + env(safe-area-inset-bottom))">', 'Clear of the iPhone home bar.'),
+];
 
 const BOARDS = { Main: true, PhoneHome: true, Info: true, Chat: false, PhoneChat: false }; // value: keep the board's own logic
 
