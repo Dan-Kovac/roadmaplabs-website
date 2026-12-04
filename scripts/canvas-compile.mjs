@@ -61,6 +61,23 @@ const CONSENT = `<label style="display: flex; align-items: flex-start; gap: 8px;
 
 const once = (find, replace, note) => ({ find, replace, note });
 
+// Home photos picked by Dan on 4 Dec 2026 (credits in src/data/photos.ts and on /photo-credits). Served from
+// Unsplash's image CDN, which resizes and converts them. The canvas's own three team photos stay where they were.
+const UNSPLASH = (id, w) => `https://images.unsplash.com/${id}?w=${w}&fm=webp&q=75`;
+const PH = {
+  clipboard: { id: 'photo-1666101043509-e9b60b6698d3', at: '50% 35%' },
+  owner: { id: 'photo-1545184180-25d471fe75eb', at: '55% 40%' },
+  three: { id: 'photo-1603195827187-459ab02554a0', at: '50% 40%' },
+  aisle: { id: 'photo-1664382953403-fc1ac77073a0', at: '50% 55%' },
+  wall: { id: 'photo-1531403009284-440f080d1e12', at: '40% 50%' },
+};
+const bgImg = (k, w = 2000) => `url(${UNSPLASH(PH[k].id, w)}) ${PH[k].at}`;
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Hero slide k (by its question) gets photo `key`.
+const slidePhoto = (q, key) => once(new RegExp(`(q: "${esc(q)}"[^\\n]*?url\\()/_blob/\\w+\\) center`), `$1${UNSPLASH(PH[key].id, 2000)}) ${PH[key].at}`, `Hero slide "${q}": ${key} photo.`);
+// Each hero slide and the ask box: clicking a slide or the arrows loads its question into the box (see pages.jsx).
+const SLIDE_PICK = (chat) => once(`<a href="${chat}" data-ask="{{s.q}}" aria-label="Ask: {{s.q}}"`, `<a href="${chat}" data-ask="{{s.q}}" onClick="{{s.pick}}" aria-label="Put this question in the ask box: {{s.q}}"`, 'Slide click loads its question into the box.');
+
 const PATCHES = {
   Main: [
     once(/<button type="button" onClick="\{\{mic\}\}"[\s\S]*?<\/button>\n\s*/, '', 'Voice is not in the first version: mic button removed.'),
@@ -69,12 +86,28 @@ const PATCHES = {
     once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}">{{email}}</a><span>{{phone}}</span><a href="/privacy">Privacy</a>', 'Footer: real contact details and the privacy policy.'),
     once(/\n<\/div>\n<\/x-dc>/, `\n${DESK_MENU}</div>\n</x-dc>`, 'Menu sheet added.'),
     once('font-size: 150px; line-height: 0.95; letter-spacing: -0.045em">Start with a 30-minute chat.', 'font-size: 96px; line-height: 1; letter-spacing: -0.04em">Start with a 30-minute chat.', 'Closing call to action smaller (Dan, 4 Dec).'),
+    slidePhoto("What does working with Roadmap Labs look like?", 'clipboard'),
+    slidePhoto("How much of my time will this take?", 'owner'),
+    slidePhoto("Do we have to change our tools?", 'three'),
+    slidePhoto("What's in a Claude operating system?", 'aisle'),
+    once('url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, #dfe3ef", t: "What good looks like"', `${bgImg('wall', 1200)} / cover no-repeat, #dfe3ef", t: "What good looks like"`, 'Card: wall process map.'),
+    once('url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, #dfe3ef", t: "What each one needs"', `${bgImg('clipboard', 1200)} / cover no-repeat, #dfe3ef", t: "What each one needs"`, 'Card: warehouse clipboard.'),
+    once('bg: "url(/_blob/78fbec0198092df11f0437a982f2d675) center', `bg: "${bgImg('aisle')}`, 'Built for teams row: warehouse aisle.'),
+    SLIDE_PICK('Chat.dc.html'),
+    once('opacity: {{s.op}};', 'opacity: {{s.op}}; pointer-events: {{s.pe}};', 'Only the slide in view takes clicks (the hidden ones sit on top of it).'),
+    once('<input id="hero-ask" value="{{text}}" onChange="{{type}}"', '<input id="hero-ask" value="{{text}}" onChange="{{type}}" onFocus="{{askFocus}}"', 'Focusing the box pauses the carousel.'),
   ],
   PhoneHome: [
     once('<h2 style="margin: 0 0 24px; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.04em">', '<h2 style="margin: 0 0 24px; font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -0.035em">', 'Closing call to action smaller (Dan, 4 Dec).'),
     once(/<a href="PhoneChat\.dc\.html" aria-label="Ask by voice"[\s\S]*?<\/a>\n\s*/, '', 'Voice is not in the first version: mic link removed.'),
     once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}" style="display: inline-flex; align-items: center; min-height: 44px">{{email}}</a><span>{{phone}}</span><a href="/privacy" style="display: inline-flex; align-items: center; min-height: 44px">Privacy</a>', 'Footer: real contact details and the privacy policy.'),
     once(/<a href="PhoneChat\.dc\.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 18px; text-decoration: none">Ask a question/, '<sc-for list="{{infoLinks}}" as="n"><a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid #eef0f3; font-size: 18px; text-decoration: none">{{n.t}}<span aria-hidden="true" style="color: #8b8d98">›</span></a></sc-for>\n    <a href="PhoneChat.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 18px; text-decoration: none">Ask a question', 'Menu also lists the other information pages.'),
+    once('const imgs = [A, B, C, A, B, C];', `const imgs = [A, "${bgImg('clipboard')} / cover no-repeat, #dfe3ef", C, "${bgImg('owner')} / cover no-repeat, #dfe3ef", "${bgImg('three')} / cover no-repeat, #dfe3ef", "${bgImg('aisle')} / cover no-repeat, #dfe3ef"];`, 'Hero photos as on desktop.'),
+    once('{ img: A, t: "What good looks like"', `{ img: "${bgImg('wall', 1200)} / cover no-repeat, #dfe3ef", t: "What good looks like"`, 'Card: wall process map.'),
+    once('{ img: C, t: "What each one needs"', `{ img: "${bgImg('clipboard', 1200)} / cover no-repeat, #dfe3ef", t: "What each one needs"`, 'Card: warehouse clipboard.'),
+    SLIDE_PICK('PhoneChat.dc.html'),
+    once('opacity: {{s.op}};', 'opacity: {{s.op}}; pointer-events: {{s.pe}};', 'Only the slide in view takes clicks (the hidden ones sit on top of it).'),
+    once('<input id="p-ask" value="{{text}}" maxlength="500" onChange="{{type}}"', '<input id="p-ask" value="{{text}}" maxlength="500" onChange="{{type}}" onFocus="{{askFocus}}"', 'Focusing the box pauses the carousel.'),
   ],
   Info: [
     once('font-size: 96px; line-height: 1; letter-spacing: -0.04em">{{closing}}', 'font-size: 64px; line-height: 1.02; letter-spacing: -0.035em">{{closing}}', 'Closing call to action smaller (Dan, 4 Dec).'),
@@ -133,7 +166,8 @@ function applyPatches(name, src) {
 }
 
 function rewrite(s) {
-  for (const [k, v] of Object.entries(LINKS)) s = s.split(k).join(v);
+  // Longest names first, so PhoneChat.dc.html is not caught by Chat.dc.html.
+  for (const [k, v] of Object.entries(LINKS).sort((a, b) => b[0].length - a[0].length)) s = s.split(k).join(v);
   for (const [k, v] of Object.entries(BLOBS)) s = s.split(k).join(v);
   if (/\.dc\.html|\/_blob\//.test(s)) throw new Error('Unmapped board link or image: ' + s.match(/[\w/]*(\.dc\.html|_blob\/\w+)/)[0]);
   return s;

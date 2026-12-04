@@ -27,7 +27,7 @@ function fill(s, scope) {
 }
 
 const BOOL = new Set(['required', 'checked', 'disabled', 'hidden', 'selected', 'readonly', 'multiple', 'autofocus', 'novalidate']);
-const EVENTS = { onclick: 'onClick', onsubmit: 'onSubmit', onchange: 'onChange', oninput: 'onInput', onkeydown: 'onKeyDown' };
+const EVENTS = { onclick: 'onClick', onsubmit: 'onSubmit', onchange: 'onChange', oninput: 'onInput', onkeydown: 'onKeyDown', onfocus: 'onFocus' };
 
 function node(n, scope, key) {
   if (typeof n === 'string') return fill(n, scope);
