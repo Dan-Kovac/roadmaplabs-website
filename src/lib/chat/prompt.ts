@@ -12,7 +12,7 @@ export function systemPrompt(rows: ContentRow[]): string {
     .filter((r) => r.kind === 'page')
     .map((r) => {
       const d = r.data as any;
-      return `### ${r.title} (${d.path})\n${d.headline} ${d.intro}${d.extra_md ? `\n${d.extra_md}` : ''}\n${(d.cards || []).map((c: string[]) => `- ${c[0]} ${c[1]}`).join('\n')}`;
+      return `### ${r.title} (${d.path})\n${d.headline} ${d.intro}${d.extra_md ? `\n${d.extra_md}` : ''}\n${(d.cards || []).map((c: string[]) => `- ${c[0]} ${c[1]}`).join('\n')}${(d.more || []).map((c: string[]) => `\n- ${c[0]} ${c[1]}`).join('')}`;
     })
     .join('\n\n');
   const guides = rows

@@ -9,12 +9,14 @@ export async function siteProps(pages: InfoPage[]) {
     const p = posts.find((x) => x.slug === slug);
     return p ? p.published_at.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Australia/Melbourne' }) : '';
   };
-  const info = pages.filter((p) => p.path !== '/how-we-work').map((p) => ({ t: p.nav, href: p.path }));
+  const all = pages.map((p) => ({ t: p.nav, href: p.path }));
+  // The phone home menu already links "How we work" to What you get.
+  const info = all.filter((p) => p.href !== '/what-you-get');
   return {
     email: CONTACT.email,
     phone: CONTACT.phone,
     info,
-    nav: [{ t: 'Home', href: '/' }, { t: 'How we work', href: '/how-we-work' }, ...info, { t: 'Guides and insights', href: '/blog' }, { t: 'Ask a question', href: '/chat' }],
+    nav: [{ t: 'Home', href: '/' }, ...all, { t: 'Guides and insights', href: '/blog' }, { t: 'Ask a question', href: '/chat' }],
     // Canvas guide cards that are written, by their title on the canvas.
     posts: {
       'Do you have an AI problem or a process problem?': { href: '/blog/business-process-automation-ai-or-process', date: date('business-process-automation-ai-or-process') },
