@@ -3,7 +3,7 @@ import { SITE, abs } from './site';
 import danPhoto from '../assets/images/dan-kovac.jpg';
 
 const ORG_ID = `${SITE.url}/#organization`;
-const PERSON_ID = `${SITE.url}/about#dan-kovac`;
+const PERSON_ID = `${SITE.url}/#dan-kovac`;
 
 type CaseLike = { href: string; name: string; og: string };
 
@@ -23,7 +23,7 @@ export function caseSchema(c: CaseLike, title: string, description: string) {
       inLanguage: 'en-AU',
       datePublished: SITE.launchDate,
       dateModified: SITE.launchDate,
-      author: { '@type': 'Person', '@id': PERSON_ID, name: 'Dan Kovac', url: abs('/about') },
+      author: { '@type': 'Person', '@id': PERSON_ID, name: 'Dan Kovac', url: abs('/') },
       publisher: {
         '@type': 'Organization',
         '@id': ORG_ID,
@@ -52,7 +52,7 @@ export async function personSchema() {
     '@id': PERSON_ID,
     name: 'Dan Kovac',
     jobTitle: 'AI consultant',
-    url: abs('/about'),
+    url: abs('/'),
     image: abs(img.src),
     email: SITE.email,
     worksFor: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: `${SITE.url}/` },

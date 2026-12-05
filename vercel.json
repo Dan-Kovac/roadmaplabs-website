@@ -161,6 +161,21 @@
       "source": "/thanks",
       "destination": "/chat?book=1",
       "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "crons": [
