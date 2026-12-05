@@ -11,6 +11,7 @@ primary_keyword: ai platform for small business
 secondary_keywords: [claude for business, ai tools, ai agents, switching ai tools]
 related_slugs: [ai-automation-agency-savings]
 photo: team-one-laptop
+photo_alt: "Four colleagues at a table, three of them gathered round one laptop and smiling at the screen"
 author_name: Dan Kovac
 published_at: "2026-12-04T12:00:00+11:00"
 updated_at: "2026-12-04T12:00:00+11:00"
