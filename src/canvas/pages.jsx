@@ -54,21 +54,18 @@ function withPrompts(Base, inputId) {
       const cur = slides[S.i]?.q || '';
       return {
         ...v,
-        text: own ? S.text : cur,
+        text: own ? S.text : '',
+        heroAsk: own ? (S.text || '').trim() : '',
+        submit: (e) => { e.preventDefault(); this.ask(own ? S.text : ''); },
         type: (e) => { const t = e.target.value; this.setState({ text: t, own: t !== '' }); },
         askFocus: (e) => {
-          if (!own) { const el = e.target; setTimeout(() => el.select && el.select(), 0); }
           if (S.playing) this.setState({ playing: false });
         },
         slides: slides.map((s, k) => ({
           ...s,
           pe: k === S.i ? 'auto' : 'none',
           pick: (e) => {
-            if (k === S.i && !own && !S.playing) return; // already in the box: follow the link and ask it
-            e.preventDefault();
-            this.setState({ i: k, own: false, text: '', playing: false });
-            const box = document.getElementById(inputId);
-            if (box && window.matchMedia('(hover: hover)').matches) box.focus({ preventScroll: true });
+            this.setState({ playing: false }); // a click on a slide asks that question straight away
           },
         })),
       };
