@@ -38,7 +38,7 @@ class Component extends DCLogic {
     const C = "url(/canvas/team-at-work-3.webp) center / cover no-repeat, #dfe3ef";
     const shade = "linear-gradient(180deg, rgba(0,7,16,0) 35%, rgba(0,7,16,.78) 100%), ";
     const qs = ["What do you actually do?", "Our tools don't talk to each other. Can you fix that?", "How do I get my whole team using AI, not just a few of us?", "Is this a fit for a business like ours?", "Where should we start with AI?", "Which AI should we be using, and is our data safe?"];
-    const imgs = [A, "url(https://images.unsplash.com/photo-1666101043509-e9b60b6698d3?w=2000&fm=webp&q=75) 50% 35% / cover no-repeat, #dfe3ef", C, "url(https://images.unsplash.com/photo-1545184180-25d471fe75eb?w=2000&fm=webp&q=75) 55% 40% / cover no-repeat, #dfe3ef", "url(https://images.unsplash.com/photo-1603195827187-459ab02554a0?w=2000&fm=webp&q=75) 50% 40% / cover no-repeat, #dfe3ef", "url(https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?w=2000&fm=webp&q=75) 50% 55% / cover no-repeat, #dfe3ef"];
+    const imgs = ["url(https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=2000&fm=webp&q=75) 50% 40% / cover no-repeat, #dfe3ef", "url(https://images.unsplash.com/photo-1562564055-71e051d33c19?w=2000&fm=webp&q=75) 50% 50% / cover no-repeat, #dfe3ef", "url(https://images.unsplash.com/photo-1603195827187-459ab02554a0?w=2000&fm=webp&q=75) 50% 40% / cover no-repeat, #dfe3ef", "url(https://images.unsplash.com/photo-1666101043509-e9b60b6698d3?w=2000&fm=webp&q=75) 50% 35% / cover no-repeat, #dfe3ef", "url(https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=2000&fm=webp&q=75) 40% 50% / cover no-repeat, #dfe3ef", "url(https://images.unsplash.com/photo-1545184180-25d471fe75eb?w=2000&fm=webp&q=75) 55% 40% / cover no-repeat, #dfe3ef"];
     return {
       pillOp: S.pastHero ? 1 : 0,
       pillVis: S.pastHero ? "visible" : "hidden",
@@ -60,9 +60,9 @@ class Component extends DCLogic {
       playLabel: S.playing ? "Pause" : "Play",
       playIcon: S.playing ? "❚❚" : "▶",
       pillars: [
-        { img: "url(https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&fm=webp&q=75) 40% 50% / cover no-repeat, #dfe3ef", t: "What good looks like", d: "You're too close to the business to see it all. We interview you and your team to get clear on what good looks like across your key tasks." },
-        { img: B, t: "Which tasks are worth it", d: "We work out what each automation costs and the hours it saves. If we can't show an ROI, we don't build it." },
-        { img: "url(https://images.unsplash.com/photo-1666101043509-e9b60b6698d3?w=1200&fm=webp&q=75) 50% 35% / cover no-repeat, #dfe3ef", t: "What each one needs", d: "The tools and inputs each task needs. Then we implement it, test it and see how it works." }
+        { img: "url(/home/interview.webp) center / cover no-repeat, #e9ecf8", t: "What good looks like", d: "You're too close to the business to see it all. We interview you and your team to get clear on what good looks like across your key tasks." },
+        { img: "url(/home/report-ranked.webp) center / cover no-repeat, #e9ecf8", t: "Which tasks are worth it", d: "We work out what each automation costs and the hours it saves. If we can't show an ROI, we don't build it." },
+        { img: "url(/home/workflow-file.webp) center / cover no-repeat, #e9ecf8", t: "What each one needs", d: "The tools and inputs each task needs. Then we implement it, test it and see how it works." }
       ],
       steps: [
         { n: "1", t: "A free 30-minute chat", d: "We talk about how you're using AI at the moment, what's working for you and what's not.", bg: "#000710", ink: "#ffffff" },
@@ -72,10 +72,10 @@ class Component extends DCLogic {
       ],
       cards: [
         { kind: "Insight", t: "Before you hire an AI automation agency, check their maths", href: "/blog/ai-automation-agency-savings", bg: "#000710" },
-        { kind: "Insight", t: "Do you have an AI problem or a process problem?", href: "/blog", bg: B },
+        { kind: "Insight", t: "Do you have an AI problem or a process problem?", href: "/blog", bg: "url(https://images.unsplash.com/photo-1532622785990-d2c36a76f5a6?w=1200&fm=webp&q=75) 50% 45% / cover no-repeat, #dfe3ef" },
         { kind: "Guide · in progress", t: "Setting up Claude for your team", href: "/blog", bg: "linear-gradient(160deg, #0a4cff 0%, #00a3ff 100%)" },
-        { kind: "Guide · in progress", t: "How to use Claude in a business", href: "/blog", bg: A },
-        { kind: "Guide · in progress", t: "The business file system", href: "/blog", bg: C }
+        { kind: "Guide · in progress", t: "How to use Claude in a business", href: "/blog", bg: "#000710" },
+        { kind: "Guide · in progress", t: "The business file system", href: "/blog", bg: "linear-gradient(160deg, #1d3a8f 0%, #000710 100%)" }
       ]
     };
   }
