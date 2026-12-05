@@ -45,7 +45,7 @@ const schema: object[] = [
     articleSection: post.cluster.name,
     keywords: [post.primary_keyword, ...post.secondary_keywords].join(', '),
     wordCount: post.body_md.split(/\s+/).filter(Boolean).length,
-    author: { '@type': 'Person', '@id': `${SITE.url}/about#dan-kovac`, name: post.author_name, url: abs('/about') },
+    author: { '@type': 'Person', '@id': `${SITE.url}/#dan-kovac`, name: post.author_name, url: abs('/') },
     publisher: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png` } },
     isPartOf: { '@id': `${SITE.url}/blog#blog` },
   },
@@ -80,7 +80,7 @@ const askQ = `How does "${post.title}" apply to my business?`;
   <Fragment slot="head">
     <meta property="article:published_time" content={post.published_at.toISOString()} />
     <meta property="article:modified_time" content={post.updated_at.toISOString()} />
-    <meta property="article:author" content={abs('/about')} />
+    <meta property="article:author" content={abs('/')} />
     <meta property="article:section" content={post.cluster.name} />
   </Fragment>
 <BlogChrome>

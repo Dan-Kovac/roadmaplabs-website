@@ -44,11 +44,6 @@
 .ev-why__card h3 { margin: 0; font: 500 20px/28px var(--font-sans); letter-spacing: -.01em; color: var(--ink); }
 .ev-why__card p { margin: 0; font: 400 16px/24px var(--font-sans); letter-spacing: -.01em; color: var(--text-secondary); }
 
-/* ---------- Free session checklist ---------- */
-.ev-checklist { margin: 8px 0 0; padding: 0; list-style: none; width: 100%; border-top: 1px solid var(--border); }
-.ev-checklist li { display: flex; align-items: flex-start; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--border); font: 400 16px/24px var(--font-sans); letter-spacing: -.01em; }
-.ev-checklist svg { flex: 0 0 20px; margin-top: 2px; }
-
 /* ---------- Case study cards: paper on fog, flat ---------- */
 .ev-case { display: flex; flex-direction: column; background: var(--paper); border-radius: var(--radius-surface); overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
 .ev-case:hover { color: var(--ink); transform: translateY(-4px); }
