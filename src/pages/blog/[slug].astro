@@ -133,8 +133,8 @@ const askQ = `How does "${post.title}" apply to my business?`;
         )}
 
         <section class="bl-close" id={cta ? slugify(cta.title) : undefined} aria-labelledby="cta-heading">
-          <h2 id="cta-heading">{cta ? cta.title : 'Book a free session'}</h2>
-          {cta ? <Fragment set:html={ctaText} /> : <p>We'll work out where AI fits in your business. Your team answers a short intake in their own time, then it's 30 minutes with Dan.</p>}
+          <h2 id="cta-heading">Start with a 30-minute chat</h2>
+          {cta ? <Fragment set:html={ctaText} /> : <p>We'll work out where AI fits in your business. A free 30-minute chat with Dan about how you're using AI. Within 48 hours you get a custom report on what we'd build and what it's worth over 12 months.</p>}
           <div class="bl-btns">
             <a class="bl-btn bl-btn--light" href="/chat?book=1">Book a 30-minute chat</a>
             <a class="bl-btn bl-btn--line" href="/chat" data-ask={askQ}>Ask about this post</a>
