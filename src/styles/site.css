@@ -47,11 +47,6 @@ details[open] .faq-plus { transform: rotate(45deg); }
 .form-thanks h3 { margin: 0; font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; }
 .form-thanks p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-secondary); }
 
-/* Footer column headings: styled as the canvas h4, marked up as h2 for a valid heading order. */
-.rl-footer .footer-h { margin: 0 0 var(--space-16); font: 600 14px/20px var(--font-sans); color: var(--paper); letter-spacing: -0.01em; }
-/* Let the footer link grid shrink and reflow on phones (flex items default to min-width: auto). */
-.rl-footer__cols { min-width: 0; }
-
 /* The white-button rule for blue .rl-signal panels shouldn't reach the white form card inside one:
    keep the submit button blue there so it reads as the primary action. */
 .rl-signal .rl-card .rl-btn:not(.rl-btn--outline):not(.rl-btn--ghost):not([disabled]) { background-color: var(--action); color: var(--paper); }

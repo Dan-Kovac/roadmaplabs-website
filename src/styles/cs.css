@@ -58,16 +58,6 @@ body.cs-locked { overflow: hidden; }
 }
 
 /* footer */
-.cs-foot { border-top: 1px solid var(--cs-line); padding: 48px 32px 40px; margin-top: 40px; }
-.cs-foot-in { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: flex-start; }
-.cs-foot-in > img { height: 26px; width: auto; }
-.cs-foot-links { flex: 1 1 420px; display: flex; flex-wrap: wrap; gap: 4px 6px; }
-.cs-foot-links a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; font-size: 14px; text-decoration: none; color: var(--cs-sub); border-radius: 9999px; }
-.cs-foot-links a:hover { color: var(--cs-ink); background: var(--cs-soft); }
-.cs-foot-contact { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--cs-sub); }
-.cs-foot-contact a { color: var(--cs-ink); min-height: 32px; display: inline-flex; align-items: center; }
-.cs-foot-small { max-width: 1200px; margin: 24px auto 0; font-size: 12px; line-height: 1.5; color: var(--cs-mute); }
-@media (max-width: 760px) { .cs-foot { padding: 40px 16px 32px; } }
 
 /* shared page pieces */
 .cs-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
