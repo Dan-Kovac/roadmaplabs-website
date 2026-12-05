@@ -40,7 +40,7 @@ button:active{transform:scale(.97)}
   <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
     <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 24px 4px; animation: rlUp .4s ease">
       <div style="font-size: 44px; line-height: 1.08; font-weight: 500; letter-spacing: -0.035em">Ask anything about AI in your business.</div>
-      <div style="font-size: 15px; color: #60646c; line-height: 1.5">We answer from what we've written. If we haven't covered it, we won't guess.</div>
+      <div style="font-size: 15px; color: #60646c; line-height: 1.5">Ask anything. We'll say so when we're giving a general answer.</div>
       <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 4px">
         <sc-for list="{{starters}}" as="f" hint-placeholder-count="3">
           <button type="button" onClick="{{f.ask}}" style="border: 1px solid #e3e4ea; background: #ffffff; border-radius: 18px; padding: 10px 16px; font-size: 15px; color: #000710; text-align: left; cursor: pointer">{{f.q}}</button>
