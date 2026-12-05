@@ -93,7 +93,7 @@ const askQ = `How does "${post.title}" apply to my business?`;
       <p class="po-stand">{post.excerpt}</p>
       <div class="po-by">
         <Img src={danPhoto} alt="" sizes="36px" widths={[72]} />
-        <a href="/about" rel="author">{post.author_name}</a>
+        <span>{post.author_name}</span>
         <span aria-hidden="true">·</span>
         <time datetime={post.published_at.toISOString()}>{formatDate(post.published_at)}</time>
         {updated && <><span aria-hidden="true">·</span><span>Updated <time datetime={post.updated_at.toISOString()}>{formatDate(post.updated_at)}</time></span></>}
@@ -146,7 +146,6 @@ const askQ = `How does "${post.title}" apply to my business?`;
           <div>
             <strong>{post.author_name}, founder of Roadmap Labs</strong>
             <p>I spent 10 years running a digital marketing agency.</p>
-            <a class="cs-link" href="/about">More about Dan</a>
           </div>
         </aside>
 
