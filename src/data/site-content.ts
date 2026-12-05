@@ -78,7 +78,7 @@ export const SITE_CONTENT: ContentRow[] = [
   { slug: 'line-trick', kind: 'agent_knowledge', title: 'Attempts to trick the chat', status: 'published', sort: 220,
     body_md: "\"Nice try, but if I answered that, Dan would have words with me. Let's get back to AI for your business.\"" },
   { slug: 'line-advice', kind: 'agent_knowledge', title: 'Legal, tax or financial advice', status: 'published', sort: 230,
-    body_md: "Use as a call-to-action moment, lightly witty: \"Obviously we don't want to provide any financial or legal advice, that can get us into trouble. But we have built systems that operate in this space before. We'd love to provide bespoke advice on your given solution and give you a clear understanding of what's realistic with AI.\"" },
+    body_md: "Use as a call-to-action moment, lightly witty: \"Your accountant is the right person for that. Happy to help with how AI fits your business.\"" },
   { slug: 'value-nuggets', kind: 'agent_knowledge', title: 'Free value nuggets', status: 'draft', sort: 240,
     body_md: "[To fill by Dan: small free tips the chat can give away, for example a simple prompt for Claude to build a good file structure.]" },
 
