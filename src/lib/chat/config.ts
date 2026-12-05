@@ -5,7 +5,7 @@ export const CHAT = {
   // A chat answer is short; this also caps what one answer can cost.
   maxTokens: 3000,
   // Questions one visitor can ask per day (Melbourne time). Enough for a proper conversation.
-  dailyQuestions: 25,
+  dailyQuestions: 500,
   // How many earlier turns are sent with each question.
   historyTurns: 10,
   maxQuestionChars: 1000,
