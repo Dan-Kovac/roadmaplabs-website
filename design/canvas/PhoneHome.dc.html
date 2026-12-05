@@ -23,7 +23,8 @@
     <button type="button" onClick="{{openMenu}}" aria-haspopup="dialog" aria-expanded="{{menuOpen}}" style="background: #000710; color: #ffffff; border: 0; border-radius: 9999px; padding: 10px 18px; min-height: 44px; font: 500 15px 'Instrument Sans', sans-serif; cursor: pointer">Menu</button>
   </div>
 
-  <h1 style="margin: 40px 4px 28px; text-align: center; font-weight: 500; font-size: 40px; line-height: 1.02; letter-spacing: -0.04em">We install a Claude operating system in your business.</h1>
+  <p style="margin: 36px 4px 12px; text-align: center; font-size: 15px; font-weight: 500; color: #60646c">For established Australian SMBs</p>
+  <h1 style="margin: 0 4px 28px; text-align: center; font-weight: 500; font-size: 40px; line-height: 1.02; letter-spacing: -0.04em">We make AI work for your business.</h1>
 
   <div style="background: #000710; border-radius: 28px; padding: 8px">
     <form onSubmit="{{submit}}" style="background: #ffffff; border-radius: 9999px; display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 16px; margin: 0">
@@ -53,8 +54,18 @@
 </section>
 </div>
 
+<section style="padding: 64px 16px 0">
+  <h2 style="margin: 0 0 28px; font-weight: 500; font-size: 32px; line-height: 1.08; letter-spacing: -0.035em">You can see what AI could do. Getting it working across the business is the hard part.</h2>
+  <div style="display: flex; flex-direction: column; gap: 14px">
+    <div style="background: #f3f3f7; border-radius: 24px; padding: 22px 20px 24px"><div style="font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 6px">Your tools don't talk to each other.</div><div style="font-size: 15px; line-height: 1.5; color: #60646c">The CRM is in one place, email in another, and the ads agency somewhere else again.</div></div>
+    <div style="background: #f3f3f7; border-radius: 24px; padding: 22px 20px 24px"><div style="font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 6px">Half the team uses ChatGPT. Half doesn't.</div><div style="font-size: 15px; line-height: 1.5; color: #60646c">You see it working for others online. In your business it's hit and miss.</div></div>
+    <div style="background: #f3f3f7; border-radius: 24px; padding: 22px 20px 24px"><div style="font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 6px">You're too close to see what to fix first.</div><div style="font-size: 15px; line-height: 1.5; color: #60646c">And too busy running the place to give it the time it needs.</div></div>
+    <div style="background: #f3f3f7; border-radius: 24px; padding: 22px 20px 24px"><div style="font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 6px">Your competitors are moving.</div><div style="font-size: 15px; line-height: 1.5; color: #60646c">You want to know what they're doing with AI, and not be the last to get it working.</div></div>
+  </div>
+</section>
+
 <section style="padding: 64px 16px 56px">
-  <h2 style="margin: 0 0 32px; font-weight: 500; font-size: 32px; line-height: 1.08; letter-spacing: -0.035em">We make AI work for your business by properly automating the jobs that matter <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 0.95em; height: 0.95em; border-radius: 9999px; background: #0a4cff; color: #ffffff; vertical-align: -0.1em"><svg width="0.5em" height="0.5em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span> and connecting Claude to your tools.</h2>
+  <h2 style="margin: 0 0 32px; font-weight: 500; font-size: 32px; line-height: 1.08; letter-spacing: -0.035em">We learn how your business runs, automate the jobs that matter <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 0.95em; height: 0.95em; border-radius: 9999px; background: #0a4cff; color: #ffffff; vertical-align: -0.1em"><svg width="0.5em" height="0.5em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span> and connect Claude to the tools you already use.</h2>
   <div style="display: flex; flex-direction: column; gap: 14px">
     <sc-for list="{{pillars}}" as="p" hint-placeholder-count="3">
       <div style="background: #f3f3f7; border-radius: 24px; overflow: hidden">
@@ -66,7 +77,7 @@
       </div>
     </sc-for>
   </div>
-  <p style="margin: 32px 0 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em">You end up with Claude set up as the blueprint of your business. <span style="color: #60646c">Connected to everything. It just works.</span></p>
+  <p style="margin: 32px 0 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em">We build on the systems that made you successful. <span style="color: #60646c">No rip and replace. Your team keeps its tools and just asks Claude.</span></p>
 </section>
 
 <section style="padding: 16px 16px 64px">
@@ -163,7 +174,7 @@ class Component extends DCLogic {
     const B = "url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, #dfe3ef";
     const C = "url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, #dfe3ef";
     const shade = "linear-gradient(180deg, rgba(0,7,16,0) 35%, rgba(0,7,16,.78) 100%), ";
-    const qs = ["What's different about your approach to AI?", "How can I make AI work better in my business?", "How do I get the most out of AI?", "What would the folders and files look like for us?", "How do I get my team using it, not ignoring it?", "What would Claude actually know about my business?"];
+    const qs = ["What do you actually do?", "Our tools don't talk to each other. Can you fix that?", "How do I get my whole team using AI, not just a few of us?", "Is this a fit for a business like ours?", "Where should we start with AI?", "Which AI should we be using, and is our data safe?"];
     const imgs = [A, B, C, A, B, C];
     return {
       pillOp: S.pastHero ? 1 : 0,
