@@ -74,8 +74,9 @@ const PH = {
   paper: { id: 'photo-1562564055-71e051d33c19', at: '50% 50%' },
   process: { id: 'photo-1532622785990-d2c36a76f5a6', at: '50% 45%' },
 };
-// Pictures of the real work (Dan, 5 Dec 2026: images should show what each section talks about). Made from the live
-// intake page and the example report (docs/example-report, figures labelled illustrative). Files in public/home.
+// Pictures of the real work (Dan, 5 Dec 2026: images should show what each section talks about). Drawn at 3x, large
+// enough to read on a card, with the words of the intake page and the example report (docs/example-report, figures
+// labelled illustrative). Files in public/home.
 const WORK = (f) => `url(/home/${f}.webp) center / cover no-repeat, #e9ecf8`;
 const REPORT_STEP = '<div style="flex: 0 0 340px; height: 340px; border-radius: 28px; overflow: hidden; background: #e9ecf8"><img src="/home/report-pages.webp" alt="Two pages of an example report: the cover, and a summary of five automations with what each is expected to return in year one" width="340" height="340" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>';
 const bgImg = (k, w = 2000) => `url(${UNSPLASH(PH[k].id, w)}) ${PH[k].at}`;
