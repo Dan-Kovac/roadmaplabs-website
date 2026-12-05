@@ -73,8 +73,15 @@ const PH = {
 };
 const bgImg = (k, w = 2000) => `url(${UNSPLASH(PH[k].id, w)}) ${PH[k].at}`;
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-// Hero slide k (by its question) gets photo `key`.
-const slidePhoto = (q, key) => once(new RegExp(`(q: "${esc(q)}"[^\\n]*?url\\()/_blob/\\w+\\) center`), `$1${UNSPLASH(PH[key].id, 2000)}) ${PH[key].at}`, `Hero slide "${q}": ${key} photo.`);
+// Hero slides by position (the questions change): slides 2, 4, 5 and 6 get Dan's picks, 1 and 3 keep the team photos.
+const SLIDE_KEYS = [null, 'clipboard', null, 'owner', 'three', 'aisle'];
+const SLIDE_PHOTOS = once(/const slides = \[\n[\s\S]*?\n\s*\];/, (block) => {
+  let k = -1;
+  return block.replace(/\{ q: "[^\n]*?url\(\/_blob\/\w+\) center/g, (m) => {
+    const key = SLIDE_KEYS[++k];
+    return key ? m.replace(/\/_blob\/\w+\) center$/, `${UNSPLASH(PH[key].id, 2000)}) ${PH[key].at}`) : m;
+  });
+}, 'Hero slides 2, 4, 5 and 6: Dan\'s photos.');
 // Each hero slide and the ask box: clicking a slide or the arrows loads its question into the box (see pages.jsx).
 const SLIDE_PICK = (chat) => once(`<a href="${chat}" data-ask="{{s.q}}" aria-label="Ask: {{s.q}}"`, `<a href="${chat}" data-ask="{{s.q}}" onClick="{{s.pick}}" aria-label="Put this question in the ask box: {{s.q}}"`, 'Slide click loads its question into the box.');
 
@@ -83,13 +90,10 @@ const PATCHES = {
     once(/<button type="button" onClick="\{\{mic\}\}"[\s\S]*?<\/button>\n\s*/, '', 'Voice is not in the first version: mic button removed.'),
     once(MENU_BTN, MENU_BTN_LIVE, 'Menu button opens the menu.'),
     once('</style>\n</helmet>', `</style>\n${UP}\n</helmet>`, 'Animation for the menu.'),
-    once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}">{{email}}</a><span>{{phone}}</span><a href="/privacy">Privacy</a>', 'Footer: real contact details and the privacy policy.'),
+    once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}">{{email}}</a><span>{{phone}}</span><a href="/privacy">Privacy</a><a href="/photo-credits">Photo credits</a>', 'Footer: real contact details, the privacy policy and photo credits.'),
     once(/\n<\/div>\n<\/x-dc>/, `\n${DESK_MENU}</div>\n</x-dc>`, 'Menu sheet added.'),
     once('font-size: 150px; line-height: 0.95; letter-spacing: -0.045em">Start with a 30-minute chat.', 'font-size: 96px; line-height: 1; letter-spacing: -0.04em">Start with a 30-minute chat.', 'Closing call to action smaller (Dan, 4 Dec).'),
-    slidePhoto("What does working with Roadmap Labs look like?", 'clipboard'),
-    slidePhoto("How much of my time will this take?", 'owner'),
-    slidePhoto("Do we have to change our tools?", 'three'),
-    slidePhoto("What's in a Claude operating system?", 'aisle'),
+    SLIDE_PHOTOS,
     once('url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, #dfe3ef", t: "What good looks like"', `${bgImg('wall', 1200)} / cover no-repeat, #dfe3ef", t: "What good looks like"`, 'Card: wall process map.'),
     once('url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, #dfe3ef", t: "What each one needs"', `${bgImg('clipboard', 1200)} / cover no-repeat, #dfe3ef", t: "What each one needs"`, 'Card: warehouse clipboard.'),
     once('bg: "url(/_blob/78fbec0198092df11f0437a982f2d675) center', `bg: "${bgImg('aisle')}`, 'Built for teams row: warehouse aisle.'),
@@ -100,7 +104,7 @@ const PATCHES = {
   PhoneHome: [
     once('<h2 style="margin: 0 0 24px; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.04em">', '<h2 style="margin: 0 0 24px; font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -0.035em">', 'Closing call to action smaller (Dan, 4 Dec).'),
     once(/<a href="PhoneChat\.dc\.html" aria-label="Ask by voice"[\s\S]*?<\/a>\n\s*/, '', 'Voice is not in the first version: mic link removed.'),
-    once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}" style="display: inline-flex; align-items: center; min-height: 44px">{{email}}</a><span>{{phone}}</span><a href="/privacy" style="display: inline-flex; align-items: center; min-height: 44px">Privacy</a>', 'Footer: real contact details and the privacy policy.'),
+    once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}" style="display: inline-flex; align-items: center; min-height: 44px">{{email}}</a><span>{{phone}}</span><a href="/privacy" style="display: inline-flex; align-items: center; min-height: 44px">Privacy</a><a href="/photo-credits" style="display: inline-flex; align-items: center; min-height: 44px">Photo credits</a>', 'Footer: real contact details, the privacy policy and photo credits.'),
     once(/<a href="PhoneChat\.dc\.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 18px; text-decoration: none">Ask a question/, '<sc-for list="{{infoLinks}}" as="n"><a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid #eef0f3; font-size: 18px; text-decoration: none">{{n.t}}<span aria-hidden="true" style="color: #8b8d98">›</span></a></sc-for>\n    <a href="PhoneChat.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 18px; text-decoration: none">Ask a question', 'Menu also lists the other information pages.'),
     once('const imgs = [A, B, C, A, B, C];', `const imgs = [A, "${bgImg('clipboard')} / cover no-repeat, #dfe3ef", C, "${bgImg('owner')} / cover no-repeat, #dfe3ef", "${bgImg('three')} / cover no-repeat, #dfe3ef", "${bgImg('aisle')} / cover no-repeat, #dfe3ef"];`, 'Hero photos as on desktop.'),
     once('{ img: A, t: "What good looks like"', `{ img: "${bgImg('wall', 1200)} / cover no-repeat, #dfe3ef", t: "What good looks like"`, 'Card: wall process map.'),
