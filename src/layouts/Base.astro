@@ -11,7 +11,7 @@ import { SITE, abs } from '../data/site';
 interface Props {
   title: string;
   description: string;
-  /** Canonical path, e.g. "/" or "/work/flexfolio". */
+  /** Canonical path, e.g. "/" or "/blog/some-post". */
   path: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
@@ -46,7 +46,7 @@ const organization = {
   taxID: `ABN ${SITE.abn}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Melbourne', addressRegion: 'VIC', addressCountry: 'AU' },
   areaServed: { '@type': 'Country', name: 'Australia' },
-  founder: { '@type': 'Person', '@id': `${SITE.url}/about#dan-kovac`, name: 'Dan Kovac' },
+  founder: { '@type': 'Person', '@id': `${SITE.url}/#dan-kovac`, name: 'Dan Kovac' },
   ...(SITE.linkedin ? { sameAs: [SITE.linkedin] } : {}),
 };
 const website = {
