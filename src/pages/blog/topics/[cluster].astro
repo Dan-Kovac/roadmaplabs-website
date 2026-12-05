@@ -1,8 +1,8 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import ClosingCTA from '../../../components/ClosingCTA.astro';
-import PostList from '../../../components/blog/PostList.astro';
-import { getPosts } from '../../../lib/blog';
+import Site from '../../../layouts/Site.astro';
+import BlogChrome from '../../../components/blog/BlogChrome.astro';
+import Photo from '../../../components/Photo.astro';
+import { getPosts, formatDate } from '../../../lib/blog';
 import { CLUSTERS } from '../../../data/clusters';
 import { abs } from '../../../data/site';
 import '../../../styles/blog.css';
@@ -29,14 +29,33 @@ const schema = [
   },
 ];
 ---
-<Base title={title} description={description} path={path} schema={schema}>
-  <section class="ins-band ins-masthead">
-    <nav class="post-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Insights</a></li></ol></nav>
+<Site title={title} description={description} path={path} schema={schema} bare>
+<BlogChrome>
+  <section class="bl-mast">
+    <a class="po-back" href="/blog">‹ Guides and insights</a>
     <h1>{cluster.name}</h1>
     <p>{cluster.description}</p>
   </section>
-  <section class="ins-band" style="padding-top: 48px; padding-bottom: 96px">
-    <PostList posts={posts} headingLevel={2} />
-  </section>
-  <ClosingCTA />
-</Base>
+  <div class="bl-wrap">
+    {posts.map((p) => (
+      <>
+        <hr class="bl-rule" />
+        <article class="bl-row">
+          <div class="bl-row__side">
+            <time datetime={p.published_at.toISOString()}>{formatDate(p.published_at)}</time>
+            {p.status === 'draft' && <span class="bl-draft">Draft, preview only</span>}
+          </div>
+          <div>
+            <h2><a href={`/blog/${p.slug}`}>{p.title}</a></h2>
+            {p.photo && <a class="bl-photo" href={`/blog/${p.slug}`} tabindex="-1" aria-hidden="true"><Photo id={p.photo} ratio={16 / 9} sizes="(max-width: 720px) calc(100vw - 32px), 808px" alt="" /></a>}
+            <p>{p.excerpt}</p>
+            <a class="bl-more" href={`/blog/${p.slug}`}>Read the post<span class="cs-sr">: {p.title}</span></a>
+          </div>
+        </article>
+      </>
+    ))}
+    <hr class="bl-rule" />
+    <div style="height: 96px"></div>
+  </div>
+</BlogChrome>
+</Site>

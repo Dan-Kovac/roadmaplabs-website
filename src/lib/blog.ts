@@ -20,6 +20,8 @@ export type Post = {
   related_slugs: string[];
   featured_image: string | null; // absolute URL or site path
   featured_image_alt: string;
+  photo: string | null; // id in src/data/photos.ts
+  status: string;
   author_name: string;
   reading_minutes: number;
   published_at: Date;
@@ -30,6 +32,8 @@ export type Post = {
 
 const SUPABASE_URL = import.meta.env.SUPABASE_URL as string | undefined;
 const SUPABASE_ANON_KEY = import.meta.env.SUPABASE_ANON_KEY as string | undefined;
+
+const SHOW_DRAFTS = import.meta.env.DEV || process.env.VERCEL_ENV === 'preview';
 
 const readingMinutes = (md: string) => Math.max(1, Math.ceil(md.split(/\s+/).filter(Boolean).length / 230));
 const mediaPath = (slug: string, file: string) => (/^(https?:)?\//.test(file) ? file : `/blog/${slug}/${file}`);
@@ -50,6 +54,7 @@ async function fromSupabase(): Promise<Post[]> {
       cluster: clusterFor(r.cluster),
       featured_image: local(r.featured_image_url ?? null),
       featured_image_alt: r.featured_image_alt ?? '',
+      photo: r.photo ?? null,
       reading_minutes: r.reading_minutes ?? readingMinutes(r.body_md),
       published_at: published,
       // A row can be loaded before its publish date; never report a modified date earlier than publication.
@@ -60,13 +65,16 @@ async function fromSupabase(): Promise<Post[]> {
 }
 
 async function fromLocal(): Promise<Post[]> {
-  const entries = await getCollection('posts', ({ data }) => data.status === 'published');
+  // Preview builds (local dev, Vercel previews) also show drafts, marked as drafts and never indexed,
+  // so Dan can review a post in place before it goes live. Production only ever shows published posts.
+  const entries = await getCollection('posts', ({ data }) => data.status === 'published' || (SHOW_DRAFTS && data.status === 'draft'));
   return entries
     .map(({ data, body }) => ({
       ...data,
       cluster: clusterFor(data.cluster),
       featured_image: data.featured_image ? mediaPath(data.slug, data.featured_image) : null,
       featured_image_alt: data.featured_image_alt ?? '',
+      photo: data.photo ?? null,
       reading_minutes: data.reading_minutes ?? readingMinutes(body ?? ''),
       body_md: body ?? '',
     }))

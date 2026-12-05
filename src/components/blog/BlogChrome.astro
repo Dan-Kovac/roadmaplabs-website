@@ -1,0 +1,84 @@
+---
+// Header and footer for the blog pages, in the canvas look (logo, black Menu pill; see the Info and Blog boards on
+// https://claude.ai/artifact/3kdCNAqJCk6jMSgrVAYj4R). The canvas-built pages draw their own; this matches them.
+import { SITE } from '../../data/site';
+import { CONTACT } from '../../data/site-content';
+const LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/what-we-build', label: 'What we build' },
+  { href: '/what-you-get', label: 'What you get' },
+  { href: '/pricing-and-security', label: 'Pricing and security' },
+  { href: '/blog', label: 'Guides and insights' },
+  { href: '/chat', label: 'Ask a question' },
+];
+---
+<a class="cs-skip" href="#main">Skip to content</a>
+<header class="bh">
+  <a href="/" class="bh-logo" aria-label="Roadmap Labs home"><img src="/logo-mark.svg" alt="" width="120" height="28"></a>
+  <div class="bh-end">
+    <a class="bh-ask" href="/chat">Ask</a>
+    <button class="bh-menu" type="button" aria-expanded="false" aria-controls="bh-sheet">Menu</button>
+  </div>
+</header>
+<div class="bh-sheet" id="bh-sheet" hidden>
+  <nav aria-label="Main">
+    {LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+  <a class="bl-btn bh-book" href="/chat?book=1">Book a 30-minute chat</a>
+</div>
+<main id="main"><slot /></main>
+<footer class="bf">
+  <div class="bf-in">
+    <img src="/logo-mark.svg" alt="Roadmap Labs" width="120" height="28" loading="lazy">
+    <nav aria-label="Footer">
+      {LINKS.slice(1).map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href="/photo-credits">Photo credits</a>
+      <a href="/privacy">Privacy policy</a>
+    </nav>
+    <div class="bf-contact">
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      <span>Melbourne, working across Australia</span>
+    </div>
+  </div>
+  <p>Roadmap Labs acknowledges the Traditional Custodians of the lands on which we live and work, and pays respect to Elders past and present. © 2026 Roadmap Labs · ABN {SITE.abn}</p>
+</footer>
+<style is:global>
+  .bh { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; }
+  .bh-logo { line-height: 0; display: inline-flex; min-height: 44px; align-items: center; }
+  .bh-logo img { height: 28px; width: auto; }
+  .bh-end { display: flex; align-items: center; gap: 8px; }
+  .bh-ask { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 9999px; color: var(--cs-ink); text-decoration: none; font-size: 16px; font-weight: 500; }
+  .bh-ask:hover { background: var(--cs-soft); }
+  .bh-menu { min-height: 44px; padding: 0 22px; border: 0; border-radius: 9999px; background: var(--cs-ink); color: #fff !important; font: 500 16px 'Instrument Sans', system-ui, sans-serif; cursor: pointer; }
+  .bh-sheet { position: fixed; inset: 84px 16px auto auto; width: min(360px, calc(100vw - 32px)); z-index: 40; background: #fff; border-radius: 28px; padding: 16px 20px 20px; box-shadow: 0 24px 60px rgba(0, 7, 16, .18); display: grid; gap: 12px; }
+  .bh-sheet[hidden] { display: none; }
+  .bh-sheet nav { display: grid; }
+  .bh-sheet nav a { padding: 12px 4px; font-size: 20px; font-weight: 500; color: var(--cs-ink); text-decoration: none; border-bottom: 1px solid var(--cs-soft); letter-spacing: -0.02em; }
+  .bh-sheet nav a:hover { color: var(--cs-blue); }
+  .bh-book { justify-content: center; background: var(--cs-blue); color: #fff !important; }
+  .bf { border-top: 1px solid var(--cs-line); padding: 48px 40px 40px; }
+  .bf-in { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; gap: 24px 40px; align-items: start; }
+  .bf-in > img { height: 24px; width: auto; }
+  .bf nav { display: flex; flex-wrap: wrap; gap: 0 4px; }
+  .bf nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; font-size: 14px; color: var(--cs-sub); text-decoration: none; border-radius: 9999px; }
+  .bf nav a:hover { color: var(--cs-ink); background: var(--cs-soft); }
+  .bf-contact { display: grid; gap: 6px; font-size: 14px; color: var(--cs-sub); }
+  .bf-contact a { color: var(--cs-ink); }
+  .bf > p { max-width: 1200px; margin: 28px auto 0; font-size: 12px; line-height: 1.5; color: var(--cs-mute); }
+  @media (max-width: 860px) { .bf-in { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) {
+    .bh { padding: 12px 16px; }
+    .bh-sheet { inset: 72px 12px auto 12px; width: auto; }
+    .bf { padding: 40px 16px 32px; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    var b = document.querySelector('.bh-menu'), s = document.getElementById('bh-sheet');
+    if (!b || !s) return;
+    function set(o) { s.hidden = !o; b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.textContent = o ? 'Close' : 'Menu'; }
+    b.addEventListener('click', function () { set(s.hidden); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !s.hidden) { set(false); b.focus(); } });
+    document.addEventListener('click', function (e) { if (!s.hidden && !s.contains(e.target) && e.target !== b) set(false); });
+  })();
+</script>

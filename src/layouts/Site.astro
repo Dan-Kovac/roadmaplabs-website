@@ -13,11 +13,16 @@ interface Props {
   description: string;
   path: string;
   noindex?: boolean;
+  /** Share card. Defaults to the site card. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
   /** The chat page has its own full-height header and no footer. */
   bare?: boolean;
   schema?: object[];
 }
-const { title, description, path, noindex = false, bare = false, schema = [] } = Astro.props;
+const { title, description, path, noindex = false, bare = false, schema = [], ogImage = '/og/roadmap-labs.png', ogImageAlt, ogType = 'website' } = Astro.props;
+const ogImg = /^https?:\/\//.test(ogImage) ? ogImage : abs(ogImage);
 const canonical = abs(path);
 const ld = [
   {
@@ -52,11 +57,12 @@ const ld = [
 <meta name="theme-color" content="#ffffff">
 <meta property="og:site_name" content="Roadmap Labs">
 <meta property="og:locale" content="en_AU">
-<meta property="og:type" content="website">
+<meta property="og:type" content={ogType}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
-<meta property="og:image" content={abs('/og/roadmap-labs.png')}>
+<meta property="og:image" content={ogImg}>
+{ogImageAlt && <meta property="og:image:alt" content={ogImageAlt}>}
 <meta name="twitter:card" content="summary_large_image">
 {ld.map((s) => <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />)}
 <slot name="head" />
