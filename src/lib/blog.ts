@@ -44,6 +44,8 @@ async function fromSupabase(): Promise<Post[]> {
   // RLS only exposes status = 'published' to the anon key.
   const { data, error } = await sb.from('posts').select('*').eq('status', 'published').order('published_at', { ascending: false });
   if (error) throw new Error(`Supabase posts query failed: ${error.message}`);
+  // The posts table has no photo column yet, so each post's photo comes from its file in src/content/posts.
+  const localPhotos = new Map((await getCollection('posts')).map(({ data }) => [data.slug, data.photo ?? null]));
   // Images hosted on this site are stored as absolute URLs; serve them relative so previews work too.
   const local = (u: string | null) => (u ? u.replace(/^https:\/\/(www\.)?roadmaplabs\.com\.au(?=\/)/, '') : null);
   return (data ?? []).map((r: any) => {
@@ -54,7 +56,7 @@ async function fromSupabase(): Promise<Post[]> {
       cluster: clusterFor(r.cluster),
       featured_image: local(r.featured_image_url ?? null),
       featured_image_alt: r.featured_image_alt ?? '',
-      photo: r.photo ?? null,
+      photo: r.photo ?? localPhotos.get(r.slug) ?? null,
       reading_minutes: r.reading_minutes ?? readingMinutes(r.body_md),
       published_at: published,
       // A row can be loaded before its publish date; never report a modified date earlier than publication.
