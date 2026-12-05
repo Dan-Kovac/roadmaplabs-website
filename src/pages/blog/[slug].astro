@@ -2,7 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import BlogChrome from '../../components/blog/BlogChrome.astro';
 import Photo from '../../components/Photo.astro';
-import { photo } from '../../data/photos';
+import { photo, photoUrl } from '../../data/photos';
 import Img from '../../components/Img.astro';
 import { getPosts, renderPost, formatDate, slugify, type Post } from '../../lib/blog';
 import { SITE, abs, faqSchema } from '../../data/site';
@@ -18,7 +18,13 @@ const all = await getPosts();
 const { intro, sections, takeaways, cta } = renderPost(post);
 const path = `/blog/${post.slug}`;
 const url = abs(path);
-const image = post.featured_image ? (post.featured_image.startsWith('http') ? post.featured_image : abs(post.featured_image)) : abs('/og/roadmap-labs.png');
+const hero = post.photo ? photo(post.photo) : undefined;
+const heroAlt = post.photo_alt || hero?.alt || '';
+// Share image: the post's branded card, else its photo cropped to 1200 x 630, else the site card.
+const image = post.featured_image
+  ? (post.featured_image.startsWith('http') ? post.featured_image : abs(post.featured_image))
+  : hero ? photoUrl(hero, 1200, 630, 'jpg') : abs('/og/roadmap-labs.png');
+const imageAlt = post.featured_image ? post.featured_image_alt : heroAlt;
 const updated = post.updated_at.getTime() - post.published_at.getTime() > 86400000;
 
 // Keep reading: related slugs first, then the section's other posts, then the latest.
@@ -62,7 +68,6 @@ const schema: object[] = [
 ];
 if (post.faq.length) schema.push(faqSchema(post.faq));
 const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
-const hero = post.photo ? photo(post.photo) : undefined;
 const isDraft = post.status === 'draft';
 // The closing card keeps the post's own words; its buttons follow the site: book or ask in the chat.
 const ctaText = cta ? cta.html.replace(/<p class="post-action">[\s\S]*?<\/p>\s*/g, '') : '';
@@ -74,7 +79,7 @@ const askQ = `How does "${post.title}" apply to my business?`;
   path={path}
   ogType="article"
   ogImage={image}
-  ogImageAlt={post.featured_image_alt || undefined}
+  ogImageAlt={imageAlt || undefined}
   noindex={isDraft}
   schema={isDraft ? [] : schema} bare>
   <Fragment slot="head">
@@ -104,7 +109,7 @@ const askQ = `How does "${post.title}" apply to my business?`;
 
     {hero && (
       <figure class="po-hero" style="margin: 0 auto">
-        <div class="bl-photo"><Photo id={hero.id} ratio={2} sizes="(max-width: 1248px) calc(100vw - 32px), 1152px" eager alt="" /></div>
+        <div class="bl-photo"><Photo id={hero.id} ratio={2} sizes="(max-width: 1248px) calc(100vw - 32px), 1152px" eager alt={heroAlt} /></div>
         <figcaption class="po-credit">Photo: <a href={hero.page} rel="noopener">{hero.by}</a> on Unsplash</figcaption>
       </figure>
     )}

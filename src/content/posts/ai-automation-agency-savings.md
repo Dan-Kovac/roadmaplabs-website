@@ -13,6 +13,7 @@ related_slugs: [business-process-automation-ai-or-process]
 featured_image: featured.png
 featured_image_alt: "Roadmap Labs card on a cobalt gradient reading: Before you hire an AI automation agency, check their maths. An automation estimate shows the annual saving struck through, with human in the loop, build and testing, running costs, AI-legible data and team change marked not counted. Tagged Where AI fits."
 photo: paperwork-review
+photo_alt: "Two people at a table going through printed paperwork line by line, one taking notes with a pen"
 author_name: Dan Kovac
 reading_minutes: 8
 published_at: "2026-11-12T11:55:00+11:00"
