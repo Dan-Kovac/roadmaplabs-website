@@ -43,7 +43,7 @@ export const CASES = {
     href: '/work/reviewbuddy',
     name: 'ReviewBuddy',
     short: 'ReviewBuddy',
-    summary: 'A reviews platform in live pilot, and growing on the same kind of automations we build for clients.',
+    summary: 'A reviews platform in live pilot. We grow it with a weekly SEO automation and an outreach automation, the same kind we build for clients.',
     tag: 'Our product',
     gradient: 'linear-gradient(160deg, #4cc2ff 0%, #1f9be6 100%)',
     laptop: reviewbuddyLaptop,
@@ -59,7 +59,7 @@ export const CASES = {
     href: '/work/flexfolio',
     name: 'Flexfolio',
     short: 'Flexfolio',
-    summary: 'A portfolio platform that shows how product managers think, now in pilot with 30 PMs.',
+    summary: 'A portfolio builder that lays out how a product manager solves problems, project by project. In pilot with 30 PMs.',
     tag: 'Our product',
     gradient: 'linear-gradient(160deg, #2a2a2a 0%, #0b0b0b 100%)',
     laptop: flexfolioLaptop,
@@ -116,7 +116,7 @@ export const HOME_FAQ: Faq[] = [
 export const CONTACT_FAQ: Faq[] = [
   {
     q: 'Is the session really free?',
-    a: 'Yes. You see the process, the files and the plan before you pay anything, and only pay if we build.',
+    a: 'Yes. The session and the report are free. You only pay if you ask us to build it.',
   },
   {
     q: 'Can we take the report and do it ourselves?',
@@ -128,7 +128,7 @@ export const CONTACT_FAQ: Faq[] = [
   },
   {
     q: 'What does a project cost if we go ahead?',
-    a: "It depends on what we're building. Every automation in the report comes with its 12-month value, and we agree the scope and price before anything starts.",
+    a: "Most installs cost $8,000 to $15,000, depending on how many people we set up and how many automations make sense. Every automation in the report shows its cost and its 12-month value, and we agree the scope and price before anything starts.",
   },
 ];
 
@@ -143,7 +143,7 @@ export const ABOUT_FAQ: Faq[] = [
   },
   {
     q: 'How much time will our team need to give?',
-    a: 'We need someone who knows the work and can make decisions, and the people using the system should help test it. We agree the time during scoping, so nobody gets surprised halfway through.',
+    a: "About four hours of focused time from you, plus some admin to sort out access. We also need someone who knows the work and can make decisions, and the people who'll use it should help test it.",
   },
 ];
 
