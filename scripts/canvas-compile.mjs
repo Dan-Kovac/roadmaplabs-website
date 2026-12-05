@@ -70,7 +70,15 @@ const PH = {
   three: { id: 'photo-1603195827187-459ab02554a0', at: '50% 40%' },
   aisle: { id: 'photo-1664382953403-fc1ac77073a0', at: '50% 55%' },
   wall: { id: 'photo-1531403009284-440f080d1e12', at: '40% 50%' },
+  team: { id: 'photo-1572021335469-31706a17aaef', at: '50% 40%' },
+  paper: { id: 'photo-1562564055-71e051d33c19', at: '50% 50%' },
+  process: { id: 'photo-1532622785990-d2c36a76f5a6', at: '50% 45%' },
 };
+// Pictures of the real work (Dan, 5 Dec 2026: images should show what each section talks about). Drawn at 3x, large
+// enough to read on a card, with the words of the intake page and the example report (docs/example-report, figures
+// labelled illustrative). Files in public/home.
+const WORK = (f) => `url(/home/${f}.webp) center / cover no-repeat, #e9ecf8`;
+const REPORT_STEP = '<div style="flex: 0 0 340px; height: 340px; border-radius: 28px; overflow: hidden; background: #e9ecf8"><img src="/home/report-pages.webp" alt="Two pages of an example report: the cover, and a summary of five automations with what each is expected to return in year one" width="340" height="340" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>';
 const bgImg = (k, w = 2000) => `url(${UNSPLASH(PH[k].id, w)}) ${PH[k].at}`;
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Hero slide k (by its question) gets photo `key`.
@@ -86,12 +94,18 @@ const PATCHES = {
     once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}">{{email}}</a><span>{{phone}}</span><a href="/privacy">Privacy</a>', 'Footer: real contact details and the privacy policy.'),
     once(/\n<\/div>\n<\/x-dc>/, `\n${DESK_MENU}</div>\n</x-dc>`, 'Menu sheet added.'),
     once('font-size: 150px; line-height: 0.95; letter-spacing: -0.045em">Start with a 30-minute chat.', 'font-size: 96px; line-height: 1; letter-spacing: -0.04em">Start with a 30-minute chat.', 'Closing call to action smaller (Dan, 4 Dec).'),
-    slidePhoto("Our tools don't talk to each other. Can you fix that?", 'clipboard'),
-    slidePhoto("Is this a fit for a business like ours?", 'owner'),
-    slidePhoto("Where should we start with AI?", 'three'),
-    slidePhoto("Which AI should we be using, and is our data safe?", 'aisle'),
-    once('url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, #dfe3ef", t: "What good looks like"', `${bgImg('wall', 1200)} / cover no-repeat, #dfe3ef", t: "What good looks like"`, 'Card: wall process map.'),
-    once('url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, #dfe3ef", t: "What each one needs"', `${bgImg('clipboard', 1200)} / cover no-repeat, #dfe3ef", t: "What each one needs"`, 'Card: warehouse clipboard.'),
+    // Each hero photo matches its question (Dan, 5 Dec 2026); the canvas's loft and café placeholders are gone.
+    slidePhoto("What do you actually do?", 'team'),
+    slidePhoto("Our tools don't talk to each other. Can you fix that?", 'paper'),
+    slidePhoto("How do I get my whole team using AI, not just a few of us?", 'three'),
+    slidePhoto("Is this a fit for a business like ours?", 'clipboard'),
+    slidePhoto("Where should we start with AI?", 'wall'),
+    slidePhoto("Which AI should we be using, and is our data safe?", 'owner'),
+    once('url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, #dfe3ef", t: "What good looks like"', `${WORK('interview')}", t: "What good looks like"`, 'Card: the real intake interview.'),
+    once('url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, #dfe3ef", t: "Which tasks are worth it"', `${WORK('report-ranked')}", t: "Which tasks are worth it"`, 'Card: the ranked page of the example report.'),
+    once('url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, #dfe3ef", t: "What each one needs"', `${WORK('workflow-file')}", t: "What each one needs"`, 'Card: an example workflow file, from the intake page.'),
+    once(/<div style="flex: 0 0 340px; height: 340px; border-radius: 28px; background: radial-gradient\(ellipse at 30% 30%[^"]*">\n\s*<div style="width: 100%; background: #ffffff;[^"]*">\n\s*<div[^\n]*What we'd build first[\s\S]*?<\/sc-for>\n\s*<\/div>\n\s*<\/div>/, REPORT_STEP, 'Step 2 shows the example report itself.'),
+    once(/(t: "Do you have an AI problem or a process problem\?"[^\n]*?bg: ")[^"]*"/, `$1${bgImg('process', 1200)} / cover no-repeat, #dfe3ef"`, "Guide card: the post's own photo."),
     once('bg: "url(/_blob/78fbec0198092df11f0437a982f2d675) center', `bg: "${bgImg('aisle')}`, 'Built for teams row: warehouse aisle.'),
     SLIDE_PICK('Chat.dc.html'),
     once('opacity: {{s.op}};', 'opacity: {{s.op}}; pointer-events: {{s.pe}};', 'Only the slide in view takes clicks (the hidden ones sit on top of it).'),
@@ -102,9 +116,13 @@ const PATCHES = {
     once(/<a href="PhoneChat\.dc\.html" aria-label="Ask by voice"[\s\S]*?<\/a>\n\s*/, '', 'Voice is not in the first version: mic link removed.'),
     once('<span>[Contact details: to fill]</span><span>[Where roadmaplabs.com.au is hosted: to fill]</span>', '<a href="mailto:{{email}}" style="display: inline-flex; align-items: center; min-height: 44px">{{email}}</a><span>{{phone}}</span><a href="/privacy" style="display: inline-flex; align-items: center; min-height: 44px">Privacy</a>', 'Footer: real contact details and the privacy policy.'),
     once(/<a href="PhoneChat\.dc\.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 18px; text-decoration: none">Ask a question/, '<sc-for list="{{infoLinks}}" as="n"><a href="{{n.href}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid #eef0f3; font-size: 18px; text-decoration: none">{{n.t}}<span aria-hidden="true" style="color: #8b8d98">›</span></a></sc-for>\n    <a href="PhoneChat.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 18px; text-decoration: none">Ask a question', 'Menu also lists the other information pages.'),
-    once('const imgs = [A, B, C, A, B, C];', `const imgs = [A, "${bgImg('clipboard')} / cover no-repeat, #dfe3ef", C, "${bgImg('owner')} / cover no-repeat, #dfe3ef", "${bgImg('three')} / cover no-repeat, #dfe3ef", "${bgImg('aisle')} / cover no-repeat, #dfe3ef"];`, 'Hero photos as on desktop.'),
-    once('{ img: A, t: "What good looks like"', `{ img: "${bgImg('wall', 1200)} / cover no-repeat, #dfe3ef", t: "What good looks like"`, 'Card: wall process map.'),
-    once('{ img: C, t: "What each one needs"', `{ img: "${bgImg('clipboard', 1200)} / cover no-repeat, #dfe3ef", t: "What each one needs"`, 'Card: warehouse clipboard.'),
+    once('const imgs = [A, B, C, A, B, C];', `const imgs = [${['team', 'paper', 'three', 'clipboard', 'wall', 'owner'].map((k) => `"${bgImg(k)} / cover no-repeat, #dfe3ef"`).join(', ')}];`, 'Hero photos as on desktop.'),
+    once('{ img: A, t: "What good looks like"', `{ img: "${WORK('interview')}", t: "What good looks like"`, 'Card: the real intake interview.'),
+    once('{ img: B, t: "Which tasks are worth it"', `{ img: "${WORK('report-ranked')}", t: "Which tasks are worth it"`, 'Card: the ranked page of the example report.'),
+    once('{ img: C, t: "What each one needs"', `{ img: "${WORK('workflow-file')}", t: "What each one needs"`, 'Card: an example workflow file, from the intake page.'),
+    once('t: "Do you have an AI problem or a process problem?", href: "Blog.dc.html", bg: B }', `t: "Do you have an AI problem or a process problem?", href: "Blog.dc.html", bg: "${bgImg('process', 1200)} / cover no-repeat, #dfe3ef" }`, "Guide card: the post's own photo."),
+    once('t: "How to use Claude in a business", href: "Article.dc.html", bg: A }', 't: "How to use Claude in a business", href: "Article.dc.html", bg: "#000710" }', 'Unwritten guides get plain colour, not a stand-in photo (as on desktop).'),
+    once('t: "The business file system", href: "Article.dc.html", bg: C }', 't: "The business file system", href: "Article.dc.html", bg: "linear-gradient(160deg, #1d3a8f 0%, #000710 100%)" }', 'Unwritten guides get plain colour, not a stand-in photo (as on desktop).'),
     SLIDE_PICK('PhoneChat.dc.html'),
     once('opacity: {{s.op}};', 'opacity: {{s.op}}; pointer-events: {{s.pe}};', 'Only the slide in view takes clicks (the hidden ones sit on top of it).'),
     once('<input id="p-ask" value="{{text}}" maxlength="500" onChange="{{type}}"', '<input id="p-ask" value="{{text}}" maxlength="500" onChange="{{type}}" onFocus="{{askFocus}}"', 'Focusing the box pauses the carousel.'),
