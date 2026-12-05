@@ -101,11 +101,11 @@ If you want to start further back, with which processes are worth automating at 
 
 **What should you ask an AI automation agency before signing?** What share of the task will be automated, how much team time it still takes, how long the build will be, what it costs to run, and how you'll measure it.
 
-## Book a free 1-hour session
+## Book a free 30-minute chat
 
 We'll work out where AI fits in your business. Within 48 hours you'll get a custom report of the automations worth doing, each with what it saves over 12 months. There's no obligation and no lock-in.
 
-[Book a session](mailto:dan@roadmaplabs.com.au?subject=Free%201-hour%20session)
+[Book a 30-minute chat](/chat?book=1)
 $md$,
   '4. Where AI fits',
   false,
