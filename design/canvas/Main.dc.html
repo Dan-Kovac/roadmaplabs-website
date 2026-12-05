@@ -346,12 +346,12 @@ class Component extends DCLogic {
         { t: "Yours to keep.", d: "You own the project, the files and the data. Nothing is locked to us.", link: "Ask about ownership", visual: "Visual: files in the client's own Claude", bg: "#f3f3f7" }
     ];
     const slides = [
-      { q: "How do I set up Claude properly for my team?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, linear-gradient(160deg, #0a4cff 0%, #0b1f5c 100%)" },
-      { q: "What does working with Roadmap Labs look like?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, linear-gradient(160deg, #1d3a8f 0%, #000710 100%)" },
-      { q: "Is Claude Team worth it for a business our size?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, linear-gradient(160deg, #3b5bd6 0%, #101a3a 100%)" },
-      { q: "How much of my time will this take?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, linear-gradient(160deg, #0a4cff 0%, #00a3ff 100%)" },
-      { q: "Do we have to change our tools?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, linear-gradient(160deg, #24305e 0%, #000710 100%)" },
-      { q: "What's in a Claude operating system?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, linear-gradient(160deg, #2f6bff 0%, #0b1f5c 100%)" }
+      { q: "What's different about your approach to AI?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, linear-gradient(160deg, #0a4cff 0%, #0b1f5c 100%)" },
+      { q: "How can I make AI work better in my business?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, linear-gradient(160deg, #1d3a8f 0%, #000710 100%)" },
+      { q: "How do I get the most out of AI?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, linear-gradient(160deg, #3b5bd6 0%, #101a3a 100%)" },
+      { q: "What would the folders and files look like for us?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, linear-gradient(160deg, #0a4cff 0%, #00a3ff 100%)" },
+      { q: "How do I get my team using it, not ignoring it?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, linear-gradient(160deg, #24305e 0%, #000710 100%)" },
+      { q: "What would Claude actually know about my business?", photo: "Unsplash", bg: "linear-gradient(180deg, rgba(0,7,16,0) 40%, rgba(0,7,16,.75) 100%), url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, linear-gradient(160deg, #2f6bff 0%, #0b1f5c 100%)" }
     ];
     const n = slides.length;
     const noAnswer = "We haven't written that answer up yet, so we won't guess. It's a good one to bring to a 30-minute chat with Dan.";
@@ -376,7 +376,7 @@ class Component extends DCLogic {
       listening: live,
       chatting: S.mode === "chat",
       text: S.text,
-      placeholder: "Try ‘" + slides[S.i].q + "’",
+      placeholder: "Ask anything about AI in your business",
       heroAsk: (S.text || "").trim() || slides[S.i].q,
       heardQ: S.heard || "",
       pillText: S.pillText,
@@ -404,7 +404,7 @@ class Component extends DCLogic {
       v1: S.step === 0, v2: S.step === 1, v3: S.step === 2, v4: S.step === 3,
       nextStep: () => this.setState({ step: (S.step + 1) % 4 }),
       pillars: [{ img: "url(/_blob/78fbec0198092df11f0437a982f2d675) center / cover no-repeat, #dfe3ef", t: "What good looks like", d: "We interview you and your team to get clear on what good looks like across your key tasks." }, { img: "url(/_blob/00e6ee955beb90501cde9edead519e27) center / cover no-repeat, #dfe3ef", t: "Which tasks are worth it", d: "We work out what each automation costs and the hours it saves. If we can't show an ROI, we don't build it." }, { img: "url(/_blob/d11461414369c49d30afaa3a062c55fb) center / cover no-repeat, #dfe3ef", t: "What each one needs", d: "The tools and inputs each task needs. Then we implement it, test it and see how it works." }],
-      mapFiles: [{ p: "Xero", d: "Finance" }, { p: "Pipedrive", d: "CRM" }, { p: "Google Drive", d: "Files" }, { p: "Notion", d: "Notes and docs" }, { p: "skills/", d: "A recipe for each step" }],
+      mapFiles: [{ p: "Xero", d: "Finance" }, { p: "Pipedrive", d: "CRM" }, { p: "Google Drive", d: "Files" }, { p: "Notion", d: "Notes and docs" }, { p: "skills/", d: "A recipe for each step" }, { p: "...or whatever you use", d: "" }],
       ranked: [{ n: 1, t: "Proposals", w: 64 }, { n: 2, t: "Invoices", w: 48 }, { n: 3, t: "Compliance", w: 34 }, { n: 4, t: "Client communication", w: 20 }],
       tests: ["Proposal for a new client", "Invoice run", "Compliance check", "Client update email"],
       tabs: [["all","All"],["guide","Guides"],["insight","Insights"]].map(([k,l]) => ({ label: l, bg: S.tab === k ? "#000710" : "transparent", ink: S.tab === k ? "#ffffff" : "#000710", pick: () => this.setState({ tab: k }) })),
