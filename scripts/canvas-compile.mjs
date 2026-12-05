@@ -110,6 +110,7 @@ const PATCHES = {
     SLIDE_PICK('Chat.dc.html'),
     once('opacity: {{s.op}};', 'opacity: {{s.op}}; pointer-events: {{s.pe}};', 'Only the slide in view takes clicks (the hidden ones sit on top of it).'),
     once('<input id="hero-ask" value="{{text}}" onChange="{{type}}"', '<input id="hero-ask" value="{{text}}" onChange="{{type}}" onFocus="{{askFocus}}"', 'Focusing the box pauses the carousel.'),
+    once(`<a href="Info.dc.html">How we work</a><a href="Chat.dc.html" data-ask="What's in a Claude operating system?">The operating system</a><a href="Chat.dc.html" data-ask="Is this a fit for a business our size?">Who it's for</a><a href="Blog.dc.html">Guides</a>`, `<a href="/what-we-build">What we build</a><a href="/what-you-get">What you get</a><a href="/pricing-and-security">Pricing and security</a><a href="Blog.dc.html">Guides and insights</a>`, 'Footer links use the same page names as the menu (Dan, 5 Dec: every detail makes sense first time).'),
   ],
   PhoneHome: [
     once('<h2 style="margin: 0 0 24px; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.04em">', '<h2 style="margin: 0 0 24px; font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -0.035em">', 'Closing call to action smaller (Dan, 4 Dec).'),
@@ -126,6 +127,8 @@ const PATCHES = {
     SLIDE_PICK('PhoneChat.dc.html'),
     once('opacity: {{s.op}};', 'opacity: {{s.op}}; pointer-events: {{s.pe}};', 'Only the slide in view takes clicks (the hidden ones sit on top of it).'),
     once('<input id="p-ask" value="{{text}}" maxlength="500" onChange="{{type}}"', '<input id="p-ask" value="{{text}}" maxlength="500" onChange="{{type}}" onFocus="{{askFocus}}"', 'Focusing the box pauses the carousel.'),
+    once(`<a href="Info.dc.html" style="display: inline-flex; align-items: center; min-height: 44px">How we work</a><a href="Blog.dc.html" style="display: inline-flex; align-items: center; min-height: 44px">Guides</a>`, `<a href="/what-we-build" style="display: inline-flex; align-items: center; min-height: 44px">What we build</a><a href="/what-you-get" style="display: inline-flex; align-items: center; min-height: 44px">What you get</a><a href="/pricing-and-security" style="display: inline-flex; align-items: center; min-height: 44px">Pricing and security</a><a href="Blog.dc.html" style="display: inline-flex; align-items: center; min-height: 44px">Guides and insights</a>`, 'Footer links use the same page names as the menu.'),
+    once('font-size: 18px; text-decoration: none">How we work<span', 'font-size: 18px; text-decoration: none">What you get<span', 'Menu uses the page name, What you get.'),
   ],
   Info: [
     once('font-size: 96px; line-height: 1; letter-spacing: -0.04em">{{closing}}', 'font-size: 64px; line-height: 1.02; letter-spacing: -0.035em">{{closing}}', 'Closing call to action smaller (Dan, 4 Dec).'),

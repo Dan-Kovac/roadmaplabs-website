@@ -151,6 +151,16 @@
       "source": "/security",
       "destination": "/pricing-and-security",
       "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/chat?book=1",
+      "permanent": false
+    },
+    {
+      "source": "/thanks",
+      "destination": "/chat?book=1",
+      "permanent": false
     }
   ],
   "crons": [
