@@ -1,43 +1,22 @@
 ---
-import { SITE } from '../data/site';
+// The one footer for pages outside the canvas, matching the home page footer: main nav, email, phone, Privacy, Photo credits.
+import { CONTACT } from '../data/site-content';
 ---
-<div class="rl" style="width: 100%">
-  <hr class="rl-signal-rule">
-  <footer class="rl-footer" style="padding: 72px 24px 32px">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px; justify-content: space-between">
-      <div style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
-        <img class="rl-footer__logo" src="/logo-white.svg" alt="Roadmap Labs" width="133" height="40" loading="lazy" style="height: 40px; margin-bottom: 0">
-        <p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--mist)">AI consulting for established Australian businesses. We map your processes, find the bottlenecks and build the automations worth having.</p>
-        <a class="rl-btn" href="/chat?book=1" style="background: var(--paper); color: var(--ink); min-height: 44px">Book a 30-minute chat</a>
-      </div>
-      <nav class="rl-footer__cols" aria-label="Footer" style="flex: 2 1 520px; max-width: 680px">
-        <div>
-          <h2 class="footer-h">Company</h2>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/blog">Guides and insights</a></li>
-            <li><a href="/chat">Ask a question</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer-h">Get in touch</h2>
-          <ul>
-            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            {SITE.linkedin && <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn<span class="cs-sr"> (opens in a new tab)</span></a></li>}
-            <li><span style="font-size: 14px; line-height: 20px; color: var(--mist)">Melbourne, Victoria</span></li>
-            <li><span style="font-size: 14px; line-height: 20px; color: var(--mist)">Working across Australia</span></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-    <p style="max-width: 1200px; margin: 56px auto 0; font-size: 13px; line-height: 20px; color: var(--mist)">Roadmap Labs acknowledges the Traditional Custodians of the lands on which we live and work, and pays respect to Elders past and present.</p>
-    <div style="max-width: 1200px; margin: 24px auto 0; padding-top: 24px; border-top: 1px solid var(--carbon); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 13px; line-height: 20px; color: var(--mist)">
-      <span>© 2026 Roadmap Labs · ABN {SITE.abn}</span>
-      <span style="display: flex; flex-wrap: wrap; gap: 8px 24px">
-        <a href="/privacy" style="font-size: 13px">Privacy policy</a>
-        <a href="/photo-credits" style="font-size: 13px">Photo credits</a>
-        <a href="#top" style="font-size: 13px">Back to top ↑</a>
-      </span>
-    </div>
-  </footer>
-</div>
+<footer class="site-foot">
+  <nav aria-label="Footer">
+    <a href="/what-we-build">What we build</a>
+    <a href="/what-you-get">What you get</a>
+    <a href="/pricing-and-security">Pricing and security</a>
+    <a href="/blog">Guides and insights</a>
+    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+    <span>{CONTACT.phone}</span>
+    <a href="/privacy">Privacy</a>
+    <a href="/photo-credits">Photo credits</a>
+  </nav>
+</footer>
+<style>
+  .site-foot { padding: 64px 24px 48px; background: #ffffff; border-top: 1px solid #eef0f3; }
+  .site-foot nav { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 24px; font: 400 14px/20px 'Instrument Sans', var(--font-sans, sans-serif); color: #60646c; }
+  .site-foot a, .site-foot span { display: inline-flex; align-items: center; min-height: 44px; color: #60646c; text-decoration: none; }
+  .site-foot a:hover { color: #000710; text-decoration: underline; }
+</style>
