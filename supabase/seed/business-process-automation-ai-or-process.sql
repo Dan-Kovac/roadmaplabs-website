@@ -7,7 +7,7 @@ values ('business-process-automation-ai-or-process',
   'AI can''t automate a process you can''t draw. A quick test, a 4-stage map of your business and a way to rank what to automate first.',
   $md$AI can't automate a process you can't draw. That's the test I run before any business process automation work, and it tells you straight away whether you have an AI problem or a process problem.
 
-In this post you'll get that test, a four-stage way to map your business on a whiteboard, and a simple way to rank what to automate first. I'll also show you how it played out for one client, where proposals went from 2 hours to 30 minutes.
+In this post you'll get that test, a four-stage way to map your business on a whiteboard, and a simple way to rank what to automate first. I'll also show you how it played out for one client, where proposals now take within half an hour with some careful consideration.
 
 Most established businesses pass the test without realising it. The systems that got them here are the ones worth improving with AI. The trouble starts when they skip past those and go looking for something new.
 
@@ -69,15 +69,15 @@ Then tackle them one at a time. Building one good automation takes evaluation, t
 
 Compass is a buyers' agency we work with. When we looked at their sales stage, proposals stood out.
 
-The team were already using [Claude](https://claude.com) to write them, and each one still took up to 2 hours. The hard part was customising each proposal and pulling in the right past acquisitions.
+The team were already using [Claude](https://claude.com) to write them, and each one still took a long time. The hard part was customising each proposal and pulling in the right past acquisitions.
 
 So we built a proposal-writing skill based on what a good Compass proposal looks like, and connected it to their previous acquisitions and their website. When a potential buyer sends a brief, it finds acquisitions that match that exact brief, which shows the buyer Compass has already done what they're asking for. We're also connecting it to their reviews, so it can pick the ones that fit the brief too.
 
-![How the Compass proposal skill works: the buyer's brief goes into a proposal-writing skill that draws on past acquisitions, the website and reviews, and produces a tailored draft the team finishes. Time per proposal went from up to 2 hours to about 30 minutes.](/blog/business-process-automation-ai-or-process/compass-proposal-workflow.png)
+![How the Compass proposal skill works: the buyer's brief goes into a proposal-writing skill that draws on past acquisitions, the website and reviews, and produces a tailored draft the team finishes. Proposals now take within half an hour with some careful consideration.](/blog/business-process-automation-ai-or-process/compass-proposal-workflow.png)
 
-Proposals now take about half an hour, and they're better.
+Proposals now take within half an hour with some careful consideration, and they're better.
 
-That's the reality of AI. People expect the time to go to zero, and it doesn't. The team still spends 30 minutes on each one, but they save an hour and a half every time, and over a year that adds up to a lot. That's only the time saved. It doesn't count what the team does with that hour and a half instead.
+That's the reality of AI. People expect the time to go to zero, and it doesn't. A person still spends careful time on each one before it goes out. The time they get back on every proposal adds up to a lot over a year, and that's before you count what the team does with it instead.
 
 We took a process that already won them business and made it faster and better, without adding a single new system.
 
@@ -95,7 +95,7 @@ The problem is that people often start there. Start inside the business, automat
 
 **Do you need documented SOPs first?** Not to start. You do need to be able to map the stages and the tasks inside them, and for many businesses that map becomes their first real SOP.
 
-**Will AI take a task down to zero?** Rarely. At Compass, proposals went from up to 2 hours to about 30 minutes, and they got better. The saving comes from doing the work faster with a person still involved.
+**Will AI take a task down to zero?** Rarely. At Compass, proposals now take within half an hour with some careful consideration, and they're better. The saving comes from doing the work faster with a person still involved.
 
 **Should you start with AI for sales outreach or marketing?** Usually not. Get your existing processes working with AI first, then look at growth once you know what your customers respond to.
 
@@ -109,7 +109,7 @@ $md$,
   false,
   'business process automation',
   array['ai automation', 'business process mapping', 'customer journey mapping', 'automate business processes', 'ai for business']::text[],
-  '[{"q":"What is business process automation?","a":"Using software, now often AI, to handle the repeatable steps in how your business wins and serves customers, with a person still checking the output where it matters."},{"q":"What should you automate first?","a":"A process you already run well that takes a lot of hours. Map your customer journey, list the tasks under each stage, then rank them by hours, cost and impact."},{"q":"Do you need documented SOPs first?","a":"Not to start. You do need to be able to map the stages and the tasks inside them, and for many businesses that map becomes their first real SOP."},{"q":"Will AI take a task down to zero?","a":"Rarely. At Compass, proposals went from up to 2 hours to about 30 minutes, and they got better. The saving comes from doing the work faster with a person still involved."},{"q":"Should you start with AI for sales outreach or marketing?","a":"Usually not. Get your existing processes working with AI first, then look at growth once you know what your customers respond to."}]'::jsonb,
+  '[{"q":"What is business process automation?","a":"Using software, now often AI, to handle the repeatable steps in how your business wins and serves customers, with a person still checking the output where it matters."},{"q":"What should you automate first?","a":"A process you already run well that takes a lot of hours. Map your customer journey, list the tasks under each stage, then rank them by hours, cost and impact."},{"q":"Do you need documented SOPs first?","a":"Not to start. You do need to be able to map the stages and the tasks inside them, and for many businesses that map becomes their first real SOP."},{"q":"Will AI take a task down to zero?","a":"Rarely. At Compass, proposals now take within half an hour with some careful consideration, and they''re better. The saving comes from doing the work faster with a person still involved."},{"q":"Should you start with AI for sales outreach or marketing?","a":"Usually not. Get your existing processes working with AI first, then look at growth once you know what your customers respond to."}]'::jsonb,
   array[]::text[],
   'https://roadmaplabs.com.au/blog/business-process-automation-ai-or-process/featured.png',
   'Roadmap Labs card on a cobalt gradient reading: Do you have an AI problem or a process problem? Tagged Where AI fits.',
