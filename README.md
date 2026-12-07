@@ -36,3 +36,4 @@ npm run preview  # serves dist/
 - A post body's `## Key takeaways` section becomes the takeaways panel and the FAQPage structured data; `## Book a free 30-minute chat` becomes the closing call to action.
 - Sections come from the editorial calendar's clusters (`src/data/clusters.ts`). A section page only exists once it has a post.
 - Once Supabase is live, publishing needs a rebuild: add a Vercel deploy hook and have the publisher task call it after it sets a post to `published`.
+
